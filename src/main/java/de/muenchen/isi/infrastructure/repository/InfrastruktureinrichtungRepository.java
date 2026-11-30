@@ -39,10 +39,22 @@ public interface InfrastruktureinrichtungRepository extends JpaRepository<Infras
     List<Bearbeitungshistorie> findBearbeitungshistorieById(@Param("id") final UUID id);
 
     /**
-     * Ermittelt ausschließlich den Infrastruktureinrichtung Typ, ohne das komplette Objekt zu laden
+     * Ermittelt ausschließlich den Typ der Infrastruktureinrichtung.
      *
-     * @param id der Infrastruktureinrichtung
-     * @return den Typ der Infrastruktureinrichtung oder ein leeres {@link Optional} falls die Infrastruktureinrichtung nicht existiert.
+     * @param id die ID der Infrastruktureinrichtung
+     * @return der Typ oder ein leeres Optional, falls kein Datensatz existiert
      */
-    Optional<InfrastruktureinrichtungTyp> findInfrastruktureinrichtungTypById(UUID id);
+    default Optional<InfrastruktureinrichtungTyp> findInfrastruktureinrichtungTypById(final UUID id) {
+        return findDiscriminatorById(id).map(InfrastruktureinrichtungTyp::valueOf);
+    }
+
+    @Query(
+        value = """
+        SELECT infrastruktureinrichtungTyp
+        FROM infrastruktureinrichtung
+        WHERE id = :id
+        """,
+        nativeQuery = true
+    )
+    Optional<String> findDiscriminatorById(@Param("id") final UUID id);
 }
