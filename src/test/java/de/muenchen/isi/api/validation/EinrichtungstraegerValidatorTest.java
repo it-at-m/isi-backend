@@ -133,6 +133,12 @@ public class EinrichtungstraegerValidatorTest {
 
         einrichtungstraeger = Einrichtungstraeger.ELTERN_KIND_INITIATIVE;
         assertThat(this.validator.isValidEinrichtungstraegerSchule(einrichtungstraeger), is(false));
+
+        einrichtungstraeger = Einrichtungstraeger.PRIVATE_TRAEGERSCHAFT;
+        assertThat(this.validator.isValidEinrichtungstraegerSchule(einrichtungstraeger), is(true));
+
+        einrichtungstraeger = Einrichtungstraeger.EINRICHTUNG_GESAMTSTAEDTISCH;
+        assertThat(this.validator.isValidEinrichtungstraegerSchule(einrichtungstraeger), is(false));
     }
 
     @Test
