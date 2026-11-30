@@ -443,6 +443,7 @@ public class InfrastruktureinrichtungController {
                               "Keine Infrastruktureinrichtung mit der ID " + infrastruktureinrichtungId + " gefunden."
                           )
                       );
+
         var valid = switch (rolle) {
             case Rolle.BEDARFSMELDUNG_KITA -> typ == InfrastruktureinrichtungTyp.KINDERKRIPPE ||
                 typ == InfrastruktureinrichtungTyp.KINDERGARTEN;

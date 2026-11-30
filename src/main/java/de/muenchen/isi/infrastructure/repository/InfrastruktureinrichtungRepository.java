@@ -11,6 +11,7 @@ import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 import java.util.stream.Stream;
+import org.apache.commons.lang3.EnumUtils;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
@@ -45,16 +46,6 @@ public interface InfrastruktureinrichtungRepository extends JpaRepository<Infras
      * @return der Typ oder ein leeres Optional, falls kein Datensatz existiert
      */
     default Optional<InfrastruktureinrichtungTyp> findInfrastruktureinrichtungTypById(final UUID id) {
-        return findDiscriminatorById(id).map(InfrastruktureinrichtungTyp::valueOf);
+        return findById(id).map(Infrastruktureinrichtung::getInfrastruktureinrichtungTyp);
     }
-
-    @Query(
-        value = """
-        SELECT infrastruktureinrichtungTyp
-        FROM infrastruktureinrichtung
-        WHERE id = :id
-        """,
-        nativeQuery = true
-    )
-    Optional<String> findDiscriminatorById(@Param("id") final UUID id);
 }
