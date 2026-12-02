@@ -7,6 +7,7 @@ import static org.hamcrest.Matchers.not;
 import static org.hamcrest.Matchers.nullValue;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
+import de.muenchen.isi.NeedsDB;
 import java.util.UUID;
 import org.flywaydb.core.Flyway;
 import org.flywaydb.core.api.FlywayException;
@@ -20,6 +21,7 @@ import org.testcontainers.jdbc.ContainerDatabaseDriver;
  * Prüft V51 und V52 mit Bestandsdaten: Flyway migriert bis V50, die Testdaten kommen im alten Format hinein,
  * danach laufen die Migrationen. Eine eigene Datenbank verhindert, dass andere Tests die Daten sehen.
  */
+@NeedsDB
 class VerortungMigrationTest {
 
     private static final String URL =
