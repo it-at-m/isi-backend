@@ -5,10 +5,13 @@ import de.muenchen.isi.api.dto.infrastruktureinrichtung.Infrastruktureinrichtung
 import de.muenchen.isi.api.mapper.InfrastruktureinrichtungApiMapper;
 import de.muenchen.isi.domain.exception.EntityIsReferencedException;
 import de.muenchen.isi.domain.exception.EntityNotFoundException;
+import de.muenchen.isi.domain.exception.InvalidTypeException;
 import de.muenchen.isi.domain.exception.OptimisticLockingException;
 import de.muenchen.isi.domain.exception.ReportingException;
 import de.muenchen.isi.domain.service.BauvorhabenService;
 import de.muenchen.isi.domain.service.InfrastruktureinrichtungService;
+import de.muenchen.isi.infrastructure.entity.enums.lookup.InfrastruktureinrichtungTyp;
+import de.muenchen.isi.infrastructure.repository.InfrastruktureinrichtungRepository;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;
@@ -45,6 +48,13 @@ public class InfrastruktureinrichtungController {
     private final BauvorhabenService bauvorhabenService;
 
     private final InfrastruktureinrichtungApiMapper infrastruktureinrichtungApiMapper;
+
+    private final InfrastruktureinrichtungRepository infrastruktureinrichtungRepository;
+
+    public enum Rolle {
+        BEDARFSMELDUNG_KITA,
+        BEDARFSMELDUNG_SOZ,
+    }
 
     @GetMapping("/{id}")
     @Transactional(readOnly = true)
@@ -118,6 +128,11 @@ public class InfrastruktureinrichtungController {
                 content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
             ),
             @ApiResponse(
+                responseCode = "403",
+                description = "FORBIDDEN_REQUEST -> Unerwarteter Infrastruktureinrichtung Typ.",
+                content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
+            ),
+            @ApiResponse(
                 responseCode = "412",
                 description = "PRECONDITION_FAILED -> In der Anwendung ist bereits eine neuere Version der Entität gespeichert.",
                 content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
@@ -129,7 +144,12 @@ public class InfrastruktureinrichtungController {
     )
     public ResponseEntity<InfrastruktureinrichtungDto> createInfrastruktureinrichtungBedarfsmeldungKita(
         @RequestBody @Valid @NotNull final InfrastruktureinrichtungDto infrastruktureinrichtungDto
-    ) throws EntityNotFoundException, OptimisticLockingException, ReportingException {
+    ) throws EntityNotFoundException, OptimisticLockingException, ReportingException, InvalidTypeException {
+        CheckInfrastruktureinrichtungTyp(
+            Rolle.BEDARFSMELDUNG_KITA,
+            infrastruktureinrichtungDto.getInfrastruktureinrichtungTyp(),
+            null
+        );
         var model = this.infrastruktureinrichtungApiMapper.dto2Model(infrastruktureinrichtungDto);
         model = this.infrastruktureinrichtungService.saveInfrastruktureinrichtung(model);
         final var saved = this.infrastruktureinrichtungApiMapper.model2Dto(model);
@@ -151,6 +171,11 @@ public class InfrastruktureinrichtungController {
                 content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
             ),
             @ApiResponse(
+                responseCode = "403",
+                description = "FORBIDDEN_REQUEST -> Unerwarteter Infrastruktureinrichtung Typ.",
+                content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
+            ),
+            @ApiResponse(
                 responseCode = "412",
                 description = "PRECONDITION_FAILED -> In der Anwendung ist bereits eine neuere Version der Entität gespeichert.",
                 content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
@@ -162,7 +187,12 @@ public class InfrastruktureinrichtungController {
     )
     public ResponseEntity<InfrastruktureinrichtungDto> createInfrastruktureinrichtungBedarfsmeldungSozialplanung(
         @RequestBody @Valid @NotNull final InfrastruktureinrichtungDto infrastruktureinrichtungDto
-    ) throws EntityNotFoundException, OptimisticLockingException, ReportingException {
+    ) throws EntityNotFoundException, OptimisticLockingException, ReportingException, InvalidTypeException {
+        CheckInfrastruktureinrichtungTyp(
+            Rolle.BEDARFSMELDUNG_SOZ,
+            infrastruktureinrichtungDto.getInfrastruktureinrichtungTyp(),
+            null
+        );
         var model = this.infrastruktureinrichtungApiMapper.dto2Model(infrastruktureinrichtungDto);
         model = this.infrastruktureinrichtungService.saveInfrastruktureinrichtung(model);
         final var saved = this.infrastruktureinrichtungApiMapper.model2Dto(model);
@@ -222,6 +252,11 @@ public class InfrastruktureinrichtungController {
                 content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
             ),
             @ApiResponse(
+                responseCode = "403",
+                description = "FORBIDDEN_REQUEST -> Unerwarteter Infrastruktureinrichtung Typ.",
+                content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
+            ),
+            @ApiResponse(
                 responseCode = "404",
                 description = "NOT_FOUND -> Es gibt keine Infrastruktureinrichtung mit der ID.",
                 content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
@@ -238,7 +273,12 @@ public class InfrastruktureinrichtungController {
     )
     public ResponseEntity<InfrastruktureinrichtungDto> updateInfrastruktureinrichtungBedarfsmeldungKita(
         @RequestBody @Valid @NotNull final InfrastruktureinrichtungDto infrastruktureinrichtungDto
-    ) throws EntityNotFoundException, OptimisticLockingException, ReportingException {
+    ) throws EntityNotFoundException, OptimisticLockingException, ReportingException, InvalidTypeException {
+        CheckInfrastruktureinrichtungTyp(
+            Rolle.BEDARFSMELDUNG_KITA,
+            infrastruktureinrichtungDto.getInfrastruktureinrichtungTyp(),
+            null
+        );
         var model = this.infrastruktureinrichtungApiMapper.dto2Model(infrastruktureinrichtungDto);
         model = this.infrastruktureinrichtungService.updateInfrastruktureinrichtung(model);
         final var saved = this.infrastruktureinrichtungApiMapper.model2Dto(model);
@@ -260,6 +300,11 @@ public class InfrastruktureinrichtungController {
                 content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
             ),
             @ApiResponse(
+                responseCode = "403",
+                description = "FORBIDDEN_REQUEST -> Unerwarteter Infrastruktureinrichtung Typ.",
+                content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
+            ),
+            @ApiResponse(
                 responseCode = "404",
                 description = "NOT_FOUND -> Es gibt keine Infrastruktureinrichtung mit der ID.",
                 content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
@@ -276,7 +321,12 @@ public class InfrastruktureinrichtungController {
     )
     public ResponseEntity<InfrastruktureinrichtungDto> updateInfrastruktureinrichtungBedarfsmeldungSozialplanung(
         @RequestBody @Valid @NotNull final InfrastruktureinrichtungDto infrastruktureinrichtungDto
-    ) throws EntityNotFoundException, OptimisticLockingException, ReportingException {
+    ) throws EntityNotFoundException, OptimisticLockingException, ReportingException, InvalidTypeException {
+        CheckInfrastruktureinrichtungTyp(
+            Rolle.BEDARFSMELDUNG_SOZ,
+            infrastruktureinrichtungDto.getInfrastruktureinrichtungTyp(),
+            null
+        );
         var model = this.infrastruktureinrichtungApiMapper.dto2Model(infrastruktureinrichtungDto);
         model = this.infrastruktureinrichtungService.updateInfrastruktureinrichtung(model);
         final var saved = this.infrastruktureinrichtungApiMapper.model2Dto(model);
@@ -322,6 +372,11 @@ public class InfrastruktureinrichtungController {
                 content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
             ),
             @ApiResponse(
+                responseCode = "403",
+                description = "FORBIDDEN_REQUEST -> Unerwarteter Infrastruktureinrichtung Typ.",
+                content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
+            ),
+            @ApiResponse(
                 responseCode = "409",
                 description = "CONFLICT -> Die Infrastruktureinrichtung referenziert ein Bauvorhaben.",
                 content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
@@ -333,7 +388,8 @@ public class InfrastruktureinrichtungController {
     )
     public ResponseEntity<Void> deleteInfrastruktureinrichtungBedarfsmeldungKitaById(
         @PathVariable @NotNull final UUID id
-    ) throws EntityNotFoundException, EntityIsReferencedException {
+    ) throws EntityNotFoundException, EntityIsReferencedException, InvalidTypeException {
+        CheckInfrastruktureinrichtungTyp(Rolle.BEDARFSMELDUNG_KITA, null, id);
         this.infrastruktureinrichtungService.deleteInfrastruktureinrichtungById(id);
         return ResponseEntity.noContent().build();
     }
@@ -350,6 +406,11 @@ public class InfrastruktureinrichtungController {
                 content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
             ),
             @ApiResponse(
+                responseCode = "403",
+                description = "FORBIDDEN_REQUEST -> Unerwarteter Infrastruktureinrichtung Typ.",
+                content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
+            ),
+            @ApiResponse(
                 responseCode = "409",
                 description = "CONFLICT -> Die Infrastruktureinrichtung referenziert ein Bauvorhaben.",
                 content = @Content(schema = @Schema(implementation = InformationResponseDto.class))
@@ -361,8 +422,38 @@ public class InfrastruktureinrichtungController {
     )
     public ResponseEntity<Void> deleteInfrastruktureinrichtungBedarfsmeldungSozialplanungById(
         @PathVariable @NotNull final UUID id
-    ) throws EntityNotFoundException, EntityIsReferencedException {
+    ) throws EntityNotFoundException, EntityIsReferencedException, InvalidTypeException {
+        CheckInfrastruktureinrichtungTyp(Rolle.BEDARFSMELDUNG_SOZ, null, id);
         this.infrastruktureinrichtungService.deleteInfrastruktureinrichtungById(id);
         return ResponseEntity.noContent().build();
+    }
+
+    public void CheckInfrastruktureinrichtungTyp(
+        Rolle rolle,
+        InfrastruktureinrichtungTyp infrastruktureinrichtungTyp,
+        UUID infrastruktureinrichtungId
+    ) throws EntityNotFoundException, InvalidTypeException {
+        final InfrastruktureinrichtungTyp typ =
+            infrastruktureinrichtungTyp != null
+                ? infrastruktureinrichtungTyp
+                : this.infrastruktureinrichtungRepository
+                      .findInfrastruktureinrichtungTypById(infrastruktureinrichtungId)
+                      .orElseThrow(() ->
+                          new EntityNotFoundException(
+                              "Keine Infrastruktureinrichtung mit der ID " + infrastruktureinrichtungId + " gefunden."
+                          )
+                      );
+
+        var valid = switch (rolle) {
+            case Rolle.BEDARFSMELDUNG_KITA -> typ == InfrastruktureinrichtungTyp.KINDERKRIPPE ||
+                typ == InfrastruktureinrichtungTyp.KINDERGARTEN;
+            case Rolle.BEDARFSMELDUNG_SOZ -> typ == InfrastruktureinrichtungTyp.NACHBARSCHAFTSTREFF;
+            default -> true;
+        };
+        if (!valid) {
+            final var message = "Infrastruktureinrichtung Typ nicht erlaubt.";
+            log.error(message);
+            throw new InvalidTypeException(message);
+        }
     }
 }

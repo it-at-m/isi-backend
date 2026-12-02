@@ -7,10 +7,8 @@ import de.muenchen.isi.api.dto.infrastruktureinrichtung.Infrastruktureinrichtung
 import de.muenchen.isi.api.dto.infrastruktureinrichtung.KindergartenDto;
 import de.muenchen.isi.api.dto.infrastruktureinrichtung.KinderkrippeDto;
 import de.muenchen.isi.api.dto.infrastruktureinrichtung.MittelschuleDto;
-import de.muenchen.isi.api.dto.infrastruktureinrichtung.NachbarschaftstreffDto;
 import de.muenchen.isi.infrastructure.entity.enums.lookup.Einrichtungstraeger;
 import de.muenchen.isi.infrastructure.entity.enums.lookup.StatusInfrastruktureinrichtung;
-import de.muenchen.isi.infrastructure.entity.infrastruktureinrichtung.HausFuerKinder;
 import jakarta.validation.ConstraintValidator;
 import jakarta.validation.ConstraintValidatorContext;
 import lombok.NoArgsConstructor;
@@ -40,26 +38,28 @@ public class EinrichtungstraegerValidator
         // Kinderkrippe and Kindergarten must always have a valid einrichtungstraeger regardless of status
         if (value instanceof KinderkrippeDto dtoKk) {
             var einrichtungstraeger = dtoKk.getEinrichtungstraeger();
-            return this.isValidEinrichtungstraeger(einrichtungstraeger);
-        } else if (value instanceof KindergartenDto dtoKg) {
+            return this.isValidEinrichtungstraegerKinderkrippeKindergarten(einrichtungstraeger);
+        }
+        if (value instanceof KindergartenDto dtoKg) {
             var einrichtungstraeger = dtoKg.getEinrichtungstraeger();
-            return this.isValidEinrichtungstraeger(einrichtungstraeger);
-        } else if (value instanceof HausFuerKinderDto dtoHk) {
-            var einrichtungstraeger = dtoHk.getEinrichtungstraeger();
-            return this.isValidEinrichtungstraeger(einrichtungstraeger);
+            return this.isValidEinrichtungstraegerKinderkrippeKindergarten(einrichtungstraeger);
         }
 
         if (isStatusBestand(value)) {
             switch (value) {
-                case GrundschuleDto dto3 -> {
+                case GrundschuleDto dto4 -> {
+                    var einrichtungstraeger = dto4.getSchule().getEinrichtungstraeger();
+                    return this.isValidEinrichtungstraegerSchule(einrichtungstraeger);
+                }
+                case MittelschuleDto dto3 -> {
                     var einrichtungstraeger = dto3.getSchule().getEinrichtungstraeger();
                     return this.isValidEinrichtungstraegerSchule(einrichtungstraeger);
                 }
-                case MittelschuleDto dto2 -> {
-                    var einrichtungstraeger = dto2.getSchule().getEinrichtungstraeger();
-                    return this.isValidEinrichtungstraegerSchule(einrichtungstraeger);
+                case GsNachmittagBetreuungDto dto2 -> {
+                    var einrichtungstraeger = dto2.getEinrichtungstraeger();
+                    return this.isValidEinrichtungstraeger(einrichtungstraeger);
                 }
-                case GsNachmittagBetreuungDto dto1 -> {
+                case HausFuerKinderDto dto1 -> {
                     var einrichtungstraeger = dto1.getEinrichtungstraeger();
                     return this.isValidEinrichtungstraeger(einrichtungstraeger);
                 }
@@ -107,6 +107,20 @@ public class EinrichtungstraegerValidator
         return (
             ObjectUtils.isNotEmpty(einrichtungstraeger) &&
             Einrichtungstraeger.getEinrichtungstraeger().contains(einrichtungstraeger)
+        );
+    }
+
+    /**
+     * Überprüft, ob der gegebene {@link Einrichtungstraeger} gültig ist.
+     * Gültig bedeutet, dass der Einrichtungsträger in der Liste der Einrichtungsträger enthalten ist.
+     *
+     * @param einrichtungstraeger Der zu überprüfende {@link Einrichtungstraeger}.
+     * @return True, wenn der Einrichtungsträger gültig ist, ansonsten false.
+     */
+    public boolean isValidEinrichtungstraegerKinderkrippeKindergarten(final Einrichtungstraeger einrichtungstraeger) {
+        return (
+            einrichtungstraeger == null ||
+            Einrichtungstraeger.getEinrichtungstraegerKinderkrippeKindergarten().contains(einrichtungstraeger)
         );
     }
 }

@@ -24,10 +24,29 @@ public enum Einrichtungstraeger implements ILookup {
     private final String bezeichnung;
 
     public static List<Einrichtungstraeger> getEinrichtungstraegerSchulen() {
-        return List.of(UNSPECIFIED, STAEDTISCHE_EINRICHTUNG, FREIE_GEMEINNUETZIGE_SONSTIGE, STAATLICHE_EINRICHTUNG);
+        return List.of(
+            UNSPECIFIED,
+            STAEDTISCHE_EINRICHTUNG,
+            FREIE_GEMEINNUETZIGE_SONSTIGE,
+            STAATLICHE_EINRICHTUNG,
+            PRIVATE_TRAEGERSCHAFT,
+            KIRCHLICHE_TRAEGERSCHAFT
+        );
     }
 
     public static List<Einrichtungstraeger> getEinrichtungstraeger() {
+        return List.of(
+            UNSPECIFIED,
+            STAEDTISCHE_EINRICHTUNG,
+            EINRICHTUNG_BETRIEBSTRAEGERSCHAFT,
+            FREIE_GEMEINNUETZIGE_SONSTIGE,
+            EINRICHTUNG_GESAMTSTAEDTISCH,
+            ELTERN_KIND_INITIATIVE,
+            STAATLICHE_EINRICHTUNG
+        );
+    }
+
+    public static List<Einrichtungstraeger> getEinrichtungstraegerKinderkrippeKindergarten() {
         return List.of(
             UNSPECIFIED,
             STAEDTISCHE_EINRICHTUNG,

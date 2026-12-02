@@ -86,9 +86,15 @@ public class EinrichtungstraegerValidatorTest {
         final KindergartenDto value = new KindergartenDto();
 
         assertThat(this.validator.isValid(null, null), is(false));
-        assertThat(this.validator.isValid(value, null), is(false));
+        assertThat(this.validator.isValid(value, null), is(true));
 
         value.setStatus(StatusInfrastruktureinrichtung.BESTAND);
+        assertThat(this.validator.isValid(value, null), is(true));
+
+        value.setEinrichtungstraeger(Einrichtungstraeger.STAATLICHE_EINRICHTUNG);
+        assertThat(this.validator.isValid(value, null), is(false));
+
+        value.setEinrichtungstraeger(Einrichtungstraeger.EINRICHTUNG_GESAMTSTAEDTISCH);
         assertThat(this.validator.isValid(value, null), is(false));
 
         value.setEinrichtungstraeger(Einrichtungstraeger.STAEDTISCHE_EINRICHTUNG);
@@ -103,9 +109,15 @@ public class EinrichtungstraegerValidatorTest {
         final KinderkrippeDto value = new KinderkrippeDto();
 
         assertThat(this.validator.isValid(null, null), is(false));
-        assertThat(this.validator.isValid(value, null), is(false));
+        assertThat(this.validator.isValid(value, null), is(true));
 
         value.setStatus(StatusInfrastruktureinrichtung.BESTAND);
+        assertThat(this.validator.isValid(value, null), is(true));
+
+        value.setEinrichtungstraeger(Einrichtungstraeger.STAATLICHE_EINRICHTUNG);
+        assertThat(this.validator.isValid(value, null), is(false));
+
+        value.setEinrichtungstraeger(Einrichtungstraeger.EINRICHTUNG_GESAMTSTAEDTISCH);
         assertThat(this.validator.isValid(value, null), is(false));
 
         value.setEinrichtungstraeger(Einrichtungstraeger.STAEDTISCHE_EINRICHTUNG);
@@ -124,17 +136,26 @@ public class EinrichtungstraegerValidatorTest {
 
         einrichtungstraeger = Einrichtungstraeger.ELTERN_KIND_INITIATIVE;
         assertThat(this.validator.isValidEinrichtungstraegerSchule(einrichtungstraeger), is(false));
+
+        einrichtungstraeger = Einrichtungstraeger.PRIVATE_TRAEGERSCHAFT;
+        assertThat(this.validator.isValidEinrichtungstraegerSchule(einrichtungstraeger), is(true));
+
+        einrichtungstraeger = Einrichtungstraeger.EINRICHTUNG_GESAMTSTAEDTISCH;
+        assertThat(this.validator.isValidEinrichtungstraegerSchule(einrichtungstraeger), is(false));
     }
 
     @Test
-    void isValidEinrichutngstraegere() {
+    void isValidEinrichtungstraeger() {
         Einrichtungstraeger einrichtungstraeger = Einrichtungstraeger.ELTERN_KIND_INITIATIVE;
 
         assertThat(this.validator.isValidEinrichtungstraeger(null), is(false));
         assertThat(this.validator.isValidEinrichtungstraeger(einrichtungstraeger), is(true));
 
         einrichtungstraeger = Einrichtungstraeger.STAATLICHE_EINRICHTUNG;
-        assertThat(this.validator.isValidEinrichtungstraeger(einrichtungstraeger), is(false));
+        assertThat(this.validator.isValidEinrichtungstraeger(einrichtungstraeger), is(true));
+
+        einrichtungstraeger = Einrichtungstraeger.STAATLICHE_EINRICHTUNG;
+        assertThat(this.validator.isValidEinrichtungstraegerKinderkrippeKindergarten(einrichtungstraeger), is(false));
     }
 
     @Test
