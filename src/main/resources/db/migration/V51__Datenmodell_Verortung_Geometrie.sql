@@ -68,8 +68,11 @@ FROM verortung_alt v
          CROSS JOIN LATERAL jsonb_array_elements(CASE jsonb_typeof(g -> 'flurstuecke') WHEN 'array' THEN g -> 'flurstuecke' ELSE '[]' END) f
 WHERE jsonb_typeof(f -> 'multiPolygon' -> 'coordinates') = 'array';
 
--- ST_GeomFromGeoJSON bricht bei einer Position mit nur einer Ordinate ohne Angabe des Eigentümers ab und
--- überspringt leere Positionen stillschweigend, was den Ring verfälscht. Deshalb vorab mit den betroffenen IDs abbrechen.
+-- ST_GeomFromGeoJSON bricht bei falsch verschachtelten Koordinaten ohne Angabe des Eigentümers ab, überspringt leere
+-- Positionen stillschweigend und liest eine Ordinate, die keine Zahl ist, als 0. Deshalb vorab mit den betroffenen IDs
+-- abbrechen. Jede Ebene (Polygon, Ring, Position) muss ein Array sein, jede Position mindestens zwei Zahlen haben.
+-- Im strict-Modus ergibt ein Zugriff auf eine falsche Ebene im Filter "unknown". Durch die Prüfung des Typs vorne im
+-- "||" ist der Filter dann trotzdem wahr.
 DO
 $$
 DECLARE
@@ -79,9 +82,31 @@ BEGIN
     FROM (SELECT id, verortung -> 'multiPolygon' -> 'coordinates' AS koordinaten FROM verortung_alt
           UNION ALL
           SELECT id, multi_polygon -> 'coordinates' FROM flurstueck_alt) g
-    WHERE jsonb_path_exists(koordinaten, 'strict $[*][*][*] ? (@.type() != "array" || @.size() < 2)');
+    WHERE jsonb_path_exists(koordinaten, 'strict $[*] ? (@.type() != "array"
+        || exists(@[*] ? (@.type() != "array"
+            || exists(@[*] ? (@.type() != "array" || @.size() < 2
+                || @[0].type() != "number" || @[1].type() != "number")))))');
     IF betroffen IS NOT NULL THEN
-        RAISE EXCEPTION 'Verortung mit Position aus weniger als zwei Ordinaten (Umgriff oder Flurstück), Eigentümer: %', betroffen;
+        RAISE EXCEPTION 'Verortung mit ungültigen Koordinaten (Umgriff oder Flurstück), Eigentümer: %', betroffen;
+    END IF;
+END;
+$$;
+
+-- Ein Flurstück kann in einer Verortung mehrfach vorkommen. Gleiche Polygone werden unten zusammengefasst,
+-- verschiedene Polygone für dasselbe Flurstück lassen sich nicht sinnvoll auflösen.
+DO
+$$
+DECLARE
+    betroffen text;
+BEGIN
+    SELECT string_agg(id || ' (Gemarkung ' || COALESCE(gemarkung_nummer::text, 'null') || ', Flurstück '
+                          || COALESCE(nummer, 'null') || ')', ', ' ORDER BY id, gemarkung_nummer, nummer) INTO betroffen
+    FROM (SELECT id, gemarkung_nummer, nummer
+          FROM flurstueck_alt
+          GROUP BY id, gemarkung_nummer, nummer
+          HAVING count(DISTINCT ST_AsEWKB(ST_Normalize(ST_Force2D(ST_GeomFromGeoJSON(multi_polygon))))) > 1) konflikt;
+    IF betroffen IS NOT NULL THEN
+        RAISE EXCEPTION 'Flurstück mehrfach mit verschiedenen Polygonen: %', betroffen;
     END IF;
 END;
 $$;

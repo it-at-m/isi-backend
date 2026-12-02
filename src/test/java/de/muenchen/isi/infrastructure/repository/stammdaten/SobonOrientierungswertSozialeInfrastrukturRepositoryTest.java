@@ -97,8 +97,26 @@ public class SobonOrientierungswertSozialeInfrastrukturRepositoryTest {
             new BigDecimal("8000.513400000000000")
         );
 
+        // Ein älterer Wert und einer mit anderer Altersklasse, aber sonst gleichem Schlüssel. Ohne absteigende
+        // Sortierung nach gueltigAb bzw. ohne Filter auf die Altersklasse würde einer davon gefunden.
+        final var orientierungswert1Aelter = kopie(
+            orientierungswert1,
+            LocalDate.parse("2020-01-01"),
+            orientierungswert1.getAltersklasse()
+        );
+        final var orientierungswert1AndereAltersklasse = kopie(
+            orientierungswert1,
+            LocalDate.parse("2021-06-01"),
+            Altersklasse.DREI_SECHSEINHALB
+        );
         this.sobonOrientierungswertSozialeInfrastrukturRepository.saveAll(
-            List.of(orientierungswert1, orientierungswert2, orientierungswert3)
+            List.of(
+                orientierungswert1Aelter,
+                orientierungswert1AndereAltersklasse,
+                orientierungswert1,
+                orientierungswert2,
+                orientierungswert3
+            )
         );
 
         Optional<SobonOrientierungswertSozialeInfrastruktur> result1 =
@@ -290,6 +308,31 @@ public class SobonOrientierungswertSozialeInfrastrukturRepositoryTest {
         Assertions.assertThrows(NoSuchElementException.class, () -> result1.get());
         Assertions.assertThrows(NoSuchElementException.class, () -> result2.get());
         Assertions.assertThrows(NoSuchElementException.class, () -> result4.get());
+    }
+
+    private SobonOrientierungswertSozialeInfrastruktur kopie(
+        final SobonOrientierungswertSozialeInfrastruktur original,
+        final LocalDate gueltigAb,
+        final Altersklasse altersklasse
+    ) {
+        return createOrientierungswert(
+            original.getFoerderartBezeichnung(),
+            gueltigAb,
+            original.getJahrBezeichnung(),
+            original.getEinrichtungstyp(),
+            altersklasse,
+            BigDecimal.ONE,
+            BigDecimal.ONE,
+            BigDecimal.ONE,
+            BigDecimal.ONE,
+            BigDecimal.ONE,
+            BigDecimal.ONE,
+            BigDecimal.ONE,
+            BigDecimal.ONE,
+            BigDecimal.ONE,
+            BigDecimal.ONE,
+            BigDecimal.ONE
+        );
     }
 
     private SobonOrientierungswertSozialeInfrastruktur createOrientierungswert(

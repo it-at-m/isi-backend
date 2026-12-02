@@ -164,6 +164,31 @@ class VerortungGeometrieServiceTest {
     }
 
     @Test
+    void fehlendeUndLeereFlurstuecksnummerBleibenGetrennt() {
+        final var id = UUID.randomUUID();
+        final var verortung = verortung(11.0);
+        verortung.setGemarkungen(Set.of(gemarkungMitNummern(11.0, 12.0)));
+
+        verortungGeometrieService.synchronisieren(id, verortung);
+        schreibenUndLeeren();
+
+        assertThat(verortungGeometrieRepository.findById(id).orElseThrow().getFlurstuecke().size(), is(2));
+
+        final var geladen = verortung(11.0);
+        geladen.setMultiPolygon(null);
+        geladen.setGemarkungen(Set.of(gemarkungMitNummern(null, null)));
+        final var bauvorhaben = new BauvorhabenModel();
+        bauvorhaben.setVerortung(geladen);
+
+        verortungGeometrieService.ergaenzen(id, bauvorhaben);
+
+        for (final var flurstueck : geladen.getGemarkungen().iterator().next().getFlurstuecke()) {
+            final var x = flurstueck.getMultiPolygon().getCoordinates().get(0).get(0).get(0).get(0).doubleValue();
+            assertThat(x, is(flurstueck.getNummer() == null ? 11.0 : 12.0));
+        }
+    }
+
+    @Test
     void ergaenzenOhneVerortungOderGeometrieAendertNichts() {
         final var ohneVerortung = new BauvorhabenModel();
         verortungGeometrieService.ergaenzen(UUID.randomUUID(), ohneVerortung);
@@ -214,6 +239,21 @@ class VerortungGeometrieServiceTest {
         verortung.setGemarkungen(Set.of(gemarkung));
         verortung.setStadtbezirke(Set.of(stadtbezirk));
         return verortung;
+    }
+
+    /** Ein Flurstück ohne Nummer und eines mit leerer Nummer, jeweils mit eigenem Polygon (null: ohne Polygon). */
+    private static GemarkungModel gemarkungMitNummern(final Double xOhneNummer, final Double xLeereNummer) {
+        final var ohneNummer = new FlurstueckModel();
+        ohneNummer.setZaehler(1L);
+        ohneNummer.setMultiPolygon(xOhneNummer == null ? null : quadrat(xOhneNummer));
+        final var leereNummer = new FlurstueckModel();
+        leereNummer.setNummer("");
+        leereNummer.setZaehler(2L);
+        leereNummer.setMultiPolygon(xLeereNummer == null ? null : quadrat(xLeereNummer));
+        final var gemarkung = new GemarkungModel();
+        gemarkung.setNummer(BigDecimal.valueOf(1900));
+        gemarkung.setFlurstuecke(Set.of(ohneNummer, leereNummer));
+        return gemarkung;
     }
 
     private static MultiPolygonGeometryModel quadrat(final double x) {

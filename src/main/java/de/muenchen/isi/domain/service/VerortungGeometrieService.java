@@ -21,7 +21,6 @@ import java.util.HexFormat;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
-import java.util.Objects;
 import java.util.UUID;
 import java.util.stream.Collectors;
 import lombok.RequiredArgsConstructor;
@@ -196,9 +195,13 @@ public class VerortungGeometrieService {
     /**
      * Unabhängig von der Skalierung der Nummer, da numeric-Spalten und JSON diese unterschiedlich liefern können.
      */
+    /**
+     * Wie der Unique-Key der Tabelle unterscheidet der Schlüssel eine fehlende von einer leeren Flurstücksnummer.
+     * Die Gemarkungsnummer enthält kein "|", deshalb steht der Trenner nur vor einer vorhandenen Nummer.
+     */
     private static String schluessel(final BigDecimal gemarkungNummer, final String nummer) {
         final var gemarkung = gemarkungNummer == null ? "" : gemarkungNummer.stripTrailingZeros().toPlainString();
-        return gemarkung + "|" + Objects.toString(nummer, "");
+        return nummer == null ? gemarkung : gemarkung + "|" + nummer;
     }
 
     private static String berechneHash(final MultiPolygon umgriff, final List<VerortungFlurstueck> flurstuecke) {

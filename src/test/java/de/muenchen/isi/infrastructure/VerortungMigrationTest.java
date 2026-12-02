@@ -116,13 +116,7 @@ class VerortungMigrationTest {
     }
 
     private static void bauvorhaben(final String id, final String verortung) {
-        jdbc.update(
-            """
-            INSERT INTO isidbuser.bauvorhaben (id, name_vorhaben, sobon_relevant, verfahrensstand, verortung)
-            VALUES (?, 'Bauvorhaben', 'FALSE', 'VORABFRAGE_OHNE_KONKRETEN_STAND', ?::jsonb)""",
-            id,
-            verortung
-        );
+        bauvorhaben(jdbc, id, verortung);
     }
 
     private static String verortung(final String tabelle, final String id) {
@@ -185,7 +179,7 @@ class VerortungMigrationTest {
             zahl(
                 """
                 SELECT count(*) FROM isidbuser.bauvorhaben b JOIN isidbuser.verortung_geometrie g ON g.id = b.id
-                WHERE ST_Intersects(g.umgriff, ST_SetSRID(ST_GeomFromGeoJSON(b.verortung -> 'centroid'), 4326))"""
+                WHERE ST_Contains(g.umgriff, ST_SetSRID(ST_GeomFromGeoJSON(b.verortung -> 'centroid'), 4326))"""
             ),
             is(2L)
         );
@@ -283,36 +277,22 @@ class VerortungMigrationTest {
     }
 
     /**
-     * PostGIS überspringt leere Positionen stillschweigend und bricht bei einer Ordinate ohne Angabe des Eigentümers ab.
-     * V51 bricht deshalb vorab ab und nennt die betroffenen Eigentümer. Eigene Datenbank, weil die Migration scheitert.
+     * PostGIS überspringt leere Positionen stillschweigend, liest eine Ordinate, die keine Zahl ist, als 0 und bricht
+     * bei falscher Verschachtelung ohne Angabe des Eigentümers ab. V51 bricht deshalb vorab ab und nennt die
+     * betroffenen Eigentümer. Eigene Datenbank, weil die Migration scheitert.
      */
     @Test
-    void positionMitWenigerAlsZweiOrdinatenBrichtMitBetroffenenIdsAb() {
-        final var dataSource = new SimpleDriverDataSource(
-            new ContainerDatabaseDriver(),
-            URL.replace("verortungmigration", "verortungmigrationfehler")
-        );
-        final var flyway = Flyway.configure()
-            .dataSource(dataSource)
-            .schemas("isidbuser")
-            .locations("classpath:db/migration");
-        flyway.target("50").load().migrate();
-
+    void ungueltigeKoordinatenBrechenMitBetroffenenIdsAb() {
+        final var datenbank = datenbankBisV50("verortungmigrationkoordinaten");
         final var leerePosition = UUID.randomUUID().toString();
         final var eineOrdinate = UUID.randomUUID().toString();
+        final var ordinateNull = UUID.randomUUID().toString();
+        final var ordinateText = UUID.randomUUID().toString();
+        final var ringNull = UUID.randomUUID().toString();
         final var gueltig = UUID.randomUUID().toString();
-        final var datenbank = new JdbcTemplate(dataSource);
-        final var insert = """
-        INSERT INTO isidbuser.bauvorhaben (id, name_vorhaben, sobon_relevant, verfahrensstand, verortung)
-        VALUES (?, 'Bauvorhaben', 'FALSE', 'VORABFRAGE_OHNE_KONKRETEN_STAND', ?::jsonb)""";
-        datenbank.update(
-            insert,
-            leerePosition,
-            """
-            {"multiPolygon":{"type":"MultiPolygon","coordinates":[[[[11.0,48.0],[],[11.1,48.1],[11.0,48.1],[11.0,48.0]]]]}}"""
-        );
-        datenbank.update(
-            insert,
+        bauvorhaben(datenbank, leerePosition, umgriff("[[[[11.0,48.0],[],[11.1,48.1],[11.0,48.1],[11.0,48.0]]]]"));
+        bauvorhaben(
+            datenbank,
             eineOrdinate,
             """
             {"multiPolygon":%s,"gemarkungen":[{"nummer":1900,"flurstuecke":[{"nummer":"1","multiPolygon":
@@ -320,20 +300,85 @@ class VerortungMigrationTest {
                 QUADRAT
             )
         );
-        datenbank.update(insert, gueltig, NUR_UMGRIFF);
+        bauvorhaben(datenbank, ordinateNull, umgriff("[[[[11.0,48.0],[11.1,null],[11.1,48.1],[11.0,48.0]]]]"));
+        bauvorhaben(datenbank, ordinateText, umgriff("[[[[11.0,48.0],[\"11.1\",48.0],[11.1,48.1],[11.0,48.0]]]]"));
+        bauvorhaben(datenbank, ringNull, umgriff("[[null]]"));
+        bauvorhaben(datenbank, gueltig, NUR_UMGRIFF);
 
-        final var fehler = assertThrows(FlywayException.class, () ->
-            Flyway.configure()
-                .dataSource(dataSource)
-                .schemas("isidbuser")
-                .locations("classpath:db/migration")
-                .load()
-                .migrate()
-        );
+        final var fehler = assertThrows(FlywayException.class, () -> migrieren(datenbank));
 
-        assertThat(fehler.getMessage(), containsString("weniger als zwei Ordinaten"));
+        assertThat(fehler.getMessage(), containsString("ungültigen Koordinaten"));
         assertThat(fehler.getMessage(), containsString(leerePosition));
         assertThat(fehler.getMessage(), containsString(eineOrdinate));
+        assertThat(fehler.getMessage(), containsString(ordinateNull));
+        assertThat(fehler.getMessage(), containsString(ordinateText));
+        assertThat(fehler.getMessage(), containsString(ringNull));
         assertThat(fehler.getMessage(), not(containsString(gueltig)));
+    }
+
+    /**
+     * Kommt ein Flurstück in einer Verortung mehrfach mit verschiedenen Polygonen vor, bricht V51 mit Eigentümer und
+     * Flurstück ab. Gleiche Polygone, auch mit anderem Startpunkt des Rings, werden weiterhin zusammengefasst.
+     */
+    @Test
+    void flurstueckMitVerschiedenenPolygonenBrichtMitBetroffenenIdsAb() {
+        final var datenbank = datenbankBisV50("verortungmigrationflurstueck");
+        final var verschieden = UUID.randomUUID().toString();
+        final var gleich = UUID.randomUUID().toString();
+        final var flurstuecke = """
+        {"multiPolygon":%s,"gemarkungen":[{"nummer":1900,"flurstuecke":[
+          {"nummer":"7","zaehler":7,"multiPolygon":%s},
+          {"nummer":"7","zaehler":7,"gemarkungNummer":1900,"multiPolygon":%s}]}]}""";
+        final var verschoben = """
+        {"type":"MultiPolygon","coordinates":[[[[11.1,48.0],[11.1,48.1],[11.0,48.1],[11.0,48.0],[11.1,48.0]]]]}""";
+        final var anderes = """
+        {"type":"MultiPolygon","coordinates":[[[[12.0,48.0],[12.1,48.0],[12.1,48.1],[12.0,48.0]]]]}""";
+        bauvorhaben(datenbank, verschieden, flurstuecke.formatted(QUADRAT, QUADRAT, anderes));
+        bauvorhaben(datenbank, gleich, flurstuecke.formatted(QUADRAT, QUADRAT, verschoben));
+
+        final var fehler = assertThrows(FlywayException.class, () -> migrieren(datenbank));
+
+        assertThat(fehler.getMessage(), containsString("verschiedenen Polygonen"));
+        assertThat(fehler.getMessage(), containsString(verschieden + " (Gemarkung 1900, Flurstück 7)"));
+        assertThat(fehler.getMessage(), not(containsString(gleich)));
+    }
+
+    private static JdbcTemplate datenbankBisV50(final String name) {
+        final var dataSource = new SimpleDriverDataSource(
+            new ContainerDatabaseDriver(),
+            URL.replace("verortungmigration", name)
+        );
+        Flyway.configure()
+            .dataSource(dataSource)
+            .schemas("isidbuser")
+            .locations("classpath:db/migration")
+            .target("50")
+            .load()
+            .migrate();
+        return new JdbcTemplate(dataSource);
+    }
+
+    private static void migrieren(final JdbcTemplate datenbank) {
+        Flyway.configure()
+            .dataSource(datenbank.getDataSource())
+            .schemas("isidbuser")
+            .locations("classpath:db/migration")
+            .load()
+            .migrate();
+    }
+
+    private static void bauvorhaben(final JdbcTemplate datenbank, final String id, final String verortung) {
+        datenbank.update(
+            """
+            INSERT INTO isidbuser.bauvorhaben (id, name_vorhaben, sobon_relevant, verfahrensstand, verortung)
+            VALUES (?, 'Bauvorhaben', 'FALSE', 'VORABFRAGE_OHNE_KONKRETEN_STAND', ?::jsonb)""",
+            id,
+            verortung
+        );
+    }
+
+    private static String umgriff(final String koordinaten) {
+        return """
+        {"multiPolygon":{"type":"MultiPolygon","coordinates":%s}}""".formatted(koordinaten);
     }
 }
