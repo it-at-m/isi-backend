@@ -9,6 +9,7 @@ import de.muenchen.isi.api.validation.VerfahrensstandBaugenehmigungsverfahrenVal
 import de.muenchen.isi.api.validation.Vollstaendig;
 import de.muenchen.isi.infrastructure.entity.enums.lookup.Verfahrensstand;
 import jakarta.validation.Valid;
+import jakarta.validation.constraints.Future;
 import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
@@ -47,6 +48,7 @@ public class BaugenehmigungsverfahrenAngelegtDto extends AbfrageAngelegtDto {
     private List<@Valid DokumentDto> dokumente;
 
     @NotNull
+    @Future(groups = Vollstaendig.class, message = "Die Bearbeitungsfrist muss in der Zukunft liegen.")
     private LocalDate fristBearbeitung;
 
     @NotEmpty(groups = Vollstaendig.class)

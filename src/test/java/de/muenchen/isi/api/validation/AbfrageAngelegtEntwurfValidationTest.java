@@ -5,6 +5,7 @@ import static org.hamcrest.Matchers.containsInAnyOrder;
 import static org.hamcrest.Matchers.empty;
 import static org.hamcrest.Matchers.hasItem;
 import static org.hamcrest.Matchers.is;
+import static org.hamcrest.Matchers.not;
 
 import de.muenchen.isi.api.dto.abfrageAngelegt.AbfragevarianteBauleitplanverfahrenAngelegtDto;
 import de.muenchen.isi.api.dto.abfrageAngelegt.BauleitplanverfahrenAngelegtDto;
@@ -73,6 +74,27 @@ class AbfrageAngelegtEntwurfValidationTest {
     }
 
     @Test
+    void entwurfOhneSobonRelevantIsInvalid() {
+        final var entwurf = createEntwurf();
+        entwurf.setSobonRelevant(UncertainBoolean.UNSPECIFIED);
+        assertThat(propertyPaths(validator.validate(entwurf)), containsInAnyOrder("sobonRelevant"));
+    }
+
+    @Test
+    void entwurfOhneBearbeitungsfristIsInvalid() {
+        final var entwurf = createEntwurf();
+        entwurf.setFristBearbeitung(null);
+        assertThat(propertyPaths(validator.validate(entwurf)), containsInAnyOrder("fristBearbeitung"));
+    }
+
+    @Test
+    void entwurfMitBearbeitungsfristInDerVergangenheitIsValid() {
+        final var entwurf = createEntwurf();
+        entwurf.setFristBearbeitung(LocalDate.now().minusDays(1));
+        assertThat(propertyPaths(validator.validate(entwurf)), is(empty()));
+    }
+
+    @Test
     void entwurfOhneNameIsInvalid() {
         final var entwurf = createEntwurf();
         entwurf.setName(" ");
@@ -103,7 +125,23 @@ class AbfrageAngelegtEntwurfValidationTest {
         final var paths = propertyPaths(validator.validate(createEntwurf(), Default.class, Vollstaendig.class));
         assertThat(
             paths,
-            containsInAnyOrder("", "sobonRelevant", "verfahrensstand", "abfragevariantenBauleitplanverfahren")
+            containsInAnyOrder("", "verfahrensstand", "fristBearbeitung", "abfragevariantenBauleitplanverfahren")
+        );
+    }
+
+    @Test
+    void bearbeitungsfristMussBeiFreigabeInDerZukunftLiegen() {
+        final var entwurf = createEntwurf();
+        entwurf.setFristBearbeitung(LocalDate.now());
+        assertThat(
+            propertyPaths(validator.validate(entwurf, Default.class, Vollstaendig.class)),
+            hasItem("fristBearbeitung")
+        );
+
+        entwurf.setFristBearbeitung(LocalDate.now().plusDays(1));
+        assertThat(
+            propertyPaths(validator.validate(entwurf, Default.class, Vollstaendig.class)),
+            not(hasItem("fristBearbeitung"))
         );
     }
 
@@ -119,13 +157,14 @@ class AbfrageAngelegtEntwurfValidationTest {
     }
 
     /**
-     * Ein Entwurf mit den Werten, die das Frontend für nicht ausgefüllte Felder übermittelt.
+     * Ein Entwurf mit Name und SoBoN-relevant sowie den Werten, die das Frontend für nicht ausgefüllte Felder übermittelt.
+     * Die Bearbeitungsfrist 01.01.1970 ist der Platzhalter des Frontends für eine fehlende Angabe.
      */
     private static BauleitplanverfahrenAngelegtDto createEntwurf() {
         final var entwurf = new BauleitplanverfahrenAngelegtDto();
         entwurf.setArtAbfrage(ArtAbfrage.BAULEITPLANVERFAHREN);
         entwurf.setName("Entwurf");
-        entwurf.setSobonRelevant(UncertainBoolean.UNSPECIFIED);
+        entwurf.setSobonRelevant(UncertainBoolean.FALSE);
         entwurf.setVerfahrensstand(Verfahrensstand.UNSPECIFIED);
         entwurf.setFristBearbeitung(LocalDate.EPOCH);
         entwurf.setMitzeichnungBeschlussentwurf(UncertainBoolean.UNSPECIFIED);
