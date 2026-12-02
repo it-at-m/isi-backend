@@ -69,16 +69,22 @@ public class EinrichtungstraegerValidatorTest {
         final HausFuerKinderDto value = new HausFuerKinderDto();
 
         assertThat(this.validator.isValid(null, null), is(false));
-        assertThat(this.validator.isValid(value, null), is(false));
+        assertThat(this.validator.isValid(value, null), is(true));
 
         value.setStatus(StatusInfrastruktureinrichtung.BESTAND);
-        assertThat(this.validator.isValid(value, null), is(false));
+        assertThat(this.validator.isValid(value, null), is(true));
 
         value.setEinrichtungstraeger(Einrichtungstraeger.STAEDTISCHE_EINRICHTUNG);
         assertThat(this.validator.isValid(value, null), is(true));
 
         value.setEinrichtungstraeger(Einrichtungstraeger.UNSPECIFIED);
         assertThat(this.validator.isValid(value, null), is(true));
+
+        value.setEinrichtungstraeger(Einrichtungstraeger.KIRCHLICHE_TRAEGERSCHAFT);
+        assertThat(this.validator.isValid(value, null), is(false));
+
+        value.setEinrichtungstraeger(Einrichtungstraeger.PRIVATE_TRAEGERSCHAFT);
+        assertThat(this.validator.isValid(value, null), is(false));
     }
 
     @Test
