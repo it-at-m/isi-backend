@@ -446,9 +446,9 @@ public class InfrastruktureinrichtungController {
 
         var valid = switch (rolle) {
             case Rolle.BEDARFSMELDUNG_KITA -> typ == InfrastruktureinrichtungTyp.KINDERKRIPPE ||
-                typ == InfrastruktureinrichtungTyp.KINDERGARTEN;
+                typ == InfrastruktureinrichtungTyp.KINDERGARTEN ||
+                typ == InfrastruktureinrichtungTyp.HAUS_FUER_KINDER;
             case Rolle.BEDARFSMELDUNG_SOZ -> typ == InfrastruktureinrichtungTyp.NACHBARSCHAFTSTREFF;
-            default -> true;
         };
         if (!valid) {
             final var message = "Infrastruktureinrichtung Typ nicht erlaubt.";
