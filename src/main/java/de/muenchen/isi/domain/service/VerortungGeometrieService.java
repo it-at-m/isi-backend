@@ -168,13 +168,24 @@ public class VerortungGeometrieService {
                     continue;
                 }
                 final var nummer = gemarkungNummer(gemarkung, flurstueck);
-                flurstuecke.computeIfAbsent(schluessel(nummer, flurstueck.getNummer()), key -> {
+                final var geometrie = toJts(flurstueck.getMultiPolygon());
+                final var vorhanden = flurstuecke.get(schluessel(nummer, flurstueck.getNummer()));
+                if (vorhanden == null) {
                     final var entity = new VerortungFlurstueck();
                     entity.setGemarkungNummer(nummer);
                     entity.setNummer(flurstueck.getNummer());
-                    entity.setGeometrie(toJts(flurstueck.getMultiPolygon()));
-                    return entity;
-                });
+                    entity.setGeometrie(geometrie);
+                    flurstuecke.put(schluessel(nummer, flurstueck.getNummer()), entity);
+                } else if (!vorhanden.getGeometrie().norm().equalsExact(geometrie.norm())) {
+                    // Wie in V51: Gleiche Polygone werden zusammengefasst, verschiedene lassen sich nicht auflösen.
+                    throw new IllegalArgumentException(
+                        "Flurstück " +
+                            flurstueck.getNummer() +
+                            " der Gemarkung " +
+                            nummer +
+                            " ist mehrfach mit verschiedenen Polygonen angegeben."
+                    );
+                }
             }
         }
         return new ArrayList<>(flurstuecke.values());

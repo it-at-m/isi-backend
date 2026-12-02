@@ -1,9 +1,11 @@
 package de.muenchen.isi.domain.service;
 
 import static org.hamcrest.MatcherAssert.assertThat;
+import static org.hamcrest.Matchers.containsString;
 import static org.hamcrest.Matchers.is;
 import static org.hamcrest.Matchers.notNullValue;
 import static org.hamcrest.Matchers.nullValue;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import de.muenchen.isi.IsiBackendApplication;
 import de.muenchen.isi.TestConstants;
@@ -189,6 +191,36 @@ class VerortungGeometrieServiceTest {
     }
 
     @Test
+    void doppeltesFlurstueckMitGleichemPolygonWirdZusammengefasst() {
+        final var id = UUID.randomUUID();
+        final var verortung = verortung(11.0);
+        verortung.setGemarkungen(Set.of(gemarkungMitDoppeltemFlurstueck(quadrat(11.0), verschobenesQuadrat(11.0))));
+
+        verortungGeometrieService.synchronisieren(id, verortung);
+        schreibenUndLeeren();
+
+        assertThat(verortungGeometrieRepository.findById(id).orElseThrow().getFlurstuecke().size(), is(1));
+    }
+
+    @Test
+    void doppeltesFlurstueckMitVerschiedenenPolygonenWirdAbgelehnt() {
+        final var id = UUID.randomUUID();
+        verortungGeometrieService.synchronisieren(id, verortung(11.0));
+        schreibenUndLeeren();
+        final var verortung = verortung(11.0);
+        verortung.setGemarkungen(Set.of(gemarkungMitDoppeltemFlurstueck(quadrat(11.0), quadrat(12.0))));
+
+        final var fehler = assertThrows(IllegalArgumentException.class, () ->
+            verortungGeometrieService.synchronisieren(id, verortung)
+        );
+
+        assertThat(fehler.getMessage(), containsString("Flurstück 7 der Gemarkung 1900"));
+        schreibenUndLeeren();
+        // Die gespeicherten Flurstücke bleiben unverändert.
+        assertThat(verortungGeometrieRepository.findById(id).orElseThrow().getFlurstuecke().size(), is(2));
+    }
+
+    @Test
     void ergaenzenOhneVerortungOderGeometrieAendertNichts() {
         final var ohneVerortung = new BauvorhabenModel();
         verortungGeometrieService.ergaenzen(UUID.randomUUID(), ohneVerortung);
@@ -254,6 +286,46 @@ class VerortungGeometrieServiceTest {
         gemarkung.setNummer(BigDecimal.valueOf(1900));
         gemarkung.setFlurstuecke(Set.of(ohneNummer, leereNummer));
         return gemarkung;
+    }
+
+    /** Dasselbe Flurstück zweimal, einmal mit eigener Gemarkungsnummer, einmal mit der der Gemarkung. */
+    private static GemarkungModel gemarkungMitDoppeltemFlurstueck(
+        final MultiPolygonGeometryModel erstes,
+        final MultiPolygonGeometryModel zweites
+    ) {
+        final var ohneGemarkungNummer = new FlurstueckModel();
+        ohneGemarkungNummer.setNummer("7");
+        ohneGemarkungNummer.setZaehler(7L);
+        ohneGemarkungNummer.setMultiPolygon(erstes);
+        final var mitGemarkungNummer = new FlurstueckModel();
+        mitGemarkungNummer.setNummer("7");
+        mitGemarkungNummer.setZaehler(7L);
+        mitGemarkungNummer.setGemarkungNummer(BigDecimal.valueOf(1900));
+        mitGemarkungNummer.setMultiPolygon(zweites);
+        final var gemarkung = new GemarkungModel();
+        gemarkung.setNummer(BigDecimal.valueOf(1900));
+        gemarkung.setFlurstuecke(Set.of(ohneGemarkungNummer, mitGemarkungNummer));
+        return gemarkung;
+    }
+
+    /** Wie {@link #quadrat(double)}, aber der Ring beginnt an einer anderen Ecke. */
+    private static MultiPolygonGeometryModel verschobenesQuadrat(final double x) {
+        final var y = 48.0;
+        final var model = new MultiPolygonGeometryModel();
+        model.setType("MultiPolygon");
+        model.setCoordinates(
+            List.of(
+                List.of(
+                    List.of(
+                        List.of(BigDecimal.valueOf(x + 0.1), BigDecimal.valueOf(y)),
+                        List.of(BigDecimal.valueOf(x + 0.1), BigDecimal.valueOf(y + 0.1)),
+                        List.of(BigDecimal.valueOf(x), BigDecimal.valueOf(y)),
+                        List.of(BigDecimal.valueOf(x + 0.1), BigDecimal.valueOf(y))
+                    )
+                )
+            )
+        );
+        return model;
     }
 
     private static MultiPolygonGeometryModel quadrat(final double x) {
