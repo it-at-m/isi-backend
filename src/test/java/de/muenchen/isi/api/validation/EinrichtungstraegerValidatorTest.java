@@ -155,7 +155,10 @@ public class EinrichtungstraegerValidatorTest {
         assertThat(this.validator.isValidEinrichtungstraeger(einrichtungstraeger), is(true));
 
         einrichtungstraeger = Einrichtungstraeger.STAATLICHE_EINRICHTUNG;
-        assertThat(this.validator.isValidEinrichtungstraegerKinderkrippeKindergarten(einrichtungstraeger), is(false));
+        assertThat(
+            this.validator.isValidEinrichtungstraegerKinderkrippeKindergartenHausFuerKinder(einrichtungstraeger),
+            is(false)
+        );
     }
 
     @Test
