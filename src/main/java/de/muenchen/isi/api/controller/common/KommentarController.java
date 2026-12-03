@@ -148,7 +148,7 @@ public class KommentarController {
         return new ResponseEntity<>(saved, HttpStatus.CREATED);
     }
 
-    @PostMapping("infrastruktureinrichtung/bedarfsmeldung_kita")
+    @PostMapping("infrastruktureinrichtung/bedarfsmeldung_kita_schule_flaeche")
     @Transactional(rollbackFor = OptimisticLockingException.class)
     @Operation(
         summary = "Anlegen eines neuen Kommentars für eine Infrastruktureinrichtung für die Rolle Bedarfsmeldung Kita"
@@ -174,7 +174,7 @@ public class KommentarController {
         }
     )
     @PreAuthorize(
-        "hasAuthority(T(de.muenchen.isi.security.AuthoritiesEnum).ISI_BACKEND_WRITE_KOMMENTAR_INFRASTRUKTUREINRICHTUNG_BEDARFSMELDUNG_KITA.name())"
+        "hasAuthority(T(de.muenchen.isi.security.AuthoritiesEnum).ISI_BACKEND_WRITE_KOMMENTAR_INFRASTRUKTUREINRICHTUNG_BEDARFSMELDUNG_KITA_SCHULE_FLAECHE.name())"
     )
     public ResponseEntity<KommentarInfrastruktureinrichtungDto> createKommentarForInfrastruktureinrichtungBedarfsmeldungKita(
         @RequestBody @Valid @NotNull final KommentarInfrastruktureinrichtungDto kommentarDto
@@ -183,7 +183,7 @@ public class KommentarController {
             return ResponseEntity.badRequest().build();
         }
         infrastruktureinrichtungController.CheckInfrastruktureinrichtungTyp(
-            InfrastruktureinrichtungController.Rolle.BEDARFSMELDUNG_KITA,
+            InfrastruktureinrichtungController.Rolle.BEDARFSMELDUNG_KITA_SCHULE_FLAECHE,
             null,
             kommentarDto.getInfrastruktureinrichtung()
         );
@@ -322,7 +322,7 @@ public class KommentarController {
         return ResponseEntity.ok(saved);
     }
 
-    @PutMapping("infrastruktureinrichtung/bedarfsmeldung_kita")
+    @PutMapping("infrastruktureinrichtung/bedarfsmeldung_kita_schule_flaeche")
     @Transactional(rollbackFor = OptimisticLockingException.class)
     @Operation(
         summary = "Aktualisierung eines Kommentars für eine Infrastruktureinrichtung für die Rolle Bedarfsmeldung Kita"
@@ -353,7 +353,7 @@ public class KommentarController {
         }
     )
     @PreAuthorize(
-        "hasAuthority(T(de.muenchen.isi.security.AuthoritiesEnum).ISI_BACKEND_WRITE_KOMMENTAR_INFRASTRUKTUREINRICHTUNG_BEDARFSMELDUNG_KITA.name())"
+        "hasAuthority(T(de.muenchen.isi.security.AuthoritiesEnum).ISI_BACKEND_WRITE_KOMMENTAR_INFRASTRUKTUREINRICHTUNG_BEDARFSMELDUNG_KITA_SCHULE_FLAECHE.name())"
     )
     public ResponseEntity<KommentarInfrastruktureinrichtungDto> updateKommentarForInfrastruktureinrichtungBedarfsmeldungKita(
         @RequestBody @Valid @NotNull final KommentarInfrastruktureinrichtungDto kommentarDto
@@ -366,7 +366,7 @@ public class KommentarController {
             return ResponseEntity.badRequest().build();
         }
         infrastruktureinrichtungController.CheckInfrastruktureinrichtungTyp(
-            InfrastruktureinrichtungController.Rolle.BEDARFSMELDUNG_KITA,
+            InfrastruktureinrichtungController.Rolle.BEDARFSMELDUNG_KITA_SCHULE_FLAECHE,
             savedKommentar.getInfrastruktureinrichtung().getInfrastruktureinrichtungTyp(),
             null
         );
@@ -496,7 +496,7 @@ public class KommentarController {
         return ResponseEntity.noContent().build();
     }
 
-    @DeleteMapping("infrastruktureinrichtung/bedarfsmeldung_kita/{id}")
+    @DeleteMapping("infrastruktureinrichtung/bedarfsmeldung_kita_schule_flaeche/{id}")
     @Transactional
     @Operation(summary = "Löschen eines Kommentars einer Infrastruktureinrichtung für die Rolle Bedarfsmeldung Kita")
     @ApiResponses(
@@ -520,7 +520,7 @@ public class KommentarController {
         }
     )
     @PreAuthorize(
-        "hasAuthority(T(de.muenchen.isi.security.AuthoritiesEnum).ISI_BACKEND_DELETE_KOMMENTAR_INFRASTRUKTUREINRICHTUNG_BEDARFSMELDUNG_KITA.name())"
+        "hasAuthority(T(de.muenchen.isi.security.AuthoritiesEnum).ISI_BACKEND_DELETE_KOMMENTAR_INFRASTRUKTUREINRICHTUNG_BEDARFSMELDUNG_KITA_SCHULE_FLAECHE.name())"
     )
     public ResponseEntity<Void> deleteKommentarForInfrastruktureinrichtungBedarfsmeldungKita(
         @PathVariable @NotNull final UUID id
@@ -532,7 +532,7 @@ public class KommentarController {
             return ResponseEntity.badRequest().build();
         }
         infrastruktureinrichtungController.CheckInfrastruktureinrichtungTyp(
-            InfrastruktureinrichtungController.Rolle.BEDARFSMELDUNG_KITA,
+            InfrastruktureinrichtungController.Rolle.BEDARFSMELDUNG_KITA_SCHULE_FLAECHE,
             kommentar.getInfrastruktureinrichtung().getInfrastruktureinrichtungTyp(),
             null
         );

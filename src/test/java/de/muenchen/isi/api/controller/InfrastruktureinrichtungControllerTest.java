@@ -172,7 +172,7 @@ class InfrastruktureinrichtungControllerTest {
 
         this.mockMvc
             .perform(
-                post("/infrastruktureinrichtung/bedarfsmeldung_kita")
+                post("/infrastruktureinrichtung/bedarfsmeldung_kita_schule_flaeche")
                     .contentType(MediaType.APPLICATION_JSON)
                     .content(this.objectMapper.writeValueAsString(request))
             )
@@ -196,7 +196,7 @@ class InfrastruktureinrichtungControllerTest {
 
         this.mockMvc
             .perform(
-                post("/infrastruktureinrichtung/bedarfsmeldung_kita")
+                post("/infrastruktureinrichtung/bedarfsmeldung_kita_schule_flaeche")
                     .contentType(MediaType.APPLICATION_JSON)
                     .content(this.objectMapper.writeValueAsString(request))
             )
@@ -223,7 +223,7 @@ class InfrastruktureinrichtungControllerTest {
 
         this.mockMvc
             .perform(
-                post("/infrastruktureinrichtung/bedarfsmeldung_kita")
+                post("/infrastruktureinrichtung/bedarfsmeldung_kita_schule_flaeche")
                     .contentType(MediaType.APPLICATION_JSON)
                     .content(this.objectMapper.writeValueAsString(request))
             )
@@ -368,7 +368,7 @@ class InfrastruktureinrichtungControllerTest {
 
         this.mockMvc
             .perform(
-                post("/infrastruktureinrichtung/bedarfsmeldung_kita")
+                post("/infrastruktureinrichtung/bedarfsmeldung_kita_schule_flaeche")
                     .contentType(MediaType.APPLICATION_JSON)
                     .content(this.objectMapper.writeValueAsString(request))
             )
@@ -388,7 +388,7 @@ class InfrastruktureinrichtungControllerTest {
 
         this.mockMvc
             .perform(
-                post("/infrastruktureinrichtung/bedarfsmeldung_kita")
+                post("/infrastruktureinrichtung/bedarfsmeldung_kita_schule_flaeche")
                     .contentType(MediaType.APPLICATION_JSON)
                     .content(this.objectMapper.writeValueAsString(request))
             )
@@ -422,7 +422,7 @@ class InfrastruktureinrichtungControllerTest {
 
         this.mockMvc
             .perform(
-                post("/infrastruktureinrichtung/bedarfsmeldung_kita")
+                post("/infrastruktureinrichtung/bedarfsmeldung_kita_schule_flaeche")
                     .contentType(MediaType.APPLICATION_JSON)
                     .content(this.objectMapper.writeValueAsString(request))
             )
@@ -514,7 +514,7 @@ class InfrastruktureinrichtungControllerTest {
 
         this.mockMvc
             .perform(
-                put("/infrastruktureinrichtung/bedarfsmeldung_kita")
+                put("/infrastruktureinrichtung/bedarfsmeldung_kita_schule_flaeche")
                     .contentType(MediaType.APPLICATION_JSON)
                     .content(this.objectMapper.writeValueAsString(request))
             )
@@ -561,7 +561,7 @@ class InfrastruktureinrichtungControllerTest {
         );
 
         this.mockMvc
-            .perform(delete("/infrastruktureinrichtung/bedarfsmeldung_kita/" + id))
+            .perform(delete("/infrastruktureinrichtung/bedarfsmeldung_kita_schule_flaeche/" + id))
             .andExpect(status().isNoContent());
     }
 
@@ -575,7 +575,7 @@ class InfrastruktureinrichtungControllerTest {
         );
 
         this.mockMvc
-            .perform(delete("/infrastruktureinrichtung/bedarfsmeldung_kita/" + id))
+            .perform(delete("/infrastruktureinrichtung/bedarfsmeldung_kita_schule_flaeche/" + id))
             .andExpect(status().isForbidden())
             .andExpect(result ->
                 Assertions.assertTrue(
