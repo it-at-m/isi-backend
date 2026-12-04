@@ -203,7 +203,7 @@ class EnumCheckConstraintTest {
     private JdbcTemplate jdbcTemplate;
 
     @Test
-    void enumWerteEntsprechenDenCheckConstraints() {
+    void enumValuesMatchCheckConstraints() {
         final Map<String, ColumnCheck> checks = readEnumChecks();
         final List<String> failures = new ArrayList<>();
 
@@ -219,21 +219,21 @@ class EnumCheckConstraintTest {
                 .map(Enum::name)
                 .collect(Collectors.toSet());
             if (check.allowed != null) {
-                final Set<String> veraltet = difference(check.allowed, enumNames);
-                if (!veraltet.isEmpty()) {
-                    failures.add(enumColumn.key() + ": CHECK enthält Werte, die es im Enum nicht gibt: " + veraltet);
+                final Set<String> outdated = difference(check.allowed, enumNames);
+                if (!outdated.isEmpty()) {
+                    failures.add(enumColumn.key() + ": CHECK enthält Werte, die es im Enum nicht gibt: " + outdated);
                 }
-                final Set<String> fehlend = difference(enumColumn.writable(), check.allowed);
-                if (!fehlend.isEmpty()) {
+                final Set<String> missing = difference(enumColumn.writable(), check.allowed);
+                if (!missing.isEmpty()) {
                     failures.add(
-                        enumColumn.key() + ": CHECK erlaubt diese von der Anwendung genutzten Werte nicht: " + fehlend
+                        enumColumn.key() + ": CHECK erlaubt diese von der Anwendung genutzten Werte nicht: " + missing
                     );
                 }
             }
-            final Set<String> ausgeschlossen = intersection(enumColumn.writable(), check.excluded);
-            if (!ausgeschlossen.isEmpty()) {
+            final Set<String> excludedValues = intersection(enumColumn.writable(), check.excluded);
+            if (!excludedValues.isEmpty()) {
                 failures.add(
-                    enumColumn.key() + ": CHECK schließt diese von der Anwendung genutzten Werte aus: " + ausgeschlossen
+                    enumColumn.key() + ": CHECK schließt diese von der Anwendung genutzten Werte aus: " + excludedValues
                 );
             }
         }

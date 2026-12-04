@@ -70,20 +70,20 @@ class VerortungDomainMapperTest {
         final var result = verortungDomainMapper.model2Entity(model);
 
         // Der Schwerpunkt liegt in der Fläche, der Umgriff selbst gehört nicht in die Spalte verortung.
-        final var koordinaten = result.getCentroid().getCoordinates();
+        final var coordinates = result.getCentroid().getCoordinates();
         assertThat(result.getCentroid().getType(), is("Point"));
-        final var flaeche = new KoordinatenService().createMultiPolygon(multiPolygonGeometryModel);
-        final var punkt = flaeche
+        final var area = new KoordinatenService().createMultiPolygon(multiPolygonGeometryModel);
+        final var point = area
             .getFactory()
-            .createPoint(new Coordinate(koordinaten.get(0).doubleValue(), koordinaten.get(1).doubleValue()));
-        assertThat(flaeche.contains(punkt), is(true));
+            .createPoint(new Coordinate(coordinates.get(0).doubleValue(), coordinates.get(1).doubleValue()));
+        assertThat(area.contains(point), is(true));
         assertThat(result.getCentroidUtm().getZone(), is("32U"));
         assertThat(result.getCentroidUtm().getEast(), is(closeTo(689220, 300)));
         assertThat(result.getCentroidUtm().getNorth(), is(closeTo(5331468, 300)));
     }
 
     @Test
-    void entity2ModelVerortungMultiPolygonOhneGeometrie() {
+    void entity2ModelVerortungMultiPolygonWithoutGeometrie() {
         final var stadtbezirk = new Stadtbezirk();
         stadtbezirk.setNummer("08");
         final var entity = new VerortungMultiPolygon();
@@ -97,13 +97,13 @@ class VerortungDomainMapperTest {
     }
 
     @Test
-    void model2EntitySortiertKitaplanungsbereiche() {
-        final var zweiter = new KitaplanungsbereichModel();
-        zweiter.setKitaPlb(200L);
-        final var erster = new KitaplanungsbereichModel();
-        erster.setKitaPlb(100L);
+    void model2EntitySortsKitaplanungsbereiche() {
+        final var second = new KitaplanungsbereichModel();
+        second.setKitaPlb(200L);
+        final var first = new KitaplanungsbereichModel();
+        first.setKitaPlb(100L);
         final var model = new VerortungPointModel();
-        model.setKitaplanungsbereiche(Set.of(zweiter, erster));
+        model.setKitaplanungsbereiche(Set.of(second, first));
 
         final var result = verortungDomainMapper.model2Entity(model);
 
@@ -122,7 +122,7 @@ class VerortungDomainMapperTest {
     }
 
     @Test
-    void model2EntityVerortungMultiPolygonOhneGeometrieBehaeltSchwerpunkt() {
+    void model2EntityVerortungMultiPolygonWithoutGeometrieKeepsCentroid() {
         final var centroidModel = new PointGeometryModel();
         centroidModel.setType("Point");
         centroidModel.setCoordinates(

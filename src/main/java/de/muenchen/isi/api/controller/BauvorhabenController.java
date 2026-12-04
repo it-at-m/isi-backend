@@ -76,7 +76,7 @@ public class BauvorhabenController {
     public ResponseEntity<BauvorhabenDto> getBauvorhabenById(@PathVariable @NotNull final UUID id)
         throws EntityNotFoundException {
         final var model = this.bauvorhabenService.getBauvorhabenById(id);
-        this.verortungGeometrieService.ergaenzen(id, model);
+        this.verortungGeometrieService.fillGeometrie(id, model);
         final var dto = this.bauvorhabenApiMapper.model2Dto(model);
         return ResponseEntity.ok(dto);
     }
@@ -122,7 +122,7 @@ public class BauvorhabenController {
         throws OptimisticLockingException, EntityNotFoundException, EntityIsReferencedException, UserRoleNotAllowedException, ReportingException {
         var model = this.bauvorhabenApiMapper.dto2Model(bauvorhabenDto);
         model = this.bauvorhabenService.saveBauvorhaben(model, abfrageId);
-        this.verortungGeometrieService.ergaenzen(model.getId(), model);
+        this.verortungGeometrieService.fillGeometrie(model.getId(), model);
         final var saved = this.bauvorhabenApiMapper.model2Dto(model);
         return new ResponseEntity<>(saved, HttpStatus.CREATED);
     }
@@ -172,7 +172,7 @@ public class BauvorhabenController {
         throws EntityNotFoundException, OptimisticLockingException, FileHandlingFailedException, EntityIsReferencedException, UserRoleNotAllowedException, ReportingException {
         var model = this.bauvorhabenApiMapper.dto2Model(bauvorhabenDto);
         model = this.bauvorhabenService.updateBauvorhaben(model);
-        this.verortungGeometrieService.ergaenzen(model.getId(), model);
+        this.verortungGeometrieService.fillGeometrie(model.getId(), model);
         final var saved = this.bauvorhabenApiMapper.model2Dto(model);
         return ResponseEntity.ok(saved);
     }
@@ -224,7 +224,7 @@ public class BauvorhabenController {
     )
         throws EntityNotFoundException, UniqueViolationException, OptimisticLockingException, AbfrageStatusNotAllowedException, BauvorhabenNotReferencedException, EntityIsReferencedException, UserRoleNotAllowedException, ReportingException {
         final var bauvorhaben = bauvorhabenService.changeRelevanteAbfragevariante(abfragevarianteId);
-        verortungGeometrieService.ergaenzen(bauvorhaben.getId(), bauvorhaben);
+        verortungGeometrieService.fillGeometrie(bauvorhaben.getId(), bauvorhaben);
         final var saved = bauvorhabenApiMapper.model2Dto(bauvorhaben);
         return ResponseEntity.ok(saved);
     }

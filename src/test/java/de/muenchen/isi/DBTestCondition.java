@@ -20,7 +20,7 @@ public class DBTestCondition implements ExecutionCondition {
 
     @Override
     public ConditionEvaluationResult evaluateExecutionCondition(final ExtensionContext context) {
-        final var brauchtDatenbank = context
+        final var needsDb = context
             .getTestClass()
             .map(
                 testClass ->
@@ -28,7 +28,7 @@ public class DBTestCondition implements ExecutionCondition {
                     AnnotationSupport.isAnnotated(testClass, NeedsDB.class)
             )
             .orElse(false);
-        if (brauchtDatenbank && "true".equals(System.getenv(GITLAB_CI))) {
+        if (needsDb && "true".equals(System.getenv(GITLAB_CI))) {
             return ConditionEvaluationResult.disabled(
                 "Test mit Datenbank: Die GitLab-Pipeline hat keine Container-Umgebung für Testcontainers"
             );

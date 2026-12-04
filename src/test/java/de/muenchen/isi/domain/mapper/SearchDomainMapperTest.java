@@ -395,7 +395,7 @@ public class SearchDomainMapperTest {
     }
 
     @Test
-    void getCoordinateFromAdresseOrAdresseNullAndVerortungWithStoredCentroidOhneGeometrie() {
+    void getCoordinateFromAdresseOrAdresseNullAndVerortungWithStoredCentroidWithoutGeometrie() {
         VerortungMultiPolygon verortung = new VerortungMultiPolygon();
         PointGeometry centroid = new PointGeometry();
         centroid.setType("Point");

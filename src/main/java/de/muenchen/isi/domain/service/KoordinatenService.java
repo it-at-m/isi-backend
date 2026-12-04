@@ -166,28 +166,28 @@ public class KoordinatenService {
      * @return Das Model mit Längengrad und Breitengrad je Koordinate, Löcher und Teilflächen bleiben erhalten.
      */
     public MultiPolygonGeometryModel createMultiPolygonModel(final MultiPolygon multiPolygon) {
-        final List<List<List<List<BigDecimal>>>> polygone = new ArrayList<>(multiPolygon.getNumGeometries());
+        final List<List<List<List<BigDecimal>>>> polygons = new ArrayList<>(multiPolygon.getNumGeometries());
         for (int i = 0; i < multiPolygon.getNumGeometries(); i++) {
             final var polygon = (Polygon) multiPolygon.getGeometryN(i);
-            final List<List<List<BigDecimal>>> ringe = new ArrayList<>(polygon.getNumInteriorRing() + 1);
-            ringe.add(toKoordinaten(polygon.getExteriorRing()));
+            final List<List<List<BigDecimal>>> rings = new ArrayList<>(polygon.getNumInteriorRing() + 1);
+            rings.add(toCoordinates(polygon.getExteriorRing()));
             for (int j = 0; j < polygon.getNumInteriorRing(); j++) {
-                ringe.add(toKoordinaten(polygon.getInteriorRingN(j)));
+                rings.add(toCoordinates(polygon.getInteriorRingN(j)));
             }
-            polygone.add(ringe);
+            polygons.add(rings);
         }
         final var model = new MultiPolygonGeometryModel();
         model.setType(TYPE_MULTI_POLYGON);
-        model.setCoordinates(polygone);
+        model.setCoordinates(polygons);
         return model;
     }
 
-    private static List<List<BigDecimal>> toKoordinaten(final LineString ring) {
-        final List<List<BigDecimal>> koordinaten = new ArrayList<>(ring.getNumPoints());
-        for (final Coordinate koordinate : ring.getCoordinates()) {
-            koordinaten.add(List.of(BigDecimal.valueOf(koordinate.getX()), BigDecimal.valueOf(koordinate.getY())));
+    private static List<List<BigDecimal>> toCoordinates(final LineString ring) {
+        final List<List<BigDecimal>> coordinates = new ArrayList<>(ring.getNumPoints());
+        for (final Coordinate coordinate : ring.getCoordinates()) {
+            coordinates.add(List.of(BigDecimal.valueOf(coordinate.getX()), BigDecimal.valueOf(coordinate.getY())));
         }
-        return koordinaten;
+        return coordinates;
     }
 
     /**
@@ -200,10 +200,10 @@ public class KoordinatenService {
      */
     public Wgs84 getMultiPolygonPointOnSurface(final MultiPolygonGeometryModel multiPolygonGeometry)
         throws GeometryOperationFailedException {
-        final Point punkt = createMultiPolygon(multiPolygonGeometry).getInteriorPoint();
+        final Point point = createMultiPolygon(multiPolygonGeometry).getInteriorPoint();
         final Wgs84 wgs84 = new Wgs84();
-        wgs84.setLatitude(punkt.getY());
-        wgs84.setLongitude(punkt.getX());
+        wgs84.setLatitude(point.getY());
+        wgs84.setLongitude(point.getX());
         return wgs84;
     }
 }

@@ -543,7 +543,7 @@ public class EntitySearchService {
                 .stream()
                 .map(searchDomainMapper::mapProjectionRecordToSearchResultModel)
                 .collect(Collectors.toList());
-            ergaenzeUmgriffe(results);
+            fillUmgriffe(results);
 
             final var model = new SearchResultsModel();
             model.setSearchResults(results);
@@ -704,15 +704,15 @@ public class EntitySearchService {
     /**
      * Der Suchindex enthält keine Polygone. Die Umgriffe für die Karte werden pro Suche gesammelt nachgeladen.
      */
-    private void ergaenzeUmgriffe(final List<SearchResultModel> results) {
+    private void fillUmgriffe(final List<SearchResultModel> results) {
         final var bauvorhaben = results
             .stream()
             .filter(BauvorhabenSearchResultModel.class::isInstance)
             .map(BauvorhabenSearchResultModel.class::cast)
             .toList();
-        final var umgriffe = verortungGeometrieService.findeUmgriffe(
+        final var umgriffe = verortungGeometrieService.findUmgriffe(
             bauvorhaben.stream().map(BauvorhabenSearchResultModel::getId).toList()
         );
-        bauvorhaben.forEach(treffer -> treffer.setUmgriff(umgriffe.get(treffer.getId())));
+        bauvorhaben.forEach(hit -> hit.setUmgriff(umgriffe.get(hit.getId())));
     }
 }

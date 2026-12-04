@@ -34,7 +34,7 @@ import org.springframework.transaction.annotation.Transactional;
  * Verwaltet Umgriff und Flurstück-Polygone einer Verortung. Sie liegen getrennt von der Gebietszuordnung,
  * damit Statuswechsel, Berechnung und Suche keine Polygone laden.
  * <p>
- * Models aus dem Service tragen deshalb keine Polygone. Das Formular bekommt sie über {@link #ergaenzen}.
+ * Models aus dem Service tragen deshalb keine Polygone. Das Formular bekommt sie über {@link #fillGeometrie}.
  */
 @Service
 @RequiredArgsConstructor
@@ -53,13 +53,13 @@ public class VerortungGeometrieService {
      *   <li>Sonst wird nur geschrieben, wenn sich die Geometrie geändert hat.</li>
      * </ul>
      *
-     * @param eigentuemerId ID des Bauvorhabens oder der Abfrage
-     * @param verortung     die Verortung des Eigentümers
+     * @param ownerId   ID des Bauvorhabens oder der Abfrage
+     * @param verortung die Verortung des Eigentümers
      */
     @Transactional
-    public void synchronisieren(final UUID eigentuemerId, final VerortungMultiPolygonModel verortung) {
+    public void synchronizeGeometrie(final UUID ownerId, final VerortungMultiPolygonModel verortung) {
         if (verortung == null) {
-            verortungGeometrieRepository.findById(eigentuemerId).ifPresent(verortungGeometrieRepository::delete);
+            verortungGeometrieRepository.findById(ownerId).ifPresent(verortungGeometrieRepository::delete);
             return;
         }
         if (verortung.getMultiPolygon() == null) {
@@ -67,16 +67,14 @@ public class VerortungGeometrieService {
         }
         final var umgriff = toJts(verortung.getMultiPolygon());
         final var flurstuecke = toFlurstuecke(verortung);
-        final var hash = berechneHash(umgriff, flurstuecke);
+        final var hash = calculateHash(umgriff, flurstuecke);
 
-        final var geometrie = verortungGeometrieRepository.findById(eigentuemerId).orElseGet(() -> {
-            final var neu = new VerortungGeometrie();
-            neu.setId(eigentuemerId);
-            return neu;
-        });
+        final var geometrie = verortungGeometrieRepository.findById(ownerId).orElseGet(VerortungGeometrie::new);
         if (hash.equals(geometrie.getGeometrieHash())) {
             return;
         }
+        // Neue und geänderte Geometrie werden gleich befüllt. Eine neue hat noch keinen Hash und kommt immer hier an.
+        geometrie.setId(ownerId);
         geometrie.setUmgriff(umgriff);
         geometrie.setGeometrieHash(hash);
         geometrie.getFlurstuecke().clear();
@@ -87,43 +85,43 @@ public class VerortungGeometrieService {
     /**
      * Ergänzt Umgriff und Flurstück-Polygone für das Formular.
      *
-     * @param eigentuemerId ID, unter der die Geometrie gespeichert ist
-     * @param eigentuemer   Model, dessen Verortung ergänzt wird. Darf keine Verortung haben.
+     * @param ownerId ID, unter der die Geometrie gespeichert ist
+     * @param owner   Model, dessen Verortung ergänzt wird. Darf keine Verortung haben.
      */
     @Transactional(readOnly = true)
-    public void ergaenzen(final UUID eigentuemerId, final WithVerortungMultiPolygon eigentuemer) {
-        final var verortung = eigentuemer.getVerortung();
+    public void fillGeometrie(final UUID ownerId, final WithVerortungMultiPolygon owner) {
+        final var verortung = owner.getVerortung();
         if (verortung == null) {
             return;
         }
-        verortungGeometrieRepository.findById(eigentuemerId).ifPresent(geometrie -> {
+        verortungGeometrieRepository.findById(ownerId).ifPresent(geometrie -> {
             verortung.setMultiPolygon(koordinatenService.createMultiPolygonModel(geometrie.getUmgriff()));
-            final var polygone = geometrie
+            final var polygons = geometrie
                 .getFlurstuecke()
                 .stream()
                 .collect(
                     Collectors.toMap(
-                        flurstueck -> schluessel(flurstueck.getGemarkungNummer(), flurstueck.getNummer()),
+                        flurstueck -> flurstueckKey(flurstueck.getGemarkungNummer(), flurstueck.getNummer()),
                         VerortungFlurstueck::getGeometrie,
-                        (erstes, zweites) -> erstes
+                        (first, second) -> first
                     )
                 );
-            ergaenzeFlurstuecke(verortung, polygone);
+            fillFlurstuecke(verortung, polygons);
         });
     }
 
     /**
-     * @param eigentuemerIds IDs der Bauvorhaben
+     * @param ownerIds IDs der Bauvorhaben
      * @return die Umgriffe je ID, für die eine Geometrie vorhanden ist. Lädt keine Flurstücke.
      */
     @Transactional(readOnly = true)
-    public Map<UUID, MultiPolygonGeometryModel> findeUmgriffe(final Collection<UUID> eigentuemerIds) {
-        if (eigentuemerIds.isEmpty()) {
+    public Map<UUID, MultiPolygonGeometryModel> findUmgriffe(final Collection<UUID> ownerIds) {
+        if (ownerIds.isEmpty()) {
             return Map.of();
         }
         final Map<UUID, MultiPolygonGeometryModel> umgriffe = new HashMap<>();
         verortungGeometrieRepository
-            .findAllById(eigentuemerIds)
+            .findAllById(ownerIds)
             .forEach(geometrie ->
                 umgriffe.put(geometrie.getId(), koordinatenService.createMultiPolygonModel(geometrie.getUmgriff()))
             );
@@ -133,10 +131,7 @@ public class VerortungGeometrieService {
     /**
      * Die Hashwerte der Flurstücke und Gemarkungen hängen vom Polygon ab. Die Mengen werden deshalb neu aufgebaut.
      */
-    private void ergaenzeFlurstuecke(
-        final VerortungMultiPolygonModel verortung,
-        final Map<String, MultiPolygon> polygone
-    ) {
+    private void fillFlurstuecke(final VerortungMultiPolygonModel verortung, final Map<String, MultiPolygon> polygons) {
         if (verortung.getGemarkungen() == null) {
             return;
         }
@@ -145,8 +140,8 @@ public class VerortungGeometrieService {
             if (gemarkung.getFlurstuecke() != null) {
                 final var flurstuecke = new LinkedHashSet<FlurstueckModel>();
                 for (final var flurstueck : gemarkung.getFlurstuecke()) {
-                    final var polygon = polygone.get(
-                        schluessel(gemarkungNummer(gemarkung, flurstueck), flurstueck.getNummer())
+                    final var polygon = polygons.get(
+                        flurstueckKey(resolveGemarkungNummer(gemarkung, flurstueck), flurstueck.getNummer())
                     );
                     if (polygon != null) {
                         flurstueck.setMultiPolygon(koordinatenService.createMultiPolygonModel(polygon));
@@ -167,22 +162,22 @@ public class VerortungGeometrieService {
                 if (flurstueck.getMultiPolygon() == null) {
                     continue;
                 }
-                final var nummer = gemarkungNummer(gemarkung, flurstueck);
+                final var gemarkungNummer = resolveGemarkungNummer(gemarkung, flurstueck);
                 final var geometrie = toJts(flurstueck.getMultiPolygon());
-                final var vorhanden = flurstuecke.get(schluessel(nummer, flurstueck.getNummer()));
-                if (vorhanden == null) {
+                final var existing = flurstuecke.get(flurstueckKey(gemarkungNummer, flurstueck.getNummer()));
+                if (existing == null) {
                     final var entity = new VerortungFlurstueck();
-                    entity.setGemarkungNummer(nummer);
+                    entity.setGemarkungNummer(gemarkungNummer);
                     entity.setNummer(flurstueck.getNummer());
                     entity.setGeometrie(geometrie);
-                    flurstuecke.put(schluessel(nummer, flurstueck.getNummer()), entity);
-                } else if (!vorhanden.getGeometrie().norm().equalsExact(geometrie.norm())) {
+                    flurstuecke.put(flurstueckKey(gemarkungNummer, flurstueck.getNummer()), entity);
+                } else if (!existing.getGeometrie().norm().equalsExact(geometrie.norm())) {
                     // Wie in V51: Gleiche Polygone werden zusammengefasst, verschiedene lassen sich nicht auflösen.
                     throw new IllegalArgumentException(
                         "Flurstück " +
                             flurstueck.getNummer() +
                             " der Gemarkung " +
-                            nummer +
+                            gemarkungNummer +
                             " ist mehrfach mit verschiedenen Polygonen angegeben."
                     );
                 }
@@ -199,7 +194,7 @@ public class VerortungGeometrieService {
         }
     }
 
-    private static BigDecimal gemarkungNummer(final GemarkungModel gemarkung, final FlurstueckModel flurstueck) {
+    private static BigDecimal resolveGemarkungNummer(final GemarkungModel gemarkung, final FlurstueckModel flurstueck) {
         return flurstueck.getGemarkungNummer() != null ? flurstueck.getGemarkungNummer() : gemarkung.getNummer();
     }
 
@@ -210,12 +205,12 @@ public class VerortungGeometrieService {
      * Wie der Unique-Key der Tabelle unterscheidet der Schlüssel eine fehlende von einer leeren Flurstücksnummer.
      * Die Gemarkungsnummer enthält kein "|", deshalb steht der Trenner nur vor einer vorhandenen Nummer.
      */
-    private static String schluessel(final BigDecimal gemarkungNummer, final String nummer) {
+    private static String flurstueckKey(final BigDecimal gemarkungNummer, final String nummer) {
         final var gemarkung = gemarkungNummer == null ? "" : gemarkungNummer.stripTrailingZeros().toPlainString();
         return nummer == null ? gemarkung : gemarkung + "|" + nummer;
     }
 
-    private static String berechneHash(final MultiPolygon umgriff, final List<VerortungFlurstueck> flurstuecke) {
+    private static String calculateHash(final MultiPolygon umgriff, final List<VerortungFlurstueck> flurstuecke) {
         try {
             final var digest = MessageDigest.getInstance("SHA-256");
             final var writer = new WKBWriter();
@@ -224,12 +219,12 @@ public class VerortungGeometrieService {
                 .stream()
                 .sorted(
                     Comparator.comparing(flurstueck ->
-                        schluessel(flurstueck.getGemarkungNummer(), flurstueck.getNummer())
+                        flurstueckKey(flurstueck.getGemarkungNummer(), flurstueck.getNummer())
                     )
                 )
                 .forEach(flurstueck -> {
                     digest.update(
-                        schluessel(flurstueck.getGemarkungNummer(), flurstueck.getNummer()).getBytes(
+                        flurstueckKey(flurstueck.getGemarkungNummer(), flurstueck.getNummer()).getBytes(
                             StandardCharsets.UTF_8
                         )
                     );

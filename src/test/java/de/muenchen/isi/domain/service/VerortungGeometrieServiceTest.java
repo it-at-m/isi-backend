@@ -54,11 +54,11 @@ class VerortungGeometrieServiceTest {
     }
 
     @Test
-    void synchronisierenLegtGeometrieAn() {
+    void synchronizeGeometrieCreatesGeometrie() {
         final var id = UUID.randomUUID();
 
-        verortungGeometrieService.synchronisieren(id, verortung(11.0));
-        schreibenUndLeeren();
+        verortungGeometrieService.synchronizeGeometrie(id, verortung(11.0));
+        flushAndClear();
 
         final var geometrie = verortungGeometrieRepository.findById(id).orElseThrow();
         assertThat(geometrie.getUmgriff().getSRID(), is(4326));
@@ -67,249 +67,249 @@ class VerortungGeometrieServiceTest {
     }
 
     @Test
-    void synchronisierenSchreibtBeiGleicherGeometrieNicht() {
+    void synchronizeGeometrieDoesNotWriteUnchangedGeometrie() {
         final var id = UUID.randomUUID();
-        verortungGeometrieService.synchronisieren(id, verortung(11.0));
-        schreibenUndLeeren();
+        verortungGeometrieService.synchronizeGeometrie(id, verortung(11.0));
+        flushAndClear();
         statistics.clear();
 
-        verortungGeometrieService.synchronisieren(id, verortung(11.0));
-        schreibenUndLeeren();
+        verortungGeometrieService.synchronizeGeometrie(id, verortung(11.0));
+        flushAndClear();
 
         assertThat(statistics.getEntityStatistics(VerortungGeometrie.class.getName()).getUpdateCount(), is(0L));
         assertThat(statistics.getEntityStatistics(VerortungGeometrie.class.getName()).getInsertCount(), is(0L));
     }
 
     @Test
-    void synchronisierenSchreibtGeaenderteGeometrie() {
+    void synchronizeGeometrieWritesChangedGeometrie() {
         final var id = UUID.randomUUID();
-        verortungGeometrieService.synchronisieren(id, verortung(11.0));
-        schreibenUndLeeren();
-        final var hashVorher = verortungGeometrieRepository.findById(id).orElseThrow().getGeometrieHash();
-        schreibenUndLeeren();
+        verortungGeometrieService.synchronizeGeometrie(id, verortung(11.0));
+        flushAndClear();
+        final var hashBefore = verortungGeometrieRepository.findById(id).orElseThrow().getGeometrieHash();
+        flushAndClear();
 
-        verortungGeometrieService.synchronisieren(id, verortung(12.0));
-        schreibenUndLeeren();
+        verortungGeometrieService.synchronizeGeometrie(id, verortung(12.0));
+        flushAndClear();
 
         final var geometrie = verortungGeometrieRepository.findById(id).orElseThrow();
-        assertThat(geometrie.getGeometrieHash().equals(hashVorher), is(false));
+        assertThat(geometrie.getGeometrieHash().equals(hashBefore), is(false));
         assertThat(geometrie.getUmgriff().getCoordinate().getX(), is(12.0));
         assertThat(geometrie.getFlurstuecke().size(), is(2));
     }
 
     @Test
-    void synchronisierenOhneUmgriffLaesstGeometrieUnberuehrtUndLaedtSieNicht() {
+    void synchronizeGeometrieWithoutUmgriffLeavesGeometrieUntouchedAndDoesNotLoadIt() {
         final var id = UUID.randomUUID();
-        verortungGeometrieService.synchronisieren(id, verortung(11.0));
-        schreibenUndLeeren();
+        verortungGeometrieService.synchronizeGeometrie(id, verortung(11.0));
+        flushAndClear();
         statistics.clear();
 
-        verortungGeometrieService.synchronisieren(id, new VerortungMultiPolygonModel());
-        schreibenUndLeeren();
+        verortungGeometrieService.synchronizeGeometrie(id, new VerortungMultiPolygonModel());
+        flushAndClear();
 
         assertThat(statistics.getEntityStatistics(VerortungGeometrie.class.getName()).getLoadCount(), is(0L));
         assertThat(verortungGeometrieRepository.findById(id).isPresent(), is(true));
     }
 
     @Test
-    void synchronisierenOhneVerortungLoeschtGeometrie() {
+    void synchronizeGeometrieWithoutVerortungDeletesGeometrie() {
         final var id = UUID.randomUUID();
-        verortungGeometrieService.synchronisieren(id, verortung(11.0));
-        schreibenUndLeeren();
+        verortungGeometrieService.synchronizeGeometrie(id, verortung(11.0));
+        flushAndClear();
 
-        verortungGeometrieService.synchronisieren(id, null);
-        schreibenUndLeeren();
+        verortungGeometrieService.synchronizeGeometrie(id, null);
+        flushAndClear();
 
         assertThat(verortungGeometrieRepository.findById(id).isPresent(), is(false));
     }
 
     @Test
-    void synchronisierenUebergehtFlurstueckOhnePolygon() {
+    void synchronizeGeometrieSkipsFlurstueckWithoutPolygon() {
         final var id = UUID.randomUUID();
         final var verortung = verortung(11.0);
-        final var ohnePolygon = new FlurstueckModel();
-        ohnePolygon.setNummer("ohne");
-        ohnePolygon.setGemarkungNummer(BigDecimal.valueOf(1900));
+        final var withoutPolygon = new FlurstueckModel();
+        withoutPolygon.setNummer("ohne");
+        withoutPolygon.setGemarkungNummer(BigDecimal.valueOf(1900));
         final var gemarkung = new GemarkungModel();
         gemarkung.setNummer(BigDecimal.valueOf(1901));
-        gemarkung.setFlurstuecke(Set.of(ohnePolygon));
+        gemarkung.setFlurstuecke(Set.of(withoutPolygon));
         verortung.setGemarkungen(Set.of(verortung.getGemarkungen().iterator().next(), gemarkung));
 
-        verortungGeometrieService.synchronisieren(id, verortung);
-        schreibenUndLeeren();
+        verortungGeometrieService.synchronizeGeometrie(id, verortung);
+        flushAndClear();
 
         assertThat(verortungGeometrieRepository.findById(id).orElseThrow().getFlurstuecke().size(), is(2));
     }
 
     @Test
-    void ergaenzenSetztUmgriffUndFlurstueckPolygone() {
+    void fillGeometrieSetsUmgriffAndFlurstueckPolygons() {
         final var id = UUID.randomUUID();
-        verortungGeometrieService.synchronisieren(id, verortung(11.0));
-        schreibenUndLeeren();
+        verortungGeometrieService.synchronizeGeometrie(id, verortung(11.0));
+        flushAndClear();
 
         // So kommt das Model aus der Datenbank: Sachdaten vorhanden, keine Polygone.
-        final var geladen = verortung(11.0);
-        geladen.setMultiPolygon(null);
-        geladen.getGemarkungen().forEach(g -> g.getFlurstuecke().forEach(f -> f.setMultiPolygon(null)));
+        final var loaded = verortung(11.0);
+        loaded.setMultiPolygon(null);
+        loaded.getGemarkungen().forEach(g -> g.getFlurstuecke().forEach(f -> f.setMultiPolygon(null)));
         final var bauvorhaben = new BauvorhabenModel();
-        bauvorhaben.setVerortung(geladen);
+        bauvorhaben.setVerortung(loaded);
 
-        verortungGeometrieService.ergaenzen(id, bauvorhaben);
+        verortungGeometrieService.fillGeometrie(id, bauvorhaben);
 
-        assertThat(geladen.getMultiPolygon().getCoordinates().get(0).get(0).get(0).get(0).doubleValue(), is(11.0));
-        final var flurstuecke = geladen.getGemarkungen().iterator().next().getFlurstuecke();
+        assertThat(loaded.getMultiPolygon().getCoordinates().get(0).get(0).get(0).get(0).doubleValue(), is(11.0));
+        final var flurstuecke = loaded.getGemarkungen().iterator().next().getFlurstuecke();
         assertThat(flurstuecke.size(), is(2));
         flurstuecke.forEach(flurstueck -> assertThat(flurstueck.getMultiPolygon(), is(notNullValue())));
         // Die Mengen wurden nach dem Ändern neu aufgebaut, contains findet die Elemente weiterhin.
         flurstuecke.forEach(flurstueck -> assertThat(flurstuecke.contains(flurstueck), is(true)));
-        assertThat(geladen.getStadtbezirke().iterator().next().getMultiPolygon(), is(nullValue()));
+        assertThat(loaded.getStadtbezirke().iterator().next().getMultiPolygon(), is(nullValue()));
     }
 
     @Test
-    void fehlendeUndLeereFlurstuecksnummerBleibenGetrennt() {
+    void missingAndEmptyFlurstueckNummerStaySeparate() {
         final var id = UUID.randomUUID();
         final var verortung = verortung(11.0);
-        verortung.setGemarkungen(Set.of(gemarkungMitNummern(11.0, 12.0)));
+        verortung.setGemarkungen(Set.of(gemarkungWithNummern(11.0, 12.0)));
 
-        verortungGeometrieService.synchronisieren(id, verortung);
-        schreibenUndLeeren();
+        verortungGeometrieService.synchronizeGeometrie(id, verortung);
+        flushAndClear();
 
         assertThat(verortungGeometrieRepository.findById(id).orElseThrow().getFlurstuecke().size(), is(2));
 
-        final var geladen = verortung(11.0);
-        geladen.setMultiPolygon(null);
-        geladen.setGemarkungen(Set.of(gemarkungMitNummern(null, null)));
+        final var loaded = verortung(11.0);
+        loaded.setMultiPolygon(null);
+        loaded.setGemarkungen(Set.of(gemarkungWithNummern(null, null)));
         final var bauvorhaben = new BauvorhabenModel();
-        bauvorhaben.setVerortung(geladen);
+        bauvorhaben.setVerortung(loaded);
 
-        verortungGeometrieService.ergaenzen(id, bauvorhaben);
+        verortungGeometrieService.fillGeometrie(id, bauvorhaben);
 
-        for (final var flurstueck : geladen.getGemarkungen().iterator().next().getFlurstuecke()) {
+        for (final var flurstueck : loaded.getGemarkungen().iterator().next().getFlurstuecke()) {
             final var x = flurstueck.getMultiPolygon().getCoordinates().get(0).get(0).get(0).get(0).doubleValue();
             assertThat(x, is(flurstueck.getNummer() == null ? 11.0 : 12.0));
         }
     }
 
     @Test
-    void doppeltesFlurstueckMitGleichemPolygonWirdZusammengefasst() {
+    void duplicateFlurstueckWithSamePolygonIsMerged() {
         final var id = UUID.randomUUID();
         final var verortung = verortung(11.0);
-        verortung.setGemarkungen(Set.of(gemarkungMitDoppeltemFlurstueck(quadrat(11.0), verschobenesQuadrat(11.0))));
+        verortung.setGemarkungen(Set.of(gemarkungWithDuplicateFlurstueck(square(11.0), shiftedSquare(11.0))));
 
-        verortungGeometrieService.synchronisieren(id, verortung);
-        schreibenUndLeeren();
+        verortungGeometrieService.synchronizeGeometrie(id, verortung);
+        flushAndClear();
 
         assertThat(verortungGeometrieRepository.findById(id).orElseThrow().getFlurstuecke().size(), is(1));
     }
 
     @Test
-    void doppeltesFlurstueckMitVerschiedenenPolygonenWirdAbgelehnt() {
+    void duplicateFlurstueckWithDifferentPolygonsIsRejected() {
         final var id = UUID.randomUUID();
-        verortungGeometrieService.synchronisieren(id, verortung(11.0));
-        schreibenUndLeeren();
+        verortungGeometrieService.synchronizeGeometrie(id, verortung(11.0));
+        flushAndClear();
         final var verortung = verortung(11.0);
-        verortung.setGemarkungen(Set.of(gemarkungMitDoppeltemFlurstueck(quadrat(11.0), quadrat(12.0))));
+        verortung.setGemarkungen(Set.of(gemarkungWithDuplicateFlurstueck(square(11.0), square(12.0))));
 
-        final var fehler = assertThrows(IllegalArgumentException.class, () ->
-            verortungGeometrieService.synchronisieren(id, verortung)
+        final var exception = assertThrows(IllegalArgumentException.class, () ->
+            verortungGeometrieService.synchronizeGeometrie(id, verortung)
         );
 
-        assertThat(fehler.getMessage(), containsString("Flurstück 7 der Gemarkung 1900"));
-        schreibenUndLeeren();
+        assertThat(exception.getMessage(), containsString("Flurstück 7 der Gemarkung 1900"));
+        flushAndClear();
         // Die gespeicherten Flurstücke bleiben unverändert.
         assertThat(verortungGeometrieRepository.findById(id).orElseThrow().getFlurstuecke().size(), is(2));
     }
 
     @Test
-    void ergaenzenOhneVerortungOderGeometrieAendertNichts() {
-        final var ohneVerortung = new BauvorhabenModel();
-        verortungGeometrieService.ergaenzen(UUID.randomUUID(), ohneVerortung);
-        assertThat(ohneVerortung.getVerortung(), is(nullValue()));
+    void fillGeometrieWithoutVerortungOrGeometrieChangesNothing() {
+        final var withoutVerortung = new BauvorhabenModel();
+        verortungGeometrieService.fillGeometrie(UUID.randomUUID(), withoutVerortung);
+        assertThat(withoutVerortung.getVerortung(), is(nullValue()));
 
-        final var ohneGeometrie = new BauvorhabenModel();
-        ohneGeometrie.setVerortung(new VerortungMultiPolygonModel());
-        verortungGeometrieService.ergaenzen(UUID.randomUUID(), ohneGeometrie);
-        assertThat(ohneGeometrie.getVerortung().getMultiPolygon(), is(nullValue()));
+        final var withoutGeometrie = new BauvorhabenModel();
+        withoutGeometrie.setVerortung(new VerortungMultiPolygonModel());
+        verortungGeometrieService.fillGeometrie(UUID.randomUUID(), withoutGeometrie);
+        assertThat(withoutGeometrie.getVerortung().getMultiPolygon(), is(nullValue()));
     }
 
     @Test
-    void findeUmgriffeLiefertNurVorhandene() {
+    void findUmgriffeReturnsOnlyExisting() {
         final var id = UUID.randomUUID();
-        verortungGeometrieService.synchronisieren(id, verortung(11.0));
-        schreibenUndLeeren();
+        verortungGeometrieService.synchronizeGeometrie(id, verortung(11.0));
+        flushAndClear();
 
-        final var umgriffe = verortungGeometrieService.findeUmgriffe(List.of(id, UUID.randomUUID()));
+        final var umgriffe = verortungGeometrieService.findUmgriffe(List.of(id, UUID.randomUUID()));
 
         assertThat(umgriffe.size(), is(1));
         assertThat(umgriffe.get(id), is(notNullValue()));
-        assertThat(verortungGeometrieService.findeUmgriffe(List.of()).isEmpty(), is(true));
+        assertThat(verortungGeometrieService.findUmgriffe(List.of()).isEmpty(), is(true));
     }
 
-    private void schreibenUndLeeren() {
+    private void flushAndClear() {
         entityManager.flush();
         entityManager.clear();
     }
 
     private static VerortungMultiPolygonModel verortung(final double x) {
-        final var mitNenner = new FlurstueckModel();
-        mitNenner.setNummer("1900/2");
-        mitNenner.setZaehler(1900L);
-        mitNenner.setNenner(2L);
-        mitNenner.setGemarkungNummer(BigDecimal.valueOf(1900));
-        mitNenner.setMultiPolygon(quadrat(x));
-        final var ohneNenner = new FlurstueckModel();
-        ohneNenner.setNummer("19001");
-        ohneNenner.setZaehler(19001L);
-        ohneNenner.setMultiPolygon(quadrat(x + 0.5));
+        final var withNenner = new FlurstueckModel();
+        withNenner.setNummer("1900/2");
+        withNenner.setZaehler(1900L);
+        withNenner.setNenner(2L);
+        withNenner.setGemarkungNummer(BigDecimal.valueOf(1900));
+        withNenner.setMultiPolygon(square(x));
+        final var withoutNenner = new FlurstueckModel();
+        withoutNenner.setNummer("19001");
+        withoutNenner.setZaehler(19001L);
+        withoutNenner.setMultiPolygon(square(x + 0.5));
         final var gemarkung = new GemarkungModel();
         gemarkung.setNummer(BigDecimal.valueOf(1900));
-        gemarkung.setFlurstuecke(Set.of(mitNenner, ohneNenner));
+        gemarkung.setFlurstuecke(Set.of(withNenner, withoutNenner));
         final var stadtbezirk = new StadtbezirkModel();
         stadtbezirk.setNummer("09");
         final var verortung = new VerortungMultiPolygonModel();
-        verortung.setMultiPolygon(quadrat(x));
+        verortung.setMultiPolygon(square(x));
         verortung.setGemarkungen(Set.of(gemarkung));
         verortung.setStadtbezirke(Set.of(stadtbezirk));
         return verortung;
     }
 
     /** Ein Flurstück ohne Nummer und eines mit leerer Nummer, jeweils mit eigenem Polygon (null: ohne Polygon). */
-    private static GemarkungModel gemarkungMitNummern(final Double xOhneNummer, final Double xLeereNummer) {
-        final var ohneNummer = new FlurstueckModel();
-        ohneNummer.setZaehler(1L);
-        ohneNummer.setMultiPolygon(xOhneNummer == null ? null : quadrat(xOhneNummer));
-        final var leereNummer = new FlurstueckModel();
-        leereNummer.setNummer("");
-        leereNummer.setZaehler(2L);
-        leereNummer.setMultiPolygon(xLeereNummer == null ? null : quadrat(xLeereNummer));
+    private static GemarkungModel gemarkungWithNummern(final Double xWithoutNummer, final Double xEmptyNummer) {
+        final var withoutNummer = new FlurstueckModel();
+        withoutNummer.setZaehler(1L);
+        withoutNummer.setMultiPolygon(xWithoutNummer == null ? null : square(xWithoutNummer));
+        final var emptyNummer = new FlurstueckModel();
+        emptyNummer.setNummer("");
+        emptyNummer.setZaehler(2L);
+        emptyNummer.setMultiPolygon(xEmptyNummer == null ? null : square(xEmptyNummer));
         final var gemarkung = new GemarkungModel();
         gemarkung.setNummer(BigDecimal.valueOf(1900));
-        gemarkung.setFlurstuecke(Set.of(ohneNummer, leereNummer));
+        gemarkung.setFlurstuecke(Set.of(withoutNummer, emptyNummer));
         return gemarkung;
     }
 
     /** Dasselbe Flurstück zweimal, einmal mit eigener Gemarkungsnummer, einmal mit der der Gemarkung. */
-    private static GemarkungModel gemarkungMitDoppeltemFlurstueck(
-        final MultiPolygonGeometryModel erstes,
-        final MultiPolygonGeometryModel zweites
+    private static GemarkungModel gemarkungWithDuplicateFlurstueck(
+        final MultiPolygonGeometryModel first,
+        final MultiPolygonGeometryModel second
     ) {
-        final var ohneGemarkungNummer = new FlurstueckModel();
-        ohneGemarkungNummer.setNummer("7");
-        ohneGemarkungNummer.setZaehler(7L);
-        ohneGemarkungNummer.setMultiPolygon(erstes);
-        final var mitGemarkungNummer = new FlurstueckModel();
-        mitGemarkungNummer.setNummer("7");
-        mitGemarkungNummer.setZaehler(7L);
-        mitGemarkungNummer.setGemarkungNummer(BigDecimal.valueOf(1900));
-        mitGemarkungNummer.setMultiPolygon(zweites);
+        final var withoutGemarkungNummer = new FlurstueckModel();
+        withoutGemarkungNummer.setNummer("7");
+        withoutGemarkungNummer.setZaehler(7L);
+        withoutGemarkungNummer.setMultiPolygon(first);
+        final var withGemarkungNummer = new FlurstueckModel();
+        withGemarkungNummer.setNummer("7");
+        withGemarkungNummer.setZaehler(7L);
+        withGemarkungNummer.setGemarkungNummer(BigDecimal.valueOf(1900));
+        withGemarkungNummer.setMultiPolygon(second);
         final var gemarkung = new GemarkungModel();
         gemarkung.setNummer(BigDecimal.valueOf(1900));
-        gemarkung.setFlurstuecke(Set.of(ohneGemarkungNummer, mitGemarkungNummer));
+        gemarkung.setFlurstuecke(Set.of(withoutGemarkungNummer, withGemarkungNummer));
         return gemarkung;
     }
 
-    /** Wie {@link #quadrat(double)}, aber der Ring beginnt an einer anderen Ecke. */
-    private static MultiPolygonGeometryModel verschobenesQuadrat(final double x) {
+    /** Wie {@link #square(double)}, aber der Ring beginnt an einer anderen Ecke. */
+    private static MultiPolygonGeometryModel shiftedSquare(final double x) {
         final var y = 48.0;
         final var model = new MultiPolygonGeometryModel();
         model.setType("MultiPolygon");
@@ -328,7 +328,7 @@ class VerortungGeometrieServiceTest {
         return model;
     }
 
-    private static MultiPolygonGeometryModel quadrat(final double x) {
+    private static MultiPolygonGeometryModel square(final double x) {
         final var y = 48.0;
         final var model = new MultiPolygonGeometryModel();
         model.setType("MultiPolygon");

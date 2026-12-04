@@ -60,21 +60,21 @@ public abstract class VerortungDomainMapper {
         final VerortungMultiPolygonModel model,
         @MappingTarget final VerortungMultiPolygon entity
     ) {
-        sortiereKitaplanungsbereiche(entity);
+        sortKitaplanungsbereiche(entity);
         if (ObjectUtils.isEmpty(model.getMultiPolygon())) {
             return;
         }
         try {
-            final var punktWgs84 = koordinatenService.getMultiPolygonPointOnSurface(model.getMultiPolygon());
-            final var punktWgs84Model = koordinatenDomainMapper.entity2Model(punktWgs84);
+            final var pointWgs84 = koordinatenService.getMultiPolygonPointOnSurface(model.getMultiPolygon());
+            final var pointWgs84Model = koordinatenDomainMapper.entity2Model(pointWgs84);
             final var pointGeometry = new PointGeometry();
             pointGeometry.setType(TYPE_POINT_GEOMETRY);
             pointGeometry.setCoordinates(
-                List.of(BigDecimal.valueOf(punktWgs84.getLongitude()), BigDecimal.valueOf(punktWgs84.getLatitude()))
+                List.of(BigDecimal.valueOf(pointWgs84.getLongitude()), BigDecimal.valueOf(pointWgs84.getLatitude()))
             );
             entity.setCentroid(pointGeometry);
 
-            final var utmModel = koordinatenService.wgs84ToUtm32(punktWgs84Model);
+            final var utmModel = koordinatenService.wgs84ToUtm32(pointWgs84Model);
             entity.setCentroidUtm(koordinatenDomainMapper.model2Entity(utmModel));
         } catch (final Exception exception) {
             entity.setCentroid(null);
@@ -86,7 +86,7 @@ public abstract class VerortungDomainMapper {
     /**
      * Der Report zu Kita-Plätzen liest den ersten Eintrag der jsonb-Liste. Die feste Reihenfolge macht ihn eindeutig.
      */
-    private void sortiereKitaplanungsbereiche(final Verortung entity) {
+    private void sortKitaplanungsbereiche(final Verortung entity) {
         if (entity.getKitaplanungsbereiche() != null) {
             entity.setKitaplanungsbereiche(
                 entity
@@ -137,7 +137,7 @@ public abstract class VerortungDomainMapper {
 
     @AfterMapping
     public void afterMappingModel2Entity(@MappingTarget final VerortungPoint entity) {
-        sortiereKitaplanungsbereiche(entity);
+        sortKitaplanungsbereiche(entity);
         try {
             if (ObjectUtils.isNotEmpty(entity.getPoint())) {
                 final var longitude = entity.getPoint().getCoordinates().get(0).doubleValue();

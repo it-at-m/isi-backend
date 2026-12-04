@@ -85,7 +85,7 @@ public class AbfrageController {
     public ResponseEntity<AbfrageDto> getById(@PathVariable @NotNull final UUID id)
         throws EntityNotFoundException, UserRoleNotAllowedException {
         final var model = abfrageService.getById(id);
-        verortungGeometrieService.ergaenzen(id, model);
+        verortungGeometrieService.fillGeometrie(id, model);
         final var dto = abfrageApiMapper.model2Dto(model);
         return ResponseEntity.ok(dto);
     }
@@ -121,7 +121,7 @@ public class AbfrageController {
         final var requestModel = abfrageApiMapper.dto2Model(abfrage);
         var model = abfrageDomainMapper.request2NewModel(requestModel);
         model = abfrageService.save(model);
-        verortungGeometrieService.ergaenzen(model.getId(), model);
+        verortungGeometrieService.fillGeometrie(model.getId(), model);
         final var dto = abfrageApiMapper.model2Dto(model);
         return ResponseEntity.status(HttpStatus.CREATED).body(dto);
     }
@@ -174,7 +174,7 @@ public class AbfrageController {
         throws FileHandlingFailedException, OptimisticLockingException, EntityNotFoundException, AbfrageStatusNotAllowedException, UserRoleNotAllowedException, CalculationException, ReportingException {
         final var requestModel = abfrageApiMapper.dto2Model(abfrage);
         final var responseModel = abfrageService.patchAngelegt(requestModel, id);
-        verortungGeometrieService.ergaenzen(id, responseModel);
+        verortungGeometrieService.fillGeometrie(id, responseModel);
         final var dto = abfrageApiMapper.model2Dto(responseModel);
         return ResponseEntity.ok(dto);
     }
@@ -224,7 +224,7 @@ public class AbfrageController {
         throws OptimisticLockingException, EntityNotFoundException, AbfrageStatusNotAllowedException, CalculationException, UserRoleNotAllowedException, ReportingException {
         final var requestModel = abfrageApiMapper.dto2Model(abfrage);
         final var responseModel = abfrageService.patchStartBearbeitung(requestModel, id);
-        verortungGeometrieService.ergaenzen(id, responseModel);
+        verortungGeometrieService.fillGeometrie(id, responseModel);
         final var dto = abfrageApiMapper.model2Dto(responseModel);
         return ResponseEntity.ok(dto);
     }
@@ -274,7 +274,7 @@ public class AbfrageController {
         throws OptimisticLockingException, EntityNotFoundException, AbfrageStatusNotAllowedException, CalculationException, UserRoleNotAllowedException, ReportingException {
         final var requestModel = abfrageApiMapper.dto2Model(abfrage);
         final var responseModel = abfrageService.patchEinpflegenBedarfsmeldung(requestModel, id);
-        verortungGeometrieService.ergaenzen(id, responseModel);
+        verortungGeometrieService.fillGeometrie(id, responseModel);
         final var dto = abfrageApiMapper.model2Dto(responseModel);
         return ResponseEntity.ok(dto);
     }
@@ -319,7 +319,7 @@ public class AbfrageController {
         throws OptimisticLockingException, EntityNotFoundException, AbfrageStatusNotAllowedException, UserRoleNotAllowedException, CalculationException, ReportingException {
         final var requestModel = abfrageApiMapper.dto2Model(abfrage);
         final var responseModel = abfrageService.patchEinplanungBedarfe(requestModel, id);
-        verortungGeometrieService.ergaenzen(id, responseModel);
+        verortungGeometrieService.fillGeometrie(id, responseModel);
         final var dto = abfrageApiMapper.model2Dto(responseModel);
         return ResponseEntity.ok(dto);
     }
@@ -376,7 +376,7 @@ public class AbfrageController {
     public ResponseEntity<AbfrageDto> wvInBlvUebernehmenById(@PathVariable @NotNull final UUID id)
         throws EntityNotFoundException, UserRoleNotAllowedException {
         final var model = abfrageService.wvInBlvUebernehmen(id);
-        verortungGeometrieService.ergaenzen(id, model);
+        verortungGeometrieService.fillGeometrie(id, model);
         final var dto = abfrageApiMapper.model2Dto(model);
         return ResponseEntity.ok(dto);
     }
@@ -403,7 +403,7 @@ public class AbfrageController {
     public ResponseEntity<AbfrageDto> wvInBgvUebernehmenById(@PathVariable @NotNull final UUID id)
         throws EntityNotFoundException, UserRoleNotAllowedException {
         final var model = abfrageService.wvInBgvUebernehmen(id);
-        verortungGeometrieService.ergaenzen(id, model);
+        verortungGeometrieService.fillGeometrie(id, model);
         final var dto = abfrageApiMapper.model2Dto(model);
         return ResponseEntity.ok(dto);
     }
@@ -430,7 +430,7 @@ public class AbfrageController {
     public ResponseEntity<AbfrageDto> blvInBgvUebernehmenById(@PathVariable @NotNull final UUID id)
         throws EntityNotFoundException, UserRoleNotAllowedException {
         final var model = abfrageService.blvInBgvUebernehmen(id);
-        verortungGeometrieService.ergaenzen(id, model);
+        verortungGeometrieService.fillGeometrie(id, model);
         final var dto = abfrageApiMapper.model2Dto(model);
         return ResponseEntity.ok(dto);
     }

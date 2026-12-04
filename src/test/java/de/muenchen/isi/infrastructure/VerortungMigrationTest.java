@@ -29,27 +29,27 @@ class VerortungMigrationTest {
 
     private static final String BAUVORHABEN = UUID.randomUUID().toString();
 
-    private static final String BAUVORHABEN_NUR_UMGRIFF = UUID.randomUUID().toString();
+    private static final String BAUVORHABEN_ONLY_UMGRIFF = UUID.randomUUID().toString();
 
-    private static final String BAUVORHABEN_OHNE_VERORTUNG = UUID.randomUUID().toString();
+    private static final String BAUVORHABEN_WITHOUT_VERORTUNG = UUID.randomUUID().toString();
 
-    private static final String BAUVORHABEN_OHNE_UMGRIFF = UUID.randomUUID().toString();
+    private static final String BAUVORHABEN_WITHOUT_UMGRIFF = UUID.randomUUID().toString();
 
     private static final String ABFRAGE = UUID.randomUUID().toString();
 
     private static final String EINRICHTUNG = UUID.randomUUID().toString();
 
-    private static final String QUADRAT = """
+    private static final String SQUARE = """
     {"type":"MultiPolygon","coordinates":[[[[11.0,48.0],[11.1,48.0],[11.1,48.1],[11.0,48.1],[11.0,48.0]]]]}""";
 
     /** Zwei Teilflächen, die erste hat ein Loch. Der geometrische Schwerpunkt läge im Loch. */
-    private static final String MEHRTEILIG = """
+    private static final String MULTI_PART = """
     {"type":"MultiPolygon","coordinates":[
       [[[11.0,48.0],[11.1,48.0],[11.1,48.1],[11.0,48.1],[11.0,48.0]],
        [[11.01,48.01],[11.01,48.09],[11.09,48.09],[11.09,48.01],[11.01,48.01]]],
       [[[11.2,48.2],[11.3,48.2],[11.3,48.3],[11.2,48.3],[11.2,48.2]]]]}""";
 
-    private static final String VOLLE_VERORTUNG = """
+    private static final String FULL_VERORTUNG = """
     {"multiPolygon":%1$s,
      "centroid":{"type":"Point","coordinates":[1,2]},
      "centroidUtm":{"zone":"32U","east":1,"north":2},
@@ -62,25 +62,25 @@ class VerortungMigrationTest {
         {"nummer":"1900/2","zaehler":1900,"nenner":2,"gemarkungNummer":1900,"flaecheQm":20,"multiPolygon":%2$s}]}],
      "kitaplanungsbereiche":[{"kitaPlb":200,"kitaPlbT":"zwei","multiPolygon":%2$s},{"kitaPlb":100,"kitaPlbT":"eins","multiPolygon":%2$s}],
      "grundschulsprengel":[{"nummer":101,"multiPolygon":%2$s}],
-     "mittelschulsprengel":[{"nummer":201,"multiPolygon":%2$s}]}""".formatted(MEHRTEILIG, QUADRAT);
+     "mittelschulsprengel":[{"nummer":201,"multiPolygon":%2$s}]}""".formatted(MULTI_PART, SQUARE);
 
-    private static final String NUR_UMGRIFF = """
+    private static final String ONLY_UMGRIFF = """
     {"multiPolygon":%s,"stadtbezirke":[],"bezirksteile":[],"viertel":[],"gemarkungen":[],
-     "kitaplanungsbereiche":[],"grundschulsprengel":[],"mittelschulsprengel":[]}""".formatted(QUADRAT);
+     "kitaplanungsbereiche":[],"grundschulsprengel":[],"mittelschulsprengel":[]}""".formatted(SQUARE);
 
-    private static final String OHNE_UMGRIFF = """
-    {"multiPolygon":null,"stadtbezirke":[{"nummer":"01","name":"Altstadt","multiPolygon":%s}]}""".formatted(QUADRAT);
+    private static final String WITHOUT_UMGRIFF = """
+    {"multiPolygon":null,"stadtbezirke":[{"nummer":"01","name":"Altstadt","multiPolygon":%s}]}""".formatted(SQUARE);
 
-    private static final String PUNKT = """
+    private static final String POINT = """
     {"point":{"type":"Point","coordinates":[11.5,48.1]},"pointUtm":{"zone":"32U","east":1,"north":2},
      "stadtbezirke":[{"nummer":"05","name":"Au","multiPolygon":%s}],"viertel":null,"gemarkungen":null}""".formatted(
-        QUADRAT
+        SQUARE
     );
 
     private static JdbcTemplate jdbc;
 
     @BeforeAll
-    static void migrieren() {
+    static void migrate() {
         final var dataSource = new SimpleDriverDataSource(new ContainerDatabaseDriver(), URL);
         final var flyway = Flyway.configure()
             .dataSource(dataSource)
@@ -89,24 +89,24 @@ class VerortungMigrationTest {
         flyway.target("50").load().migrate();
 
         jdbc = new JdbcTemplate(dataSource);
-        bauvorhaben(BAUVORHABEN, VOLLE_VERORTUNG);
-        bauvorhaben(BAUVORHABEN_NUR_UMGRIFF, NUR_UMGRIFF);
-        bauvorhaben(BAUVORHABEN_OHNE_VERORTUNG, null);
-        bauvorhaben(BAUVORHABEN_OHNE_UMGRIFF, OHNE_UMGRIFF);
+        bauvorhaben(BAUVORHABEN, FULL_VERORTUNG);
+        bauvorhaben(BAUVORHABEN_ONLY_UMGRIFF, ONLY_UMGRIFF);
+        bauvorhaben(BAUVORHABEN_WITHOUT_VERORTUNG, null);
+        bauvorhaben(BAUVORHABEN_WITHOUT_UMGRIFF, WITHOUT_UMGRIFF);
         jdbc.update(
             """
             INSERT INTO isidbuser.bauleitplanverfahren (id, name, status_abfrage, sub, frist_bearbeitung, mitzeichnung_beschlussentwurf,
                 sobon_relevant, verfahrensstand, start_42_verfahren_datum_unbekannt, verortung)
             VALUES (?, 'Abfrage', 'ANGELEGT', 'test', now(), 'FALSE', 'FALSE', 'VORBEREITUNG_SATZUNGSBESCHLUSS', true, ?::jsonb)""",
             ABFRAGE,
-            NUR_UMGRIFF
+            ONLY_UMGRIFF
         );
         jdbc.update(
             """
             INSERT INTO isidbuser.infrastruktureinrichtung (id, infrastruktureinrichtung_typ, lfd_nr, name_einrichtung, status, anlass_planung, verortung)
             VALUES (?, 'NACHBARSCHAFTSTREFF', 1, 'Einrichtung', 'BESTAND', 'NEUBAU_BEBAUUNGSPLAN', ?::jsonb)""",
             EINRICHTUNG,
-            PUNKT
+            POINT
         );
 
         Flyway.configure()
@@ -121,26 +121,26 @@ class VerortungMigrationTest {
         bauvorhaben(jdbc, id, verortung);
     }
 
-    private static String verortung(final String tabelle, final String id) {
+    private static String verortung(final String table, final String id) {
         return jdbc.queryForObject(
-            "SELECT verortung::text FROM isidbuser." + tabelle + " WHERE id = ?",
+            "SELECT verortung::text FROM isidbuser." + table + " WHERE id = ?",
             String.class,
             id
         );
     }
 
-    private static Long zahl(final String sql, final Object... parameter) {
+    private static Long queryLong(final String sql, final Object... parameter) {
         return jdbc.queryForObject(sql, Long.class, parameter);
     }
 
     @Test
-    void umgriffBleibtMitLochUndTeilflaechenErhalten() {
+    void umgriffKeepsHolesAndParts() {
         assertThat(
-            zahl("SELECT ST_NumGeometries(umgriff) FROM isidbuser.verortung_geometrie WHERE id = ?", BAUVORHABEN),
+            queryLong("SELECT ST_NumGeometries(umgriff) FROM isidbuser.verortung_geometrie WHERE id = ?", BAUVORHABEN),
             is(2L)
         );
         assertThat(
-            zahl(
+            queryLong(
                 "SELECT ST_NRings(ST_GeometryN(umgriff, 1)) FROM isidbuser.verortung_geometrie WHERE id = ?",
                 BAUVORHABEN
             ),
@@ -149,14 +149,17 @@ class VerortungMigrationTest {
     }
 
     @Test
-    void flurstueckeWerdenUebernommenUndDoppelteZusammengefasst() {
+    void flurstueckeAreMigratedAndDuplicatesMerged() {
         assertThat(
-            zahl("SELECT count(*) FROM isidbuser.verortung_flurstueck WHERE verortung_geometrie_id = ?", BAUVORHABEN),
+            queryLong(
+                "SELECT count(*) FROM isidbuser.verortung_flurstueck WHERE verortung_geometrie_id = ?",
+                BAUVORHABEN
+            ),
             is(2L)
         );
         // Ohne eigene Gemarkungsnummer gilt die der Gemarkung, ohne Nenner bleibt die Nummer der Schlüssel.
         assertThat(
-            zahl(
+            queryLong(
                 "SELECT count(*) FROM isidbuser.verortung_flurstueck WHERE verortung_geometrie_id = ? AND gemarkung_nummer = 1900 AND nummer IN ('19001', '1900/2')",
                 BAUVORHABEN
             ),
@@ -165,7 +168,7 @@ class VerortungMigrationTest {
     }
 
     @Test
-    void jsonbEnthaeltKeinPolygonMehrAberAlleSachdaten() {
+    void jsonbContainsNoPolygonButAllOtherData() {
         final var verortung = verortung("bauvorhaben", BAUVORHABEN);
         assertThat(verortung, not(containsString("multiPolygon")));
         assertThat(verortung, containsString("\"name\": \"Neuhausen\""));
@@ -176,9 +179,9 @@ class VerortungMigrationTest {
     }
 
     @Test
-    void schwerpunktLiegtInDerFlaecheAuchBeiLoch() {
+    void centroidIsInsideAreaEvenWithHole() {
         assertThat(
-            zahl(
+            queryLong(
                 """
                 SELECT count(*) FROM isidbuser.bauvorhaben b JOIN isidbuser.verortung_geometrie g ON g.id = b.id
                 WHERE ST_Contains(g.umgriff, ST_SetSRID(ST_GeomFromGeoJSON(b.verortung -> 'centroid'), 4326))"""
@@ -195,7 +198,7 @@ class VerortungMigrationTest {
         );
         // Der alte Platzhalter-Schwerpunkt ist überschrieben.
         assertThat(
-            zahl(
+            queryLong(
                 "SELECT ((verortung -> 'centroidUtm' ->> 'east')::numeric)::bigint FROM isidbuser.bauvorhaben WHERE id = ?",
                 BAUVORHABEN
             ) > 1000,
@@ -204,7 +207,7 @@ class VerortungMigrationTest {
     }
 
     @Test
-    void kitaplanungsbereicheStehenSortiert() {
+    void kitaplanungsbereicheAreSorted() {
         assertThat(
             jdbc.queryForObject(
                 "SELECT verortung -> 'kitaplanungsbereiche' -> 0 ->> 'kitaPlbT' FROM isidbuser.bauvorhaben WHERE id = ?",
@@ -216,36 +219,36 @@ class VerortungMigrationTest {
     }
 
     @Test
-    void ohneVerortungBleibtLeer() {
-        assertThat(verortung("bauvorhaben", BAUVORHABEN_OHNE_VERORTUNG), is(nullValue()));
+    void withoutVerortungStaysEmpty() {
+        assertThat(verortung("bauvorhaben", BAUVORHABEN_WITHOUT_VERORTUNG), is(nullValue()));
         assertThat(
-            zahl("SELECT count(*) FROM isidbuser.verortung_geometrie WHERE id = ?", BAUVORHABEN_OHNE_VERORTUNG),
+            queryLong("SELECT count(*) FROM isidbuser.verortung_geometrie WHERE id = ?", BAUVORHABEN_WITHOUT_VERORTUNG),
             is(0L)
         );
     }
 
     @Test
-    void ohneUmgriffGibtEsKeineGeometrieAberSchlankeGebiete() {
+    void withoutUmgriffNoGeometrieButSlimGebiete() {
         assertThat(
-            zahl("SELECT count(*) FROM isidbuser.verortung_geometrie WHERE id = ?", BAUVORHABEN_OHNE_UMGRIFF),
+            queryLong("SELECT count(*) FROM isidbuser.verortung_geometrie WHERE id = ?", BAUVORHABEN_WITHOUT_UMGRIFF),
             is(0L)
         );
-        final var verortung = verortung("bauvorhaben", BAUVORHABEN_OHNE_UMGRIFF);
+        final var verortung = verortung("bauvorhaben", BAUVORHABEN_WITHOUT_UMGRIFF);
         assertThat(verortung, not(containsString("multiPolygon")));
         assertThat(verortung, containsString("Altstadt"));
     }
 
     @Test
-    void nurUmgriffBekommtGeometrieUndSchwerpunkt() {
+    void onlyUmgriffGetsGeometrieAndCentroid() {
         assertThat(
-            zahl("SELECT count(*) FROM isidbuser.verortung_geometrie WHERE id = ?", BAUVORHABEN_NUR_UMGRIFF),
+            queryLong("SELECT count(*) FROM isidbuser.verortung_geometrie WHERE id = ?", BAUVORHABEN_ONLY_UMGRIFF),
             is(1L)
         );
-        assertThat(verortung("bauvorhaben", BAUVORHABEN_NUR_UMGRIFF), containsString("centroid"));
+        assertThat(verortung("bauvorhaben", BAUVORHABEN_ONLY_UMGRIFF), containsString("centroid"));
     }
 
     @Test
-    void einrichtungBehaeltPunktUndBekommtKeineGeometrie() {
+    void einrichtungKeepsPointAndGetsNoGeometrie() {
         final var verortung = verortung("infrastruktureinrichtung", EINRICHTUNG);
         assertThat(verortung, not(containsString("multiPolygon")));
         assertThat(verortung, containsString("\"coordinates\": [11.5, 48.1]"));
@@ -253,11 +256,11 @@ class VerortungMigrationTest {
         // Werte, die keine Liste sind, bleiben unverändert.
         assertThat(verortung, containsString("\"viertel\": null"));
         assertThat(verortung, not(containsString("centroid")));
-        assertThat(zahl("SELECT count(*) FROM isidbuser.verortung_geometrie WHERE id = ?", EINRICHTUNG), is(0L));
+        assertThat(queryLong("SELECT count(*) FROM isidbuser.verortung_geometrie WHERE id = ?", EINRICHTUNG), is(0L));
     }
 
     @Test
-    void geometrieVerschwindetMitDemEigentuemer() {
+    void geometrieIsDeletedWithOwner() {
         final var id = UUID.randomUUID().toString();
         bauvorhaben(id, null);
         jdbc.update(
@@ -271,9 +274,9 @@ class VerortungMigrationTest {
 
         jdbc.update("DELETE FROM isidbuser.bauvorhaben WHERE id = ?", id);
 
-        assertThat(zahl("SELECT count(*) FROM isidbuser.verortung_geometrie WHERE id = ?", id), is(0L));
+        assertThat(queryLong("SELECT count(*) FROM isidbuser.verortung_geometrie WHERE id = ?", id), is(0L));
         assertThat(
-            zahl("SELECT count(*) FROM isidbuser.verortung_flurstueck WHERE verortung_geometrie_id = ?", id),
+            queryLong("SELECT count(*) FROM isidbuser.verortung_flurstueck WHERE verortung_geometrie_id = ?", id),
             is(0L)
         );
     }
@@ -284,38 +287,38 @@ class VerortungMigrationTest {
      * betroffenen Eigentümer. Eigene Datenbank, weil die Migration scheitert.
      */
     @Test
-    void ungueltigeKoordinatenBrechenMitBetroffenenIdsAb() {
-        final var datenbank = datenbankBisV50("verortungmigrationkoordinaten");
-        final var leerePosition = UUID.randomUUID().toString();
-        final var eineOrdinate = UUID.randomUUID().toString();
+    void invalidCoordinatesAbortWithAffectedIds() {
+        final var database = databaseUpToV50("verortungmigrationkoordinaten");
+        final var emptyPosition = UUID.randomUUID().toString();
+        final var oneOrdinate = UUID.randomUUID().toString();
         final var ordinateNull = UUID.randomUUID().toString();
         final var ordinateText = UUID.randomUUID().toString();
         final var ringNull = UUID.randomUUID().toString();
-        final var gueltig = UUID.randomUUID().toString();
-        bauvorhaben(datenbank, leerePosition, umgriff("[[[[11.0,48.0],[],[11.1,48.1],[11.0,48.1],[11.0,48.0]]]]"));
+        final var valid = UUID.randomUUID().toString();
+        bauvorhaben(database, emptyPosition, umgriff("[[[[11.0,48.0],[],[11.1,48.1],[11.0,48.1],[11.0,48.0]]]]"));
         bauvorhaben(
-            datenbank,
-            eineOrdinate,
+            database,
+            oneOrdinate,
             """
             {"multiPolygon":%s,"gemarkungen":[{"nummer":1900,"flurstuecke":[{"nummer":"1","multiPolygon":
               {"type":"MultiPolygon","coordinates":[[[[11.0,48.0],[11.1],[11.1,48.1],[11.0,48.0]]]]}}]}]}""".formatted(
-                QUADRAT
+                SQUARE
             )
         );
-        bauvorhaben(datenbank, ordinateNull, umgriff("[[[[11.0,48.0],[11.1,null],[11.1,48.1],[11.0,48.0]]]]"));
-        bauvorhaben(datenbank, ordinateText, umgriff("[[[[11.0,48.0],[\"11.1\",48.0],[11.1,48.1],[11.0,48.0]]]]"));
-        bauvorhaben(datenbank, ringNull, umgriff("[[null]]"));
-        bauvorhaben(datenbank, gueltig, NUR_UMGRIFF);
+        bauvorhaben(database, ordinateNull, umgriff("[[[[11.0,48.0],[11.1,null],[11.1,48.1],[11.0,48.0]]]]"));
+        bauvorhaben(database, ordinateText, umgriff("[[[[11.0,48.0],[\"11.1\",48.0],[11.1,48.1],[11.0,48.0]]]]"));
+        bauvorhaben(database, ringNull, umgriff("[[null]]"));
+        bauvorhaben(database, valid, ONLY_UMGRIFF);
 
-        final var fehler = assertThrows(FlywayException.class, () -> migrieren(datenbank));
+        final var exception = assertThrows(FlywayException.class, () -> migrate(database));
 
-        assertThat(fehler.getMessage(), containsString("ungültigen Koordinaten"));
-        assertThat(fehler.getMessage(), containsString(leerePosition));
-        assertThat(fehler.getMessage(), containsString(eineOrdinate));
-        assertThat(fehler.getMessage(), containsString(ordinateNull));
-        assertThat(fehler.getMessage(), containsString(ordinateText));
-        assertThat(fehler.getMessage(), containsString(ringNull));
-        assertThat(fehler.getMessage(), not(containsString(gueltig)));
+        assertThat(exception.getMessage(), containsString("ungültigen Koordinaten"));
+        assertThat(exception.getMessage(), containsString(emptyPosition));
+        assertThat(exception.getMessage(), containsString(oneOrdinate));
+        assertThat(exception.getMessage(), containsString(ordinateNull));
+        assertThat(exception.getMessage(), containsString(ordinateText));
+        assertThat(exception.getMessage(), containsString(ringNull));
+        assertThat(exception.getMessage(), not(containsString(valid)));
     }
 
     /**
@@ -323,29 +326,29 @@ class VerortungMigrationTest {
      * Flurstück ab. Gleiche Polygone, auch mit anderem Startpunkt des Rings, werden weiterhin zusammengefasst.
      */
     @Test
-    void flurstueckMitVerschiedenenPolygonenBrichtMitBetroffenenIdsAb() {
-        final var datenbank = datenbankBisV50("verortungmigrationflurstueck");
-        final var verschieden = UUID.randomUUID().toString();
-        final var gleich = UUID.randomUUID().toString();
+    void flurstueckWithDifferentPolygonsAbortsWithAffectedIds() {
+        final var database = databaseUpToV50("verortungmigrationflurstueck");
+        final var different = UUID.randomUUID().toString();
+        final var same = UUID.randomUUID().toString();
         final var flurstuecke = """
         {"multiPolygon":%s,"gemarkungen":[{"nummer":1900,"flurstuecke":[
           {"nummer":"7","zaehler":7,"multiPolygon":%s},
           {"nummer":"7","zaehler":7,"gemarkungNummer":1900,"multiPolygon":%s}]}]}""";
-        final var verschoben = """
+        final var shifted = """
         {"type":"MultiPolygon","coordinates":[[[[11.1,48.0],[11.1,48.1],[11.0,48.1],[11.0,48.0],[11.1,48.0]]]]}""";
-        final var anderes = """
+        final var other = """
         {"type":"MultiPolygon","coordinates":[[[[12.0,48.0],[12.1,48.0],[12.1,48.1],[12.0,48.0]]]]}""";
-        bauvorhaben(datenbank, verschieden, flurstuecke.formatted(QUADRAT, QUADRAT, anderes));
-        bauvorhaben(datenbank, gleich, flurstuecke.formatted(QUADRAT, QUADRAT, verschoben));
+        bauvorhaben(database, different, flurstuecke.formatted(SQUARE, SQUARE, other));
+        bauvorhaben(database, same, flurstuecke.formatted(SQUARE, SQUARE, shifted));
 
-        final var fehler = assertThrows(FlywayException.class, () -> migrieren(datenbank));
+        final var exception = assertThrows(FlywayException.class, () -> migrate(database));
 
-        assertThat(fehler.getMessage(), containsString("verschiedenen Polygonen"));
-        assertThat(fehler.getMessage(), containsString(verschieden + " (Gemarkung 1900, Flurstück 7)"));
-        assertThat(fehler.getMessage(), not(containsString(gleich)));
+        assertThat(exception.getMessage(), containsString("verschiedenen Polygonen"));
+        assertThat(exception.getMessage(), containsString(different + " (Gemarkung 1900, Flurstück 7)"));
+        assertThat(exception.getMessage(), not(containsString(same)));
     }
 
-    private static JdbcTemplate datenbankBisV50(final String name) {
+    private static JdbcTemplate databaseUpToV50(final String name) {
         final var dataSource = new SimpleDriverDataSource(
             new ContainerDatabaseDriver(),
             URL.replace("verortungmigration", name)
@@ -360,17 +363,17 @@ class VerortungMigrationTest {
         return new JdbcTemplate(dataSource);
     }
 
-    private static void migrieren(final JdbcTemplate datenbank) {
+    private static void migrate(final JdbcTemplate database) {
         Flyway.configure()
-            .dataSource(datenbank.getDataSource())
+            .dataSource(database.getDataSource())
             .schemas("isidbuser")
             .locations("classpath:db/migration")
             .load()
             .migrate();
     }
 
-    private static void bauvorhaben(final JdbcTemplate datenbank, final String id, final String verortung) {
-        datenbank.update(
+    private static void bauvorhaben(final JdbcTemplate database, final String id, final String verortung) {
+        database.update(
             """
             INSERT INTO isidbuser.bauvorhaben (id, name_vorhaben, sobon_relevant, verfahrensstand, verortung)
             VALUES (?, 'Bauvorhaben', 'FALSE', 'VORABFRAGE_OHNE_KONKRETEN_STAND', ?::jsonb)""",
@@ -379,8 +382,8 @@ class VerortungMigrationTest {
         );
     }
 
-    private static String umgriff(final String koordinaten) {
+    private static String umgriff(final String coordinates) {
         return """
-        {"multiPolygon":{"type":"MultiPolygon","coordinates":%s}}""".formatted(koordinaten);
+        {"multiPolygon":{"type":"MultiPolygon","coordinates":%s}}""".formatted(coordinates);
     }
 }

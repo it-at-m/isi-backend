@@ -28,10 +28,10 @@ import org.mockito.quality.Strictness;
 @MockitoSettings(strictness = Strictness.LENIENT)
 public class KoordinatenServiceTest {
 
-    private static final double TOLERANZ_METER = 0.01;
+    private static final double TOLERANCE_METERS = 0.01;
 
     /** Entspricht rund 1 cm. */
-    private static final double TOLERANZ_GRAD = 0.0000001;
+    private static final double TOLERANCE_DEGREES = 0.0000001;
 
     private KoordinatenService koordinatenService;
 
@@ -50,8 +50,8 @@ public class KoordinatenServiceTest {
 
         // Sollwerte aus PostGIS: ST_Transform(ST_SetSRID(ST_MakePoint(11.575524, 48.137237), 4326), 25832).
         // GeoTools rechnet über das Ellipsoid und weicht um wenige Millimeter ab, die Transformation ist auf 1 m genau.
-        assertThat(utmModel.getNorth(), is(closeTo(5334761.97536709, TOLERANZ_METER)));
-        assertThat(utmModel.getEast(), is(closeTo(691605.424190945, TOLERANZ_METER)));
+        assertThat(utmModel.getNorth(), is(closeTo(5334761.97536709, TOLERANCE_METERS)));
+        assertThat(utmModel.getEast(), is(closeTo(691605.424190945, TOLERANCE_METERS)));
     }
 
     @Test
@@ -62,8 +62,8 @@ public class KoordinatenServiceTest {
         final Wgs84Model wgs84model = this.koordinatenService.utm32ToWgs84(utmModel);
 
         // Sollwerte aus PostGIS: ST_Transform(ST_SetSRID(ST_MakePoint(689878.435, 5334530.596), 25832), 4326).
-        assertThat(wgs84model.getLatitude(), is(closeTo(48.13567500209103, TOLERANZ_GRAD)));
-        assertThat(wgs84model.getLongitude(), is(closeTo(11.552230995001413, TOLERANZ_GRAD)));
+        assertThat(wgs84model.getLatitude(), is(closeTo(48.13567500209103, TOLERANCE_DEGREES)));
+        assertThat(wgs84model.getLongitude(), is(closeTo(11.552230995001413, TOLERANCE_DEGREES)));
     }
 
     @Test
@@ -104,7 +104,7 @@ public class KoordinatenServiceTest {
     }
 
     @Test
-    void createMultiPolygonModelBehaeltLoecherUndTeilflaechen() throws GeometryOperationFailedException {
+    void createMultiPolygonModelKeepsHolesAndParts() throws GeometryOperationFailedException {
         final var model = new MultiPolygonGeometryModel();
         model.setType("MultiPolygon");
         model.setCoordinates(
@@ -131,18 +131,18 @@ public class KoordinatenServiceTest {
     }
 
     @Test
-    void getMultiPolygonPointOnSurfaceLiegtBeiRingformInDerFlaeche() throws GeometryOperationFailedException {
+    void getMultiPolygonPointOnSurfaceIsInsideRingShapedArea() throws GeometryOperationFailedException {
         // Bei einem Ring läge der geometrische Schwerpunkt im Loch und damit außerhalb der Fläche.
         final var model = new MultiPolygonGeometryModel();
         model.setType("MultiPolygon");
         model.setCoordinates(List.of(List.of(ring(11.0, 48.0, 11.1, 48.1), ring(11.01, 48.01, 11.09, 48.09))));
-        final var flaeche = this.koordinatenService.createMultiPolygon(model);
+        final var area = this.koordinatenService.createMultiPolygon(model);
 
         final var result = this.koordinatenService.getMultiPolygonPointOnSurface(model);
 
-        final var punkt = flaeche.getFactory().createPoint(new Coordinate(result.getLongitude(), result.getLatitude()));
-        assertThat(flaeche.contains(punkt), is(true));
-        assertThat(flaeche.contains(flaeche.getCentroid()), is(false));
+        final var point = area.getFactory().createPoint(new Coordinate(result.getLongitude(), result.getLatitude()));
+        assertThat(area.contains(point), is(true));
+        assertThat(area.contains(area.getCentroid()), is(false));
     }
 
     private List<List<BigDecimal>> ring(final double x1, final double y1, final double x2, final double y2) {

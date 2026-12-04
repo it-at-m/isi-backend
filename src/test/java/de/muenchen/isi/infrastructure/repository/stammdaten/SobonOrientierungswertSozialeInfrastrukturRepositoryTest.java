@@ -99,20 +99,20 @@ public class SobonOrientierungswertSozialeInfrastrukturRepositoryTest {
 
         // Ein älterer Wert und einer mit anderer Altersklasse, aber sonst gleichem Schlüssel. Ohne absteigende
         // Sortierung nach gueltigAb bzw. ohne Filter auf die Altersklasse würde einer davon gefunden.
-        final var orientierungswert1Aelter = kopie(
+        final var orientierungswert1Older = copy(
             orientierungswert1,
             LocalDate.parse("2020-01-01"),
             orientierungswert1.getAltersklasse()
         );
-        final var orientierungswert1AndereAltersklasse = kopie(
+        final var orientierungswert1OtherAltersklasse = copy(
             orientierungswert1,
             LocalDate.parse("2021-06-01"),
             Altersklasse.DREI_SECHSEINHALB
         );
         this.sobonOrientierungswertSozialeInfrastrukturRepository.saveAll(
             List.of(
-                orientierungswert1Aelter,
-                orientierungswert1AndereAltersklasse,
+                orientierungswert1Older,
+                orientierungswert1OtherAltersklasse,
                 orientierungswert1,
                 orientierungswert2,
                 orientierungswert3
@@ -165,7 +165,7 @@ public class SobonOrientierungswertSozialeInfrastrukturRepositoryTest {
     }
 
     @Test
-    void findSobonOrientierungswertMitMehrerenAltersklassenJeEinrichtungstyp() {
+    void findSobonOrientierungswertWithSeveralAltersklassenPerEinrichtungstyp() {
         // Wie in den Stammdaten existieren für UNSPECIFIED mehrere Altersklassen je Förderart und Jahr.
         final var zehneinhalbBisFuenfzehn = createUnspecifiedOrientierungswert(Altersklasse.ZEHNEINHALB_FUENFZEHN);
         final var alleEinwohner = createUnspecifiedOrientierungswert(Altersklasse.ALLE_EWO);
@@ -310,7 +310,7 @@ public class SobonOrientierungswertSozialeInfrastrukturRepositoryTest {
         Assertions.assertThrows(NoSuchElementException.class, () -> result4.get());
     }
 
-    private SobonOrientierungswertSozialeInfrastruktur kopie(
+    private SobonOrientierungswertSozialeInfrastruktur copy(
         final SobonOrientierungswertSozialeInfrastruktur original,
         final LocalDate gueltigAb,
         final Altersklasse altersklasse

@@ -163,7 +163,7 @@ public class AbfrageService {
             final var message = "Die Daten wurden in der Zwischenzeit geändert. Bitte laden Sie die Seite neu!";
             throw new OptimisticLockingException(message, exception);
         }
-        this.verortungGeometrieService.synchronisieren(entity.getId(), abfrage.getVerortung());
+        this.verortungGeometrieService.synchronizeGeometrie(entity.getId(), abfrage.getVerortung());
         final var model = this.abfrageDomainMapper.entity2Model(entity);
         // Items der vorhergehenden Transponierung löschen. Dies ist nötig, da sich die ID's in der Reporting Tabelle bei der folgenden Übermittlung ändern
         etlInterfaceService.etlInterfaceTriggerDeleteAbfrageTransponierungItemsJob(entity.getId());

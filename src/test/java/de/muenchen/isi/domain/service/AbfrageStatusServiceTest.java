@@ -105,7 +105,7 @@ class AbfrageStatusServiceTest {
     @Test
     @Transactional
     @MockCustomUser
-    void statuswechselLaedtKeineGeometrie()
+    void statusChangeDoesNotLoadGeometrie()
         throws UniqueViolationException, OptimisticLockingException, StringLengthExceededException, EntityNotFoundException, AbfrageStatusNotAllowedException, CalculationException, ReportingException, UserRoleNotAllowedException {
         final var uuid = this.abfrageService.save(TestData.createBauleitplanverfahrenModel()).getId();
         assertThat(this.verortungGeometrieRepository.existsById(uuid), is(true));

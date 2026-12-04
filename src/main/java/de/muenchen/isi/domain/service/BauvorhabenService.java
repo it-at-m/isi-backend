@@ -121,7 +121,7 @@ public class BauvorhabenService {
                 bauvorhabenEntity.setBauvorhabenNummer(this.buildBauvorhabennummer(bauvorhabenEntity.getVerortung()));
             }
             bauvorhabenEntity = this.bauvorhabenRepository.saveAndFlush(bauvorhabenEntity);
-            this.verortungGeometrieService.synchronisieren(bauvorhabenEntity.getId(), bauvorhaben.getVerortung());
+            this.verortungGeometrieService.synchronizeGeometrie(bauvorhabenEntity.getId(), bauvorhaben.getVerortung());
             // falls bei Neuanlage eines Bauvorhabens eine Datenübernahme mit einer Abfrage durchgeführt wurde, dann wird diese mit dem Bauvorhaben verknüpft
             if (bauvorhaben.getId() == null && abfrageId != null) {
                 final var abfrageModel = this.abfrageService.getById(abfrageId);
