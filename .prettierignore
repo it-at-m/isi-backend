@@ -6,6 +6,7 @@ target
 
 # Interne Dateien
 src/**/DatabaseFiller.java
+src/**/SecurityDisabledConfiguration.java
 
 # MD Dateien
 *.md
