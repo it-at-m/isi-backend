@@ -25,7 +25,6 @@ import org.locationtech.jts.geom.MultiPolygon;
 import org.locationtech.jts.geom.Point;
 import org.locationtech.jts.geom.Polygon;
 import org.springframework.stereotype.Service;
-import tools.jackson.core.JacksonException;
 import tools.jackson.databind.ObjectMapper;
 import tools.jackson.databind.ObjectWriter;
 import tools.jackson.databind.json.JsonMapper;
@@ -149,10 +148,13 @@ public class KoordinatenService {
         final GeometryJSON jsonGeometry = new GeometryJSON(NUMBER_GEO_JSON_DECIMALS);
         try {
             final String geoJsonMultiPolygon = OBJECT_WRITER.writeValueAsString(multiPolygonGeometry);
-            final var multiPolygon = (MultiPolygon) jsonGeometry.read(geoJsonMultiPolygon);
+            if (!(jsonGeometry.read(geoJsonMultiPolygon) instanceof final MultiPolygon multiPolygon)) {
+                throw new IOException("Die Geometrie ist kein MultiPolygon.");
+            }
             multiPolygon.setSRID(SRID_WGS84);
             return multiPolygon;
-        } catch (final JacksonException | IOException exception) {
+        } catch (final IOException | RuntimeException exception) {
+            // GeoTools und JTS melden unbekannte Typen, offene Ringe oder zu wenige Punkte als Laufzeitfehler.
             final var message = "Das übergebene Multipolygon konnte nicht verarbeitet werden.";
             log.error(message);
             throw new GeometryOperationFailedException(message, exception);

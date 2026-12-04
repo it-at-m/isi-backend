@@ -3,6 +3,7 @@ package de.muenchen.isi.domain.service;
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.closeTo;
 import static org.hamcrest.Matchers.is;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import de.muenchen.isi.domain.exception.GeometryOperationFailedException;
 import de.muenchen.isi.domain.exception.KoordinatenException;
@@ -101,6 +102,45 @@ public class KoordinatenServiceTest {
 
         assertThat(result, is(expected));
         assertThat(result.getSRID(), is(4326));
+    }
+
+    @Test
+    void createMultiPolygonRejectsInvalidGeometrie() {
+        final List<List<BigDecimal>> closedRing = List.of(
+            point(11.0, 48.0),
+            point(11.1, 48.0),
+            point(11.1, 48.1),
+            point(11.0, 48.0)
+        );
+        final List<List<BigDecimal>> openRing = List.of(
+            point(11.0, 48.0),
+            point(11.1, 48.0),
+            point(11.1, 48.1),
+            point(11.0, 48.1)
+        );
+        final List<List<BigDecimal>> tooFewPoints = List.of(point(11.0, 48.0), point(11.0, 48.0));
+
+        for (final var geometrie : List.of(
+            multiPolygon("Polygon", closedRing),
+            multiPolygon("Unknown", closedRing),
+            multiPolygon("MultiPolygon", openRing),
+            multiPolygon("MultiPolygon", tooFewPoints)
+        )) {
+            assertThrows(GeometryOperationFailedException.class, () ->
+                koordinatenService.createMultiPolygon(geometrie)
+            );
+        }
+    }
+
+    private static List<BigDecimal> point(final double longitude, final double latitude) {
+        return List.of(BigDecimal.valueOf(longitude), BigDecimal.valueOf(latitude));
+    }
+
+    private static MultiPolygonGeometryModel multiPolygon(final String type, final List<List<BigDecimal>> ring) {
+        final var model = new MultiPolygonGeometryModel();
+        model.setType(type);
+        model.setCoordinates(List.of(List.of(ring)));
+        return model;
     }
 
     @Test

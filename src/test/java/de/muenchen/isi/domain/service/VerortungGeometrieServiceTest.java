@@ -9,6 +9,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import de.muenchen.isi.IsiBackendApplication;
 import de.muenchen.isi.TestConstants;
+import de.muenchen.isi.domain.exception.InvalidGeometrieException;
 import de.muenchen.isi.domain.model.BauvorhabenModel;
 import de.muenchen.isi.domain.model.common.FlurstueckModel;
 import de.muenchen.isi.domain.model.common.GemarkungModel;
@@ -210,7 +211,7 @@ class VerortungGeometrieServiceTest {
         final var verortung = verortung(11.0);
         verortung.setGemarkungen(Set.of(gemarkungWithDuplicateFlurstueck(square(11.0), square(12.0))));
 
-        final var exception = assertThrows(IllegalArgumentException.class, () ->
+        final var exception = assertThrows(InvalidGeometrieException.class, () ->
             verortungGeometrieService.synchronizeGeometrie(id, verortung)
         );
 

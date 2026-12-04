@@ -1,6 +1,7 @@
 package de.muenchen.isi.domain.service;
 
 import de.muenchen.isi.domain.exception.GeometryOperationFailedException;
+import de.muenchen.isi.domain.exception.InvalidGeometrieException;
 import de.muenchen.isi.domain.model.common.FlurstueckModel;
 import de.muenchen.isi.domain.model.common.GemarkungModel;
 import de.muenchen.isi.domain.model.common.MultiPolygonGeometryModel;
@@ -173,7 +174,7 @@ public class VerortungGeometrieService {
                     flurstuecke.put(flurstueckKey(gemarkungNummer, flurstueck.getNummer()), entity);
                 } else if (!existing.getGeometrie().norm().equalsExact(geometrie.norm())) {
                     // Wie in V51: Gleiche Polygone werden zusammengefasst, verschiedene lassen sich nicht auflösen.
-                    throw new IllegalArgumentException(
+                    throw new InvalidGeometrieException(
                         "Flurstück " +
                             flurstueck.getNummer() +
                             " der Gemarkung " +
@@ -190,7 +191,7 @@ public class VerortungGeometrieService {
         try {
             return koordinatenService.createMultiPolygon(model);
         } catch (final GeometryOperationFailedException exception) {
-            throw new IllegalArgumentException(exception.getMessage(), exception);
+            throw new InvalidGeometrieException(exception.getMessage(), exception);
         }
     }
 
@@ -200,8 +201,6 @@ public class VerortungGeometrieService {
 
     /**
      * Unabhängig von der Skalierung der Nummer, da numeric-Spalten und JSON diese unterschiedlich liefern können.
-     */
-    /**
      * Wie der Unique-Key der Tabelle unterscheidet der Schlüssel eine fehlende von einer leeren Flurstücksnummer.
      * Die Gemarkungsnummer enthält kein "|", deshalb steht der Trenner nur vor einer vorhandenen Nummer.
      */
