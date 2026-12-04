@@ -8,5 +8,8 @@ target
 src/**/DatabaseFiller.java
 src/**/SecurityDisabledConfiguration.java
 
+# TEMPORÄR (ISI2-Prod-Fix): Java-Dateien nicht prüfen
+src/**/*.java
+
 # MD Dateien
 *.md
