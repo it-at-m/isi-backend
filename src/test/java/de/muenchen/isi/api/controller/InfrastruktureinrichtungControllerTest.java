@@ -162,7 +162,7 @@ class InfrastruktureinrichtungControllerTest {
     }
 
     @Test
-    void createInfrastruktureinrichtungBedarfsmeldungKita_shouldReturnForbidden() throws Exception {
+    void createInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaeche_shouldReturnForbidden() throws Exception {
         final HausFuerKinderDto request = new HausFuerKinderDto();
         request.setInfrastruktureinrichtungTyp(InfrastruktureinrichtungTyp.HAUS_FUER_KINDER);
         request.setNameEinrichtung("Neu");
@@ -186,7 +186,8 @@ class InfrastruktureinrichtungControllerTest {
     }
 
     @Test
-    void createInfrastruktureinrichtungBedarfsmeldungKita_Haus_fuer_Kinder_shouldReturnForbidden() throws Exception {
+    void createInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaeche_Haus_fuer_Kinder_shouldReturnForbidden()
+        throws Exception {
         final HausFuerKinderDto request = new HausFuerKinderDto();
         request.setInfrastruktureinrichtungTyp(InfrastruktureinrichtungTyp.HAUS_FUER_KINDER);
         request.setNameEinrichtung("Neu");
@@ -210,7 +211,8 @@ class InfrastruktureinrichtungControllerTest {
     }
 
     @Test
-    void createInfrastruktureinrichtungBedarfsmeldungKita_Grundschule_shouldReturnForbidden() throws Exception {
+    void createInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaeche_Grundschule_shouldReturnForbidden()
+        throws Exception {
         final GrundschuleDto request = new GrundschuleDto();
         request.setSchule(new SchuleDto());
         request.setInfrastruktureinrichtungTyp(InfrastruktureinrichtungTyp.GRUNDSCHULE);
@@ -346,7 +348,7 @@ class InfrastruktureinrichtungControllerTest {
     // ----- Role specific endpoints tests -----
 
     @Test
-    void createInfrastruktureinrichtungBedarfsmeldungKita_shouldReturnCreated() throws Exception {
+    void createInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaeche_shouldReturnCreated() throws Exception {
         final KinderkrippeDto request = new KinderkrippeDto();
         request.setSobonRelevant(UncertainBoolean.FALSE);
         request.setInfrastruktureinrichtungTyp(InfrastruktureinrichtungTyp.KINDERKRIPPE);
@@ -378,7 +380,8 @@ class InfrastruktureinrichtungControllerTest {
     }
 
     @Test
-    void createInfrastruktureinrichtungBedarfsmeldungKita_Nachbarschaftstreff_throwsForbidden() throws Exception {
+    void createInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaeche_Nachbarschaftstreff_throwsForbidden()
+        throws Exception {
         final NachbarschaftstreffDto request = new NachbarschaftstreffDto();
         request.setSobonRelevant(UncertainBoolean.FALSE);
         request.setInfrastruktureinrichtungTyp(InfrastruktureinrichtungTyp.NACHBARSCHAFTSTREFF);
@@ -402,7 +405,7 @@ class InfrastruktureinrichtungControllerTest {
     }
 
     @Test
-    void createInfrastruktureinrichtungBedarfsmeldungKita_whenReportingException_shouldReturnBadRequest()
+    void createInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaeche_whenReportingException_shouldReturnBadRequest()
         throws Exception {
         final KinderkrippeDto request = new KinderkrippeDto();
         request.setSobonRelevant(UncertainBoolean.FALSE);
@@ -492,7 +495,7 @@ class InfrastruktureinrichtungControllerTest {
     }
 
     @Test
-    void updateInfrastruktureinrichtungBedarfsmeldungKita_shouldReturnOk() throws Exception {
+    void updateInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaeche_shouldReturnOk() throws Exception {
         final KindergartenDto request = new KindergartenDto();
         request.setSobonRelevant(UncertainBoolean.FALSE);
         request.setInfrastruktureinrichtungTyp(InfrastruktureinrichtungTyp.KINDERGARTEN);
@@ -552,7 +555,7 @@ class InfrastruktureinrichtungControllerTest {
     }
 
     @Test
-    void deleteInfrastruktureinrichtungBedarfsmeldungKitaById_shouldReturnNoContent() throws Exception {
+    void deleteInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaecheById_shouldReturnNoContent() throws Exception {
         final var id = UUID.randomUUID();
 
         doNothing().when(this.infrastruktureinrichtungService).deleteInfrastruktureinrichtungById(eq(id));
@@ -566,7 +569,7 @@ class InfrastruktureinrichtungControllerTest {
     }
 
     @Test
-    void deleteInfrastruktureinrichtungBedarfsmeldungKitaById_throwsForbidden() throws Exception {
+    void deleteInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaecheById_throwsForbidden() throws Exception {
         final var id = UUID.randomUUID();
 
         doNothing().when(this.infrastruktureinrichtungService).deleteInfrastruktureinrichtungById(eq(id));
