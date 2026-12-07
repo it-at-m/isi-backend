@@ -250,7 +250,7 @@ public class KommentarControllerTest {
 
         this.mockMvc
             .perform(
-                post("/kommentar/infrastruktureinrichtung/bedarfsmeldung_kita")
+                post("/kommentar/infrastruktureinrichtung/bedarfsmeldung_kita_schule_flaeche")
                     .contentType(MediaType.APPLICATION_JSON)
                     .content(this.objectMapper.writeValueAsString(request))
             )
@@ -271,7 +271,7 @@ public class KommentarControllerTest {
 
         this.mockMvc
             .perform(
-                post("/kommentar/infrastruktureinrichtung/bedarfsmeldung_kita")
+                post("/kommentar/infrastruktureinrichtung/bedarfsmeldung_kita_schule_flaeche")
                     .contentType(MediaType.APPLICATION_JSON)
                     .content(this.objectMapper.writeValueAsString(request))
             )
@@ -376,7 +376,7 @@ public class KommentarControllerTest {
             .CheckInfrastruktureinrichtungTyp(any(), any(), any());
 
         this.mockMvc
-            .perform(delete("/kommentar/infrastruktureinrichtung/bedarfsmeldung_kita/" + id))
+            .perform(delete("/kommentar/infrastruktureinrichtung/bedarfsmeldung_kita_schule_flaeche/" + id))
             .andExpect(status().isForbidden())
             .andExpect(result ->
                 Assertions.assertTrue(
@@ -400,7 +400,7 @@ public class KommentarControllerTest {
         doNothing().when(this.kommentarService).deleteKommentarById(eq(id));
 
         this.mockMvc
-            .perform(delete("/kommentar/infrastruktureinrichtung/bedarfsmeldung_kita/" + id))
+            .perform(delete("/kommentar/infrastruktureinrichtung/bedarfsmeldung_kita_schule_flaeche/" + id))
             .andExpect(status().isNoContent());
     }
 }

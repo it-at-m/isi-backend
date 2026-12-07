@@ -38,6 +38,7 @@ import de.muenchen.isi.infrastructure.entity.enums.lookup.Einrichtungstraeger;
 import de.muenchen.isi.infrastructure.entity.enums.lookup.InfrastruktureinrichtungTyp;
 import de.muenchen.isi.infrastructure.entity.enums.lookup.StatusInfrastruktureinrichtung;
 import de.muenchen.isi.infrastructure.entity.enums.lookup.UncertainBoolean;
+import de.muenchen.isi.infrastructure.entity.infrastruktureinrichtung.HausFuerKinder;
 import de.muenchen.isi.infrastructure.repository.InfrastruktureinrichtungRepository;
 import de.muenchen.isi.security.AuthenticationUtils;
 import io.micrometer.tracing.Tracer;
@@ -163,7 +164,7 @@ class InfrastruktureinrichtungControllerTest {
     }
 
     @Test
-    void createInfrastruktureinrichtungBedarfsmeldungKita_shouldReturnForbidden() throws Exception {
+    void createInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaeche_shouldReturnForbidden() throws Exception {
         final NachbarschaftstreffDto request = new NachbarschaftstreffDto();
         request.setInfrastruktureinrichtungTyp(InfrastruktureinrichtungTyp.NACHBARSCHAFTSTREFF);
         request.setNameEinrichtung("ASZ Riem");
@@ -173,7 +174,7 @@ class InfrastruktureinrichtungControllerTest {
 
         this.mockMvc
             .perform(
-                post("/infrastruktureinrichtung/bedarfsmeldung_kita")
+                post("/infrastruktureinrichtung/bedarfsmeldung_kita_schule_flaeche")
                     .contentType(MediaType.APPLICATION_JSON)
                     .content(this.objectMapper.writeValueAsString(request))
             )
@@ -187,7 +188,8 @@ class InfrastruktureinrichtungControllerTest {
     }
 
     @Test
-    void createInfrastruktureinrichtungBedarfsmeldungKita_HausfuerKinder_shouldReturnCreated() throws Exception {
+    void createInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaeche_HausFuerKinder_shouldReturnCreated()
+        throws Exception {
         final HausFuerKinderDto request = new HausFuerKinderDto();
         request.setInfrastruktureinrichtungTyp(InfrastruktureinrichtungTyp.HAUS_FUER_KINDER);
         request.setNameEinrichtung("Maikäfer");
@@ -210,7 +212,7 @@ class InfrastruktureinrichtungControllerTest {
 
         this.mockMvc
             .perform(
-                post("/infrastruktureinrichtung/bedarfsmeldung_kita")
+                post("/infrastruktureinrichtung/bedarfsmeldung_kita_schule_flaeche")
                     .contentType(MediaType.APPLICATION_JSON)
                     .content(this.objectMapper.writeValueAsString(request))
             )
@@ -220,7 +222,8 @@ class InfrastruktureinrichtungControllerTest {
     }
 
     @Test
-    void createInfrastruktureinrichtungBedarfsmeldungKita_Grundschule_shouldReturnForbidden() throws Exception {
+    void createInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaeche_Grundschule_shouldReturnForbidden()
+        throws Exception {
         final GrundschuleDto request = new GrundschuleDto();
         request.setSchule(new SchuleDto());
         request.setInfrastruktureinrichtungTyp(InfrastruktureinrichtungTyp.GRUNDSCHULE);
@@ -233,7 +236,7 @@ class InfrastruktureinrichtungControllerTest {
 
         this.mockMvc
             .perform(
-                post("/infrastruktureinrichtung/bedarfsmeldung_kita")
+                post("/infrastruktureinrichtung/bedarfsmeldung_kita_schule_flaeche")
                     .contentType(MediaType.APPLICATION_JSON)
                     .content(this.objectMapper.writeValueAsString(request))
             )
@@ -356,7 +359,7 @@ class InfrastruktureinrichtungControllerTest {
     // ----- Role specific endpoints tests -----
 
     @Test
-    void createInfrastruktureinrichtungBedarfsmeldungKita_shouldReturnCreated() throws Exception {
+    void createInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaeche_shouldReturnCreated() throws Exception {
         final KinderkrippeDto request = new KinderkrippeDto();
         request.setSobonRelevant(UncertainBoolean.FALSE);
         request.setInfrastruktureinrichtungTyp(InfrastruktureinrichtungTyp.KINDERKRIPPE);
@@ -378,7 +381,7 @@ class InfrastruktureinrichtungControllerTest {
 
         this.mockMvc
             .perform(
-                post("/infrastruktureinrichtung/bedarfsmeldung_kita")
+                post("/infrastruktureinrichtung/bedarfsmeldung_kita_schule_flaeche")
                     .contentType(MediaType.APPLICATION_JSON)
                     .content(this.objectMapper.writeValueAsString(request))
             )
@@ -388,7 +391,8 @@ class InfrastruktureinrichtungControllerTest {
     }
 
     @Test
-    void createInfrastruktureinrichtungBedarfsmeldungKita_Nachbarschaftstreff_throwsForbidden() throws Exception {
+    void createInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaeche_Nachbarschaftstreff_throwsForbidden()
+        throws Exception {
         final NachbarschaftstreffDto request = new NachbarschaftstreffDto();
         request.setSobonRelevant(UncertainBoolean.FALSE);
         request.setInfrastruktureinrichtungTyp(InfrastruktureinrichtungTyp.NACHBARSCHAFTSTREFF);
@@ -398,7 +402,7 @@ class InfrastruktureinrichtungControllerTest {
 
         this.mockMvc
             .perform(
-                post("/infrastruktureinrichtung/bedarfsmeldung_kita")
+                post("/infrastruktureinrichtung/bedarfsmeldung_kita_schule_flaeche")
                     .contentType(MediaType.APPLICATION_JSON)
                     .content(this.objectMapper.writeValueAsString(request))
             )
@@ -412,7 +416,31 @@ class InfrastruktureinrichtungControllerTest {
     }
 
     @Test
-    void createInfrastruktureinrichtungBedarfsmeldungKita_whenReportingException_shouldReturnBadRequest()
+    void createInfrastruktureinrichtungBedarfsmeldungSozialplanung_HausFuerKinder_throwsForbidden() throws Exception {
+        final HausFuerKinderDto request = new HausFuerKinderDto();
+        request.setSobonRelevant(UncertainBoolean.FALSE);
+        request.setInfrastruktureinrichtungTyp(InfrastruktureinrichtungTyp.HAUS_FUER_KINDER);
+        request.setNameEinrichtung("Haus für Kinder not allowed");
+        request.setStatus(StatusInfrastruktureinrichtung.BESTAND);
+        request.setAnlassPlanung(AnlassPlanung.UNSPECIFIED);
+
+        this.mockMvc
+            .perform(
+                post("/infrastruktureinrichtung/bedarfsmeldung_sozialplanung")
+                    .contentType(MediaType.APPLICATION_JSON)
+                    .content(this.objectMapper.writeValueAsString(request))
+            )
+            .andExpect(status().isForbidden())
+            .andExpect(result ->
+                Assertions.assertTrue(
+                    result.getResolvedException() instanceof InvalidTypeException,
+                    () -> "Expected InvalidTypeException but was: " + result.getResolvedException()
+                )
+            );
+    }
+
+    @Test
+    void createInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaeche_whenReportingException_shouldReturnBadRequest()
         throws Exception {
         final KinderkrippeDto request = new KinderkrippeDto();
         request.setSobonRelevant(UncertainBoolean.FALSE);
@@ -432,7 +460,7 @@ class InfrastruktureinrichtungControllerTest {
 
         this.mockMvc
             .perform(
-                post("/infrastruktureinrichtung/bedarfsmeldung_kita")
+                post("/infrastruktureinrichtung/bedarfsmeldung_kita_schule_flaeche")
                     .contentType(MediaType.APPLICATION_JSON)
                     .content(this.objectMapper.writeValueAsString(request))
             )
@@ -502,7 +530,7 @@ class InfrastruktureinrichtungControllerTest {
     }
 
     @Test
-    void updateInfrastruktureinrichtungBedarfsmeldungKita_shouldReturnOk() throws Exception {
+    void updateInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaeche_shouldReturnOk() throws Exception {
         final KindergartenDto request = new KindergartenDto();
         request.setSobonRelevant(UncertainBoolean.FALSE);
         request.setInfrastruktureinrichtungTyp(InfrastruktureinrichtungTyp.KINDERGARTEN);
@@ -524,7 +552,7 @@ class InfrastruktureinrichtungControllerTest {
 
         this.mockMvc
             .perform(
-                put("/infrastruktureinrichtung/bedarfsmeldung_kita")
+                put("/infrastruktureinrichtung/bedarfsmeldung_kita_schule_flaeche")
                     .contentType(MediaType.APPLICATION_JSON)
                     .content(this.objectMapper.writeValueAsString(request))
             )
@@ -534,7 +562,7 @@ class InfrastruktureinrichtungControllerTest {
     }
 
     @Test
-    void updateInfrastruktureinrichtungBedarfsmeldungKita_HausFuerKinder_shouldReturnOk() throws Exception {
+    void updateInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlache_HausFuerKinder_shouldReturnOk() throws Exception {
         final HausFuerKinderDto request = new HausFuerKinderDto();
         request.setSobonRelevant(UncertainBoolean.FALSE);
         request.setInfrastruktureinrichtungTyp(InfrastruktureinrichtungTyp.KINDERGARTEN);
@@ -556,7 +584,7 @@ class InfrastruktureinrichtungControllerTest {
 
         this.mockMvc
             .perform(
-                put("/infrastruktureinrichtung/bedarfsmeldung_kita")
+                put("/infrastruktureinrichtung/bedarfsmeldung_kita_schule_flaeche")
                     .contentType(MediaType.APPLICATION_JSON)
                     .content(this.objectMapper.writeValueAsString(request))
             )
@@ -594,7 +622,7 @@ class InfrastruktureinrichtungControllerTest {
     }
 
     @Test
-    void deleteInfrastruktureinrichtungBedarfsmeldungKitaById_shouldReturnNoContent() throws Exception {
+    void deleteInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaecheById_shouldReturnNoContent() throws Exception {
         final var id = UUID.randomUUID();
 
         doNothing().when(this.infrastruktureinrichtungService).deleteInfrastruktureinrichtungById(eq(id));
@@ -603,12 +631,12 @@ class InfrastruktureinrichtungControllerTest {
         );
 
         this.mockMvc
-            .perform(delete("/infrastruktureinrichtung/bedarfsmeldung_kita/" + id))
+            .perform(delete("/infrastruktureinrichtung/bedarfsmeldung_kita_schule_flaeche/" + id))
             .andExpect(status().isNoContent());
     }
 
     @Test
-    void deleteInfrastruktureinrichtungBedarfsmeldungKitaById_throwsForbidden() throws Exception {
+    void deleteInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaecheById_throwsForbidden() throws Exception {
         final var id = UUID.randomUUID();
 
         doNothing().when(this.infrastruktureinrichtungService).deleteInfrastruktureinrichtungById(eq(id));
@@ -617,7 +645,7 @@ class InfrastruktureinrichtungControllerTest {
         );
 
         this.mockMvc
-            .perform(delete("/infrastruktureinrichtung/bedarfsmeldung_kita/" + id))
+            .perform(delete("/infrastruktureinrichtung/bedarfsmeldung_kita_schule_flaeche/" + id))
             .andExpect(status().isForbidden())
             .andExpect(result ->
                 Assertions.assertTrue(
