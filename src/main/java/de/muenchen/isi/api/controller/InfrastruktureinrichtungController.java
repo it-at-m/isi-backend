@@ -115,7 +115,9 @@ public class InfrastruktureinrichtungController {
 
     @PostMapping("/bedarfsmeldung_kita_schule_flaeche")
     @Transactional(rollbackFor = { OptimisticLockingException.class, ReportingException.class })
-    @Operation(summary = "Anlegen einer neuen Infrastruktureinrichtung für die Rolle Bedarfsmeldung Kita")
+    @Operation(
+        summary = "Anlegen einer neuen Infrastruktureinrichtung für die Rollen bedarfsmeldung_kita, bedarfsmeldung_schule und flaechenbedarfsmeldung"
+    )
     @ApiResponses(
         value = {
             @ApiResponse(
@@ -142,7 +144,7 @@ public class InfrastruktureinrichtungController {
     @PreAuthorize(
         "hasAuthority(T(de.muenchen.isi.security.AuthoritiesEnum).ISI_BACKEND_WRITE_INFRASTRUKTUREINRICHTUNG_BEDARFSMELDUNG_KITA_SCHULE_FLAECHE.name())"
     )
-    public ResponseEntity<InfrastruktureinrichtungDto> createInfrastruktureinrichtungBedarfsmeldungKita(
+    public ResponseEntity<InfrastruktureinrichtungDto> createInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaeche(
         @RequestBody @Valid @NotNull final InfrastruktureinrichtungDto infrastruktureinrichtungDto
     ) throws EntityNotFoundException, OptimisticLockingException, ReportingException, InvalidTypeException {
         CheckInfrastruktureinrichtungTyp(
@@ -239,7 +241,9 @@ public class InfrastruktureinrichtungController {
 
     @PutMapping("/bedarfsmeldung_kita_schule_flaeche")
     @Transactional(rollbackFor = OptimisticLockingException.class)
-    @Operation(summary = "Aktualisierung einer Infrastruktureinrichtung für die Rolle Bedarfsmeldung Kita")
+    @Operation(
+        summary = "Aktualisierung einer Infrastruktureinrichtung für die Rollen bedarfsmeldung_kita, bedarfsmeldung_schule und flaechenbedarfsmeldung"
+    )
     @ApiResponses(
         value = {
             @ApiResponse(
@@ -271,7 +275,7 @@ public class InfrastruktureinrichtungController {
     @PreAuthorize(
         "hasAuthority(T(de.muenchen.isi.security.AuthoritiesEnum).ISI_BACKEND_WRITE_INFRASTRUKTUREINRICHTUNG_BEDARFSMELDUNG_KITA_SCHULE_FLAECHE.name())"
     )
-    public ResponseEntity<InfrastruktureinrichtungDto> updateInfrastruktureinrichtungBedarfsmeldungKita(
+    public ResponseEntity<InfrastruktureinrichtungDto> updateInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaeche(
         @RequestBody @Valid @NotNull final InfrastruktureinrichtungDto infrastruktureinrichtungDto
     ) throws EntityNotFoundException, OptimisticLockingException, ReportingException, InvalidTypeException {
         CheckInfrastruktureinrichtungTyp(
@@ -362,7 +366,9 @@ public class InfrastruktureinrichtungController {
 
     @DeleteMapping("/bedarfsmeldung_kita_schule_flaeche/{id}")
     @Transactional
-    @Operation(summary = "Löschen einer Infrastruktureinrichtung für die Rolle Bedarfsmeldung Kita")
+    @Operation(
+        summary = "Löschen einer Infrastruktureinrichtung für die Rollen bedarfsmeldung_kita, bedarfsmeldung_schule und flaechenbedarfsmeldung"
+    )
     @ApiResponses(
         value = {
             @ApiResponse(responseCode = "204", description = "NO CONTENT"),
@@ -386,7 +392,7 @@ public class InfrastruktureinrichtungController {
     @PreAuthorize(
         "hasAuthority(T(de.muenchen.isi.security.AuthoritiesEnum).ISI_BACKEND_DELETE_INFRASTRUKTUREINRICHTUNG_BEDARFSMELDUNG_KITA_SCHULE_FLAECHE.name())"
     )
-    public ResponseEntity<Void> deleteInfrastruktureinrichtungBedarfsmeldungKitaById(
+    public ResponseEntity<Void> deleteInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaecheById(
         @PathVariable @NotNull final UUID id
     ) throws EntityNotFoundException, EntityIsReferencedException, InvalidTypeException {
         CheckInfrastruktureinrichtungTyp(Rolle.BEDARFSMELDUNG_KITA_SCHULE_FLAECHE, null, id);
