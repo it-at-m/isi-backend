@@ -155,13 +155,13 @@ class EnumCheckConstraintTest {
             "kinderkrippe",
             "einrichtungstraeger",
             Einrichtungstraeger.class,
-            Einrichtungstraeger.getEinrichtungstraeger()
+            Einrichtungstraeger.getEinrichtungstraegerKinderkrippeKindergarten()
         ),
         subset(
             "kindergarten",
             "einrichtungstraeger",
             Einrichtungstraeger.class,
-            Einrichtungstraeger.getEinrichtungstraeger()
+            Einrichtungstraeger.getEinrichtungstraegerKinderkrippeKindergarten()
         ),
         subset(
             "haus_fuer_kinder",

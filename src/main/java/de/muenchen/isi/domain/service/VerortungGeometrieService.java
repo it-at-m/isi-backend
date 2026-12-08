@@ -173,7 +173,7 @@ public class VerortungGeometrieService {
                     entity.setGeometrie(geometrie);
                     flurstuecke.put(flurstueckKey(gemarkungNummer, flurstueck.getNummer()), entity);
                 } else if (!existing.getGeometrie().norm().equalsExact(geometrie.norm())) {
-                    // Wie in V51: Gleiche Polygone werden zusammengefasst, verschiedene lassen sich nicht auflösen.
+                    // Wie in V52: Gleiche Polygone werden zusammengefasst, verschiedene lassen sich nicht auflösen.
                     throw new InvalidGeometrieException(
                         "Flurstück " +
                             flurstueck.getNummer() +

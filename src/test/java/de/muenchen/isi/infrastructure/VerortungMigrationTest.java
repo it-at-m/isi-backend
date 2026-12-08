@@ -18,7 +18,7 @@ import org.springframework.jdbc.datasource.SimpleDriverDataSource;
 import org.testcontainers.jdbc.ContainerDatabaseDriver;
 
 /**
- * Prüft V51 und V52 mit Bestandsdaten: Flyway migriert bis V50, die Testdaten kommen im alten Format hinein,
+ * Prüft V52 und V53 mit Bestandsdaten: Flyway migriert bis V51, die Testdaten kommen im alten Format hinein,
  * danach laufen die Migrationen. Eine eigene Datenbank verhindert, dass andere Tests die Daten sehen.
  */
 @NeedsDB
@@ -86,7 +86,7 @@ class VerortungMigrationTest {
             .dataSource(dataSource)
             .schemas("isidbuser")
             .locations("classpath:db/migration");
-        flyway.target("50").load().migrate();
+        flyway.target("51").load().migrate();
 
         jdbc = new JdbcTemplate(dataSource);
         bauvorhaben(BAUVORHABEN, FULL_VERORTUNG);
@@ -283,7 +283,7 @@ class VerortungMigrationTest {
 
     /**
      * PostGIS überspringt leere Positionen stillschweigend, liest eine Ordinate, die keine Zahl ist, als 0 und bricht
-     * bei falscher Verschachtelung ohne Angabe des Eigentümers ab. V51 bricht deshalb vorab ab und nennt die
+     * bei falscher Verschachtelung ohne Angabe des Eigentümers ab. V52 bricht deshalb vorab ab und nennt die
      * betroffenen Eigentümer. Eigene Datenbank, weil die Migration scheitert.
      */
     @Test
@@ -322,7 +322,7 @@ class VerortungMigrationTest {
     }
 
     /**
-     * Kommt ein Flurstück in einer Verortung mehrfach mit verschiedenen Polygonen vor, bricht V51 mit Eigentümer und
+     * Kommt ein Flurstück in einer Verortung mehrfach mit verschiedenen Polygonen vor, bricht V52 mit Eigentümer und
      * Flurstück ab. Gleiche Polygone, auch mit anderem Startpunkt des Rings, werden weiterhin zusammengefasst.
      */
     @Test
@@ -357,7 +357,7 @@ class VerortungMigrationTest {
             .dataSource(dataSource)
             .schemas("isidbuser")
             .locations("classpath:db/migration")
-            .target("50")
+            .target("51")
             .load()
             .migrate();
         return new JdbcTemplate(dataSource);
