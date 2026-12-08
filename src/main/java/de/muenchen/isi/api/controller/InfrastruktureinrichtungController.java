@@ -202,7 +202,7 @@ public class InfrastruktureinrichtungController {
     }
 
     @PutMapping
-    @Transactional(rollbackFor = OptimisticLockingException.class)
+    @Transactional(rollbackFor = { OptimisticLockingException.class, ReportingException.class })
     @Operation(summary = "Aktualisierung einer Infrastruktureinrichtung")
     @ApiResponses(
         value = {

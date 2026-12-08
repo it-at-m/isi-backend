@@ -452,6 +452,7 @@ class InfrastruktureinrichtungControllerTest {
         request.setNameEinrichtung("KitaNeu");
         request.setStatus(StatusInfrastruktureinrichtung.GESICHERTE_PLANUNG);
         request.setAnlassPlanung(AnlassPlanung.BAUPROGRAMM);
+        request.setFertigstellungsjahr(2026);
 
         final InfrastruktureinrichtungModel model = mock(InfrastruktureinrichtungModel.class);
         when(this.infrastruktureinrichtungApiMapper.dto2Model(any(InfrastruktureinrichtungDto.class))).thenReturn(
