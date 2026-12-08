@@ -232,7 +232,8 @@ public class KommentarControllerTest {
     }
 
     @Test
-    void createKommentarForInfrastruktureinrichtungBedarfsmeldungKita_shouldReturnCreated() throws Exception {
+    void createKommentarForInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaeche_shouldReturnCreated()
+        throws Exception {
         final KommentarInfrastruktureinrichtungDto request = new KommentarInfrastruktureinrichtungDto();
         request.setInfrastruktureinrichtung(UUID.randomUUID());
 
@@ -260,7 +261,7 @@ public class KommentarControllerTest {
     }
 
     @Test
-    void createKommentarForInfrastruktureinrichtungBedarfsmeldungKita_throwsForbidden() throws Exception {
+    void createKommentarForInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaeche_throwsForbidden() throws Exception {
         final KommentarInfrastruktureinrichtungDto request = new KommentarInfrastruktureinrichtungDto();
         request.setInfrastruktureinrichtung(UUID.randomUUID());
 
@@ -363,7 +364,7 @@ public class KommentarControllerTest {
     }
 
     @Test
-    void deleteKommentarForInfrastruktureinrichtungBedarfsmeldungKita_throwsForbidden() throws Exception {
+    void deleteKommentarForInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaeche_throwsForbidden() throws Exception {
         final var id = UUID.randomUUID();
         final Kommentar komentarEntity = new Kommentar();
         final Infrastruktureinrichtung infra = new Nachbarschaftstreff();
@@ -387,7 +388,8 @@ public class KommentarControllerTest {
     }
 
     @Test
-    void deleteKommentarForInfrastruktureinrichtungBedarfsmeldungKita_shouldReturnNoContent() throws Exception {
+    void deleteKommentarForInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaeche_shouldReturnNoContent()
+        throws Exception {
         final var id = UUID.randomUUID();
         final Kommentar komentarEntity = new Kommentar();
         final Infrastruktureinrichtung infra = new Kinderkrippe();
