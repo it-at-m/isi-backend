@@ -570,7 +570,7 @@ class InfrastruktureinrichtungControllerTest {
         throws Exception {
         final HausFuerKinderDto request = new HausFuerKinderDto();
         request.setSobonRelevant(UncertainBoolean.FALSE);
-        request.setInfrastruktureinrichtungTyp(InfrastruktureinrichtungTyp.KINDERGARTEN);
+        request.setInfrastruktureinrichtungTyp(InfrastruktureinrichtungTyp.HAUS_FUER_KINDER);
         request.setEinrichtungstraeger(Einrichtungstraeger.UNSPECIFIED);
         request.setNameEinrichtung("Maikäfer");
         request.setStatus(StatusInfrastruktureinrichtung.BESTAND);
