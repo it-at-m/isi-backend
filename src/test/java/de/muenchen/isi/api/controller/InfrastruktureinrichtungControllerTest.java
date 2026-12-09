@@ -163,7 +163,7 @@ class InfrastruktureinrichtungControllerTest {
     }
 
     @Test
-    void createInfrastruktureinrichtungBedarfsmeldungSozialplanung_HausFuerKinder_shouldReturnForbidden()
+    void createInfrastruktureinrichtungBedarfsmeldungSozialplanung_Grundschule_shouldReturnForbidden()
         throws Exception {
         final GrundschuleDto request = new GrundschuleDto();
         request.setSchule(new SchuleDto());
@@ -246,6 +246,33 @@ class InfrastruktureinrichtungControllerTest {
             .andExpect(status().isCreated())
             .andExpect(jsonPath("$.id").value(savedDto.getId().toString()))
             .andExpect(jsonPath("$.nameEinrichtung").value("Maikäfer"));
+    }
+
+    @Test
+    void createInfrastruktureinrichtungBedarfsmeldungSozialplanung_HausfuerKinder_shouldReturnForbidden()
+        throws Exception {
+        final HausFuerKinderDto request = new HausFuerKinderDto();
+        request.setInfrastruktureinrichtungTyp(InfrastruktureinrichtungTyp.HAUS_FUER_KINDER);
+        request.setNameEinrichtung("Maikäfer");
+        request.setStatus(StatusInfrastruktureinrichtung.GESICHERTE_PLANUNG);
+        request.setEinrichtungstraeger(Einrichtungstraeger.ELTERN_KIND_INITIATIVE);
+        request.setSobonRelevant(UncertainBoolean.TRUE);
+        request.setFertigstellungsjahr(2026);
+        request.setAnlassPlanung(AnlassPlanung.ERWEITERUNG_BESTEHENDER_EINRICHTUNG);
+
+        this.mockMvc
+            .perform(
+                post("/infrastruktureinrichtung/bedarfsmeldung_sozialplanung")
+                    .contentType(MediaType.APPLICATION_JSON)
+                    .content(this.objectMapper.writeValueAsString(request))
+            )
+            .andExpect(status().isForbidden())
+            .andExpect(result ->
+                Assertions.assertTrue(
+                    result.getResolvedException() instanceof InvalidTypeException,
+                    () -> "Expected InvalidTypeException but was: " + result.getResolvedException()
+                )
+            );
     }
 
     @Test
