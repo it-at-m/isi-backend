@@ -242,8 +242,6 @@ class SearchAnwenderIntegrationTest {
         kinderkrippe.setNameEinrichtung("Kinderkrippe");
         kinderkrippe.setStatus(StatusInfrastruktureinrichtung.UNSPECIFIED);
         kinderkrippe.setAnlassPlanung(AnlassPlanung.UNSPECIFIED);
-        kinderkrippe.setAnzahlKinderkrippePlaetze(10);
-        kinderkrippe.setAnzahlKinderkrippeGruppen(1);
         return kinderkrippe;
     }
 }
