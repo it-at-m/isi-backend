@@ -27,7 +27,7 @@ public class EinrichtungstraegerValidator
      *
      * @param value   {@link InfrastruktureinrichtungDto} zum Validieren.
      * @param context in welchem die Validierung stattfindet.
-     * @return true, falls das Fertigstellungsjahr einen gültigen Wert hat, andernfalls false.
+     * @return true, falls der Einrichtungsträger einen gültigen Wert hat, andernfalls false.
      */
     @Override
     public boolean isValid(final InfrastruktureinrichtungDto value, final ConstraintValidatorContext context) {
