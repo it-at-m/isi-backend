@@ -5,10 +5,13 @@
 package de.muenchen.isi.infrastructure.repository;
 
 import de.muenchen.isi.infrastructure.entity.common.Bearbeitungshistorie;
+import de.muenchen.isi.infrastructure.entity.enums.lookup.InfrastruktureinrichtungTyp;
 import de.muenchen.isi.infrastructure.entity.infrastruktureinrichtung.Infrastruktureinrichtung;
 import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
 import java.util.stream.Stream;
+import org.apache.commons.lang3.EnumUtils;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
@@ -35,4 +38,14 @@ public interface InfrastruktureinrichtungRepository extends JpaRepository<Infras
         "SELECT h FROM Infrastruktureinrichtung e JOIN e.bearbeitungshistorie h WHERE e.id = :id ORDER BY h.zeitpunkt ASC"
     )
     List<Bearbeitungshistorie> findBearbeitungshistorieById(@Param("id") final UUID id);
+
+    /**
+     * Ermittelt ausschließlich den Typ der Infrastruktureinrichtung.
+     *
+     * @param id die ID der Infrastruktureinrichtung
+     * @return der Typ oder ein leeres Optional, falls kein Datensatz existiert
+     */
+    default Optional<InfrastruktureinrichtungTyp> findInfrastruktureinrichtungTypById(final UUID id) {
+        return findById(id).map(Infrastruktureinrichtung::getInfrastruktureinrichtungTyp);
+    }
 }
