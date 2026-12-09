@@ -452,6 +452,7 @@ class InfrastruktureinrichtungControllerTest {
         request.setInfrastruktureinrichtungTyp(InfrastruktureinrichtungTyp.NACHBARSCHAFTSTREFF);
         request.setNameEinrichtung("Nachbarschaftstreff not allowed");
         request.setStatus(StatusInfrastruktureinrichtung.BESTAND);
+        request.setFertigstellungsjahr(2027);
         request.setAnlassPlanung(AnlassPlanung.UNSPECIFIED);
 
         this.mockMvc
@@ -562,24 +563,26 @@ class InfrastruktureinrichtungControllerTest {
 
     @Test
     void updateInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaeche_shouldReturnOk() throws Exception {
-        final KindergartenDto request = new KindergartenDto();
+        final HausFuerKinderDto request = new HausFuerKinderDto();
         request.setSobonRelevant(UncertainBoolean.FALSE);
-        request.setInfrastruktureinrichtungTyp(InfrastruktureinrichtungTyp.KINDERGARTEN);
+        request.setInfrastruktureinrichtungTyp(InfrastruktureinrichtungTyp.HAUS_FUER_KINDER);
         request.setEinrichtungstraeger(Einrichtungstraeger.UNSPECIFIED);
-        request.setNameEinrichtung("KindergartenUpdate");
+        request.setNameEinrichtung("Maikäfer-Update");
         request.setStatus(StatusInfrastruktureinrichtung.BESTAND);
         request.setAnlassPlanung(AnlassPlanung.REDUZIERUNG_PLAETZE_BEI_BESTANDSEINRICHTUNG);
 
         final InfrastruktureinrichtungModel model = mock(InfrastruktureinrichtungModel.class);
-        final InfrastruktureinrichtungDto savedDto = new NachbarschaftstreffDto();
+        final InfrastruktureinrichtungDto savedDto = new HausFuerKinderDto();
         savedDto.setId(UUID.randomUUID());
-        savedDto.setNameEinrichtung("KindergartenUpdate");
+        savedDto.setNameEinrichtung("Maikäfer-Update");
 
-        when(this.infrastruktureinrichtungApiMapper.dto2Model(any(InfrastruktureinrichtungDto.class))).thenReturn(
-            model
-        );
         when(this.infrastruktureinrichtungService.updateInfrastruktureinrichtung(eq(model))).thenReturn(model);
         when(this.infrastruktureinrichtungApiMapper.model2Dto(eq(model))).thenReturn(savedDto);
+        // capture the dto passed to the mapper to assert the subtype
+        final org.mockito.ArgumentCaptor<InfrastruktureinrichtungDto> captor = org.mockito.ArgumentCaptor.forClass(
+            InfrastruktureinrichtungDto.class
+        );
+        when(this.infrastruktureinrichtungApiMapper.dto2Model(captor.capture())).thenReturn(model);
 
         this.mockMvc
             .perform(
@@ -589,7 +592,14 @@ class InfrastruktureinrichtungControllerTest {
             )
             .andExpect(status().isOk())
             .andExpect(jsonPath("$.id").value(savedDto.getId().toString()))
-            .andExpect(jsonPath("$.nameEinrichtung").value("KindergartenUpdate"));
+            .andExpect(jsonPath("$.nameEinrichtung").value("Maikäfer-Update"));
+
+        // Verify the mapper received a HausFuerKinderDto so the controller chose the correct subtype
+        final InfrastruktureinrichtungDto passed = captor.getValue();
+        Assertions.assertTrue(
+            passed instanceof HausFuerKinderDto,
+            () -> "Expected HausFuerKinderDto but was " + passed.getClass()
+        );
     }
 
     @Test
