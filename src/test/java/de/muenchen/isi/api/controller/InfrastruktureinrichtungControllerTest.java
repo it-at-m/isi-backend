@@ -130,19 +130,20 @@ class InfrastruktureinrichtungControllerTest {
 
     @Test
     void createInfrastruktureinrichtung_shouldReturnCreated() throws Exception {
-        final NachbarschaftstreffDto request = new NachbarschaftstreffDto();
-        request.setSobonRelevant(UncertainBoolean.FALSE);
-        request.setInfrastruktureinrichtungTyp(
-            de.muenchen.isi.infrastructure.entity.enums.lookup.InfrastruktureinrichtungTyp.NACHBARSCHAFTSTREFF
-        );
-        request.setNameEinrichtung("Neu");
+        final GrundschuleDto request = new GrundschuleDto();
+        request.setSchule(new SchuleDto());
+        request.getSchule().setAnzahlKlassen(4);
+        request.getSchule().setAnzahlPlaetze(40);
+        request.getSchule().setEinrichtungstraeger(Einrichtungstraeger.STAEDTISCHE_EINRICHTUNG);
+        request.setInfrastruktureinrichtungTyp(InfrastruktureinrichtungTyp.GRUNDSCHULE);
+        request.setNameEinrichtung("Grundschule");
         request.setStatus(StatusInfrastruktureinrichtung.BESTAND);
-        request.setAnlassPlanung(AnlassPlanung.NEUBAU_BAU_GB);
+        request.setAnlassPlanung(AnlassPlanung.SCHLIESSUNG);
 
         final InfrastruktureinrichtungModel model = mock(InfrastruktureinrichtungModel.class);
-        final InfrastruktureinrichtungDto savedDto = new NachbarschaftstreffDto();
+        final InfrastruktureinrichtungDto savedDto = new GrundschuleDto();
         savedDto.setId(UUID.randomUUID());
-        savedDto.setNameEinrichtung("Neu");
+        savedDto.setNameEinrichtung("Grundschule");
 
         when(this.infrastruktureinrichtungApiMapper.dto2Model(any(InfrastruktureinrichtungDto.class))).thenReturn(
             model
@@ -158,16 +159,43 @@ class InfrastruktureinrichtungControllerTest {
             )
             .andExpect(status().isCreated())
             .andExpect(jsonPath("$.id").value(savedDto.getId().toString()))
-            .andExpect(jsonPath("$.nameEinrichtung").value("Neu"));
+            .andExpect(jsonPath("$.nameEinrichtung").value("Grundschule"));
+    }
+
+    @Test
+    void createInfrastruktureinrichtungBedarfsmeldungSozialplanung_Grundschule_shouldReturnForbidden() throws Exception {
+        final GrundschuleDto request = new GrundschuleDto();
+        request.setSchule(new SchuleDto());
+        request.getSchule().setAnzahlKlassen(4);
+        request.getSchule().setAnzahlPlaetze(40);
+        request.getSchule().setEinrichtungstraeger(Einrichtungstraeger.STAEDTISCHE_EINRICHTUNG);
+        request.setInfrastruktureinrichtungTyp(InfrastruktureinrichtungTyp.GRUNDSCHULE);
+        request.setNameEinrichtung("Grundschule");
+        request.setStatus(StatusInfrastruktureinrichtung.BESTAND);
+        request.setAnlassPlanung(AnlassPlanung.SCHLIESSUNG);
+
+        this.mockMvc
+            .perform(
+                post("/infrastruktureinrichtung/bedarfsmeldung_sozialplanung")
+                    .contentType(MediaType.APPLICATION_JSON)
+                    .content(this.objectMapper.writeValueAsString(request))
+            )
+            .andExpect(status().isForbidden())
+            .andExpect(result ->
+                Assertions.assertTrue(
+                    result.getResolvedException() instanceof InvalidTypeException,
+                    () -> "Expected InvalidTypeException but was: " + result.getResolvedException()
+                )
+            );
     }
 
     @Test
     void createInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaeche_shouldReturnForbidden() throws Exception {
-        final HausFuerKinderDto request = new HausFuerKinderDto();
-        request.setInfrastruktureinrichtungTyp(InfrastruktureinrichtungTyp.HAUS_FUER_KINDER);
-        request.setNameEinrichtung("Neu");
-        request.setStatus(StatusInfrastruktureinrichtung.BESTAND);
-        request.setEinrichtungstraeger(Einrichtungstraeger.STAATLICHE_EINRICHTUNG);
+        final NachbarschaftstreffDto request = new NachbarschaftstreffDto();
+        request.setInfrastruktureinrichtungTyp(InfrastruktureinrichtungTyp.NACHBARSCHAFTSTREFF);
+        request.setNameEinrichtung("ASZ Riem");
+        request.setStatus(StatusInfrastruktureinrichtung.UNGESICHERTE_PLANUNG);
+        request.setSobonRelevant(UncertainBoolean.FALSE);
         request.setAnlassPlanung(AnlassPlanung.NEUBAU_BAU_GB);
 
         this.mockMvc
@@ -186,17 +214,52 @@ class InfrastruktureinrichtungControllerTest {
     }
 
     @Test
-    void createInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaeche_Haus_fuer_Kinder_shouldReturnForbidden() throws Exception {
+    void createInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaeche_HausfuerKinder_shouldReturnCreated() throws Exception {
         final HausFuerKinderDto request = new HausFuerKinderDto();
         request.setInfrastruktureinrichtungTyp(InfrastruktureinrichtungTyp.HAUS_FUER_KINDER);
-        request.setNameEinrichtung("Neu");
-        request.setStatus(StatusInfrastruktureinrichtung.BESTAND);
-        request.setEinrichtungstraeger(Einrichtungstraeger.STAATLICHE_EINRICHTUNG);
-        request.setAnlassPlanung(AnlassPlanung.NEUBAU_BAU_GB);
+        request.setNameEinrichtung("Maikäfer");
+        request.setStatus(StatusInfrastruktureinrichtung.GESICHERTE_PLANUNG);
+        request.setEinrichtungstraeger(Einrichtungstraeger.ELTERN_KIND_INITIATIVE);
+        request.setSobonRelevant(UncertainBoolean.TRUE);
+        request.setFertigstellungsjahr(2026);
+        request.setAnlassPlanung(AnlassPlanung.ERWEITERUNG_BESTEHENDER_EINRICHTUNG);
+
+        final InfrastruktureinrichtungModel model = mock(InfrastruktureinrichtungModel.class);
+        final InfrastruktureinrichtungDto savedDto = new HausFuerKinderDto();
+        savedDto.setId(UUID.randomUUID());
+        savedDto.setNameEinrichtung("Maikäfer");
+
+        when(this.infrastruktureinrichtungApiMapper.dto2Model(any(InfrastruktureinrichtungDto.class))).thenReturn(
+            model
+        );
+        when(this.infrastruktureinrichtungService.saveInfrastruktureinrichtung(eq(model))).thenReturn(model);
+        when(this.infrastruktureinrichtungApiMapper.model2Dto(eq(model))).thenReturn(savedDto);
 
         this.mockMvc
             .perform(
                 post("/infrastruktureinrichtung/bedarfsmeldung_kita_schule_flaeche")
+                    .contentType(MediaType.APPLICATION_JSON)
+                    .content(this.objectMapper.writeValueAsString(request))
+            )
+            .andExpect(status().isCreated())
+            .andExpect(jsonPath("$.id").value(savedDto.getId().toString()))
+            .andExpect(jsonPath("$.nameEinrichtung").value("Maikäfer"));
+    }
+
+    @Test
+    void createInfrastruktureinrichtungBedarfsmeldungSozialplanung_HausfuerKinder_shouldReturnForbidden() throws Exception {
+        final HausFuerKinderDto request = new HausFuerKinderDto();
+        request.setInfrastruktureinrichtungTyp(InfrastruktureinrichtungTyp.HAUS_FUER_KINDER);
+        request.setNameEinrichtung("Maikäfer");
+        request.setStatus(StatusInfrastruktureinrichtung.GESICHERTE_PLANUNG);
+        request.setEinrichtungstraeger(Einrichtungstraeger.ELTERN_KIND_INITIATIVE);
+        request.setSobonRelevant(UncertainBoolean.TRUE);
+        request.setFertigstellungsjahr(2026);
+        request.setAnlassPlanung(AnlassPlanung.ERWEITERUNG_BESTEHENDER_EINRICHTUNG);
+
+        this.mockMvc
+            .perform(
+                post("/infrastruktureinrichtung/bedarfsmeldung_sozialplanung")
                     .contentType(MediaType.APPLICATION_JSON)
                     .content(this.objectMapper.writeValueAsString(request))
             )
@@ -384,6 +447,7 @@ class InfrastruktureinrichtungControllerTest {
         request.setInfrastruktureinrichtungTyp(InfrastruktureinrichtungTyp.NACHBARSCHAFTSTREFF);
         request.setNameEinrichtung("Nachbarschaftstreff not allowed");
         request.setStatus(StatusInfrastruktureinrichtung.BESTAND);
+        request.setFertigstellungsjahr(2027);
         request.setAnlassPlanung(AnlassPlanung.UNSPECIFIED);
 
         this.mockMvc
@@ -410,6 +474,7 @@ class InfrastruktureinrichtungControllerTest {
         request.setNameEinrichtung("KitaNeu");
         request.setStatus(StatusInfrastruktureinrichtung.GESICHERTE_PLANUNG);
         request.setAnlassPlanung(AnlassPlanung.BAUPROGRAMM);
+        request.setFertigstellungsjahr(2026);
 
         final InfrastruktureinrichtungModel model = mock(InfrastruktureinrichtungModel.class);
         when(this.infrastruktureinrichtungApiMapper.dto2Model(any(InfrastruktureinrichtungDto.class))).thenReturn(
@@ -519,6 +584,38 @@ class InfrastruktureinrichtungControllerTest {
             .andExpect(status().isOk())
             .andExpect(jsonPath("$.id").value(savedDto.getId().toString()))
             .andExpect(jsonPath("$.nameEinrichtung").value("KindergartenUpdate"));
+    }
+
+    @Test
+    void updateInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaeche_HausFuerKinder_shouldReturnOk() throws Exception {
+        final HausFuerKinderDto request = new HausFuerKinderDto();
+        request.setSobonRelevant(UncertainBoolean.FALSE);
+        request.setInfrastruktureinrichtungTyp(InfrastruktureinrichtungTyp.HAUS_FUER_KINDER);
+        request.setEinrichtungstraeger(Einrichtungstraeger.UNSPECIFIED);
+        request.setNameEinrichtung("Maikäfer");
+        request.setStatus(StatusInfrastruktureinrichtung.BESTAND);
+        request.setAnlassPlanung(AnlassPlanung.REDUZIERUNG_PLAETZE_BEI_BESTANDSEINRICHTUNG);
+
+        final InfrastruktureinrichtungModel model = mock(InfrastruktureinrichtungModel.class);
+        final InfrastruktureinrichtungDto savedDto = new HausFuerKinderDto();
+        savedDto.setId(UUID.randomUUID());
+        savedDto.setNameEinrichtung("Maikäfer");
+
+        when(this.infrastruktureinrichtungApiMapper.dto2Model(any(InfrastruktureinrichtungDto.class))).thenReturn(
+            model
+        );
+        when(this.infrastruktureinrichtungService.updateInfrastruktureinrichtung(eq(model))).thenReturn(model);
+        when(this.infrastruktureinrichtungApiMapper.model2Dto(eq(model))).thenReturn(savedDto);
+
+        this.mockMvc
+            .perform(
+                put("/infrastruktureinrichtung/bedarfsmeldung_kita_schule_flaeche")
+                    .contentType(MediaType.APPLICATION_JSON)
+                    .content(this.objectMapper.writeValueAsString(request))
+            )
+            .andExpect(status().isOk())
+            .andExpect(jsonPath("$.id").value(savedDto.getId().toString()))
+            .andExpect(jsonPath("$.nameEinrichtung").value("Maikäfer"));
     }
 
     @Test

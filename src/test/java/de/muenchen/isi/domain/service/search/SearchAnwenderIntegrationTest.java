@@ -242,6 +242,7 @@ class SearchAnwenderIntegrationTest {
         kinderkrippe.setNameEinrichtung("Kinderkrippe");
         kinderkrippe.setStatus(StatusInfrastruktureinrichtung.UNSPECIFIED);
         kinderkrippe.setAnlassPlanung(AnlassPlanung.UNSPECIFIED);
+        kinderkrippe.setSobonRelevant(UncertainBoolean.FALSE);
         return kinderkrippe;
     }
 }

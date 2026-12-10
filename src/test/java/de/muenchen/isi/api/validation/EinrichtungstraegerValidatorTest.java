@@ -65,17 +65,26 @@ public class EinrichtungstraegerValidatorTest {
     }
 
     @Test
-    void isValidGrundschuleHausFuerKinder() {
+    void isValidHausFuerKinder() {
         final HausFuerKinderDto value = new HausFuerKinderDto();
 
         assertThat(this.validator.isValid(null, null), is(false));
         assertThat(this.validator.isValid(value, null), is(true));
 
         value.setStatus(StatusInfrastruktureinrichtung.BESTAND);
-        assertThat(this.validator.isValid(value, null), is(false));
+        assertThat(this.validator.isValid(value, null), is(true));
 
         value.setEinrichtungstraeger(Einrichtungstraeger.STAEDTISCHE_EINRICHTUNG);
         assertThat(this.validator.isValid(value, null), is(true));
+
+        value.setEinrichtungstraeger(Einrichtungstraeger.UNSPECIFIED);
+        assertThat(this.validator.isValid(value, null), is(true));
+
+        value.setEinrichtungstraeger(Einrichtungstraeger.KIRCHLICHE_TRAEGERSCHAFT);
+        assertThat(this.validator.isValid(value, null), is(false));
+
+        value.setEinrichtungstraeger(Einrichtungstraeger.PRIVATE_TRAEGERSCHAFT);
+        assertThat(this.validator.isValid(value, null), is(false));
     }
 
     @Test
@@ -152,7 +161,10 @@ public class EinrichtungstraegerValidatorTest {
         assertThat(this.validator.isValidEinrichtungstraeger(einrichtungstraeger), is(true));
 
         einrichtungstraeger = Einrichtungstraeger.STAATLICHE_EINRICHTUNG;
-        assertThat(this.validator.isValidEinrichtungstraegerKinderkrippeKindergarten(einrichtungstraeger), is(false));
+        assertThat(
+            this.validator.isValidEinrichtungstraegerKinderkrippeKindergartenHausFuerKinder(einrichtungstraeger),
+            is(false)
+        );
     }
 
     @Test

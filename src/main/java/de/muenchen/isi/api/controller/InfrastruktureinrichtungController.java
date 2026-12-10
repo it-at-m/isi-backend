@@ -81,7 +81,7 @@ public class InfrastruktureinrichtungController {
     }
 
     @PostMapping
-    @Transactional(rollbackFor = OptimisticLockingException.class)
+    @Transactional(rollbackFor = { OptimisticLockingException.class, ReportingException.class })
     @Operation(summary = "Anlegen einer neuen Infrastruktureinrichtung")
     @ApiResponses(
         value = {
@@ -159,7 +159,7 @@ public class InfrastruktureinrichtungController {
     }
 
     @PostMapping("/bedarfsmeldung_sozialplanung")
-    @Transactional(rollbackFor = OptimisticLockingException.class)
+    @Transactional(rollbackFor = { OptimisticLockingException.class, ReportingException.class })
     @Operation(summary = "Anlegen einer neuen Infrastruktureinrichtung für die Rolle Bedarfsmeldung Sozialplanung")
     @ApiResponses(
         value = {
@@ -202,7 +202,7 @@ public class InfrastruktureinrichtungController {
     }
 
     @PutMapping
-    @Transactional(rollbackFor = OptimisticLockingException.class)
+    @Transactional(rollbackFor = { OptimisticLockingException.class, ReportingException.class })
     @Operation(summary = "Aktualisierung einer Infrastruktureinrichtung")
     @ApiResponses(
         value = {
@@ -240,7 +240,7 @@ public class InfrastruktureinrichtungController {
     }
 
     @PutMapping("/bedarfsmeldung_kita_schule_flaeche")
-    @Transactional(rollbackFor = OptimisticLockingException.class)
+    @Transactional(rollbackFor = { OptimisticLockingException.class, ReportingException.class })
     @Operation(
         summary = "Aktualisierung einer Infrastruktureinrichtung für die Rollen bedarfsmeldung_kita, bedarfsmeldung_schule und flaechenbedarfsmeldung"
     )
@@ -290,7 +290,7 @@ public class InfrastruktureinrichtungController {
     }
 
     @PutMapping("/bedarfsmeldung_sozialplanung")
-    @Transactional(rollbackFor = OptimisticLockingException.class)
+    @Transactional(rollbackFor = { OptimisticLockingException.class, ReportingException.class })
     @Operation(summary = "Aktualisierung einer Infrastruktureinrichtung für die Rolle Bedarfsmeldung Sozialplanung")
     @ApiResponses(
         value = {
@@ -453,7 +453,8 @@ public class InfrastruktureinrichtungController {
 
         var valid = switch (rolle) {
             case Rolle.BEDARFSMELDUNG_KITA_SCHULE_FLAECHE -> typ == InfrastruktureinrichtungTyp.KINDERKRIPPE ||
-                typ == InfrastruktureinrichtungTyp.KINDERGARTEN;
+                typ == InfrastruktureinrichtungTyp.KINDERGARTEN ||
+                typ == InfrastruktureinrichtungTyp.HAUS_FUER_KINDER;
             case Rolle.BEDARFSMELDUNG_SOZ -> typ == InfrastruktureinrichtungTyp.NACHBARSCHAFTSTREFF;
             default -> true;
         };
