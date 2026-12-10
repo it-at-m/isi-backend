@@ -25,8 +25,9 @@ public abstract class KommentarInfrastruktureinrichtungDomainMapper {
 
     @Mapping(target = "bauvorhaben", ignore = true)
     @Mapping(target = "infrastruktureinrichtung", ignore = true)
-    public abstract Kommentar model2Entity(final KommentarInfrastruktureinrichtungModel model)
-        throws EntityNotFoundException;
+    public abstract Kommentar model2Entity(
+        final KommentarInfrastruktureinrichtungModel model
+    ) throws EntityNotFoundException;
 
     @AfterMapping
     void afterMappingModel2Entity(

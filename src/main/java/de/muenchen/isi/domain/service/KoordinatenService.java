@@ -133,8 +133,9 @@ public class KoordinatenService {
      * @return Ein JTS MultiPolygon-Objekt, das aus dem MultiPolygonGeometry erstellt wurde.
      * @throws GeometryOperationFailedException Wenn die Geometrieoperation fehlschlägt oder das MultiPolygon nicht verarbeitet werden kann.
      */
-    public MultiPolygon createMultiPolygon(final MultiPolygonGeometry multiPolygonGeometry)
-        throws GeometryOperationFailedException {
+    public MultiPolygon createMultiPolygon(
+        final MultiPolygonGeometry multiPolygonGeometry
+    ) throws GeometryOperationFailedException {
         final GeometryJSON jsonGeometry = new GeometryJSON(NUMBER_GEO_JSON_DECIMALS);
         try {
             final String geoJsonMultiPolygon = OBJECT_WRITER.writeValueAsString(multiPolygonGeometry);
@@ -155,8 +156,9 @@ public class KoordinatenService {
      * @return Ein {@link Wgs84} Objekt mit den Koordinaten des Schwerpunkts des MultiPolygons.
      * @throws GeometryOperationFailedException Wenn die Geometrieoperation fehlschlägt oder das MultiPolygon nicht verarbeitet werden kann.
      */
-    public Wgs84 getMultiPolygonCentroid(final MultiPolygonGeometry multiPolygonGeometry)
-        throws GeometryOperationFailedException {
+    public Wgs84 getMultiPolygonCentroid(
+        final MultiPolygonGeometry multiPolygonGeometry
+    ) throws GeometryOperationFailedException {
         Point schwerpunkt = createMultiPolygon(multiPolygonGeometry).getCentroid();
         Wgs84 wgs84 = new Wgs84();
         wgs84.setLatitude(schwerpunkt.getY());

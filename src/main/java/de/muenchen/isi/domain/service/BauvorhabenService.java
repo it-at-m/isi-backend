@@ -106,7 +106,13 @@ public class BauvorhabenService {
      * @throws ReportingException         falls bei der Übermittlung an die Reportingschnittstelle ein Fehler auftritt.
      */
     public BauvorhabenModel saveBauvorhaben(final BauvorhabenModel bauvorhaben, final UUID abfrageId)
-        throws OptimisticLockingException, EntityNotFoundException, EntityIsReferencedException, UserRoleNotAllowedException, ReportingException {
+        throws
+            OptimisticLockingException,
+            EntityNotFoundException,
+            EntityIsReferencedException,
+            UserRoleNotAllowedException,
+            ReportingException
+    {
         var bauvorhabenEntity = this.bauvorhabenDomainMapper.model2Entity(bauvorhaben);
         bauvorhabenEntity.setBearbeitungshistorie(
             this.bearbeitungshistorieService.fortschreiben(
@@ -155,7 +161,14 @@ public class BauvorhabenService {
      * @throws ReportingException                falls bei der Übermittlung an die Reportingschnittstelle ein Fehler auftritt.
      */
     public BauvorhabenModel updateBauvorhaben(final BauvorhabenModel bauvorhaben)
-        throws EntityNotFoundException, OptimisticLockingException, FileHandlingFailedException, EntityIsReferencedException, UserRoleNotAllowedException, ReportingException {
+        throws
+            EntityNotFoundException,
+            OptimisticLockingException,
+            FileHandlingFailedException,
+            EntityIsReferencedException,
+            UserRoleNotAllowedException,
+            ReportingException
+    {
         final var originalBauvorhabenDb = this.getBauvorhabenById(bauvorhaben.getId());
         dokumentService.deleteDokumenteFromOriginalDokumentenListWhichAreMissingInParameterAdaptedDokumentenListe(
             bauvorhaben.getDokumente(),
@@ -173,7 +186,8 @@ public class BauvorhabenService {
      * @throws ReportingException          falls bei der Übermittlung an die Reportingschnittstelle ein Fehler auftritt.
      */
     public void deleteBauvorhaben(final UUID id)
-        throws EntityNotFoundException, EntityIsReferencedException, ReportingException {
+        throws EntityNotFoundException, EntityIsReferencedException, ReportingException
+    {
         final var bauvorhaben = this.getBauvorhabenById(id);
         this.throwEntityIsReferencedExceptionWhenAbfrageIsReferencingBauvorhaben(bauvorhaben);
         this.throwEntityIsReferencedExceptionWhenInfrastruktureinrichtungIsReferencingBauvorhaben(bauvorhaben);
@@ -199,7 +213,16 @@ public class BauvorhabenService {
      * @throws ReportingException                falls bei der Übermittlung an die Reportingschnittstelle ein Fehler auftritt.
      */
     public BauvorhabenModel changeRelevanteAbfragevariante(final UUID abfragevarianteId)
-        throws EntityNotFoundException, UniqueViolationException, OptimisticLockingException, AbfrageStatusNotAllowedException, BauvorhabenNotReferencedException, EntityIsReferencedException, UserRoleNotAllowedException, ReportingException {
+        throws
+            EntityNotFoundException,
+            UniqueViolationException,
+            OptimisticLockingException,
+            AbfrageStatusNotAllowedException,
+            BauvorhabenNotReferencedException,
+            EntityIsReferencedException,
+            UserRoleNotAllowedException,
+            ReportingException
+    {
         final AbfrageModel abfrage = abfrageService.getByAbfragevarianteId(abfragevarianteId);
 
         final var bauvorhabenId = abfrage.getBauvorhaben();
