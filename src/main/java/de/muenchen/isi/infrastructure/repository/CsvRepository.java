@@ -75,7 +75,8 @@ public class CsvRepository {
      * @throws CsvRequiredFieldEmptyException falls ein Feld keinen Wert (null oder leerer String) beinhaltet.
      */
     protected RuntimeException checkAndCastAndThrowCorrectException(final RuntimeException exception)
-        throws CsvDataTypeMismatchException, CsvRequiredFieldEmptyException {
+        throws CsvDataTypeMismatchException, CsvRequiredFieldEmptyException
+    {
         final var cause = exception.getCause();
         if (cause.getClass().equals(CsvDataTypeMismatchException.class)) {
             throw (CsvDataTypeMismatchException) cause;

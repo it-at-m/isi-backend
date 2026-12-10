@@ -60,8 +60,9 @@ public class FoerdermixStammService {
      * @param foerdermixstamm zum Speichern
      * @return das gespeicherte {@link FoerdermixStammModel}
      */
-    public FoerdermixStammModel saveFoerdermixStamm(final FoerdermixStammModel foerdermixstamm)
-        throws OptimisticLockingException {
+    public FoerdermixStammModel saveFoerdermixStamm(
+        final FoerdermixStammModel foerdermixstamm
+    ) throws OptimisticLockingException {
         var entity = this.stammdatenDomainMapper.model2Entity(foerdermixstamm);
         try {
             entity = this.foerdermixStammRepository.saveAndFlush(entity);
@@ -81,7 +82,8 @@ public class FoerdermixStammService {
      * @throws OptimisticLockingException falls in der Anwendung bereits eine neuere Version der Entität gespeichert ist
      */
     public FoerdermixStammModel updateFoerdermixStamm(final FoerdermixStammModel foerdermix)
-        throws EntityNotFoundException, OptimisticLockingException {
+        throws EntityNotFoundException, OptimisticLockingException
+    {
         this.getFoerdermixStammById(foerdermix.getId());
         return this.saveFoerdermixStamm(foerdermix);
     }
