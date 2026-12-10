@@ -81,7 +81,7 @@ public class InfrastruktureinrichtungController {
     }
 
     @PostMapping
-    @Transactional(rollbackFor = OptimisticLockingException.class)
+    @Transactional(rollbackFor = { OptimisticLockingException.class, ReportingException.class })
     @Operation(summary = "Anlegen einer neuen Infrastruktureinrichtung")
     @ApiResponses(
         value = {
@@ -159,7 +159,7 @@ public class InfrastruktureinrichtungController {
     }
 
     @PostMapping("/bedarfsmeldung_sozialplanung")
-    @Transactional(rollbackFor = OptimisticLockingException.class)
+    @Transactional(rollbackFor = { OptimisticLockingException.class, ReportingException.class })
     @Operation(summary = "Anlegen einer neuen Infrastruktureinrichtung für die Rolle Bedarfsmeldung Sozialplanung")
     @ApiResponses(
         value = {
@@ -240,7 +240,7 @@ public class InfrastruktureinrichtungController {
     }
 
     @PutMapping("/bedarfsmeldung_kita_schule_flaeche")
-    @Transactional(rollbackFor = OptimisticLockingException.class)
+    @Transactional(rollbackFor = { OptimisticLockingException.class, ReportingException.class })
     @Operation(
         summary = "Aktualisierung einer Infrastruktureinrichtung für die Rollen bedarfsmeldung_kita, bedarfsmeldung_schule und flaechenbedarfsmeldung"
     )
@@ -290,7 +290,7 @@ public class InfrastruktureinrichtungController {
     }
 
     @PutMapping("/bedarfsmeldung_sozialplanung")
-    @Transactional(rollbackFor = OptimisticLockingException.class)
+    @Transactional(rollbackFor = { OptimisticLockingException.class, ReportingException.class })
     @Operation(summary = "Aktualisierung einer Infrastruktureinrichtung für die Rolle Bedarfsmeldung Sozialplanung")
     @ApiResponses(
         value = {
