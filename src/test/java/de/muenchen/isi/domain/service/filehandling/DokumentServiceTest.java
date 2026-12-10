@@ -84,7 +84,8 @@ class DokumentServiceTest {
 
     @Test
     void deleteDokumenteFromOriginalDokumentenListWhichAreMissingInParameterAdaptedDokumentenListe()
-        throws S3Exception, FileHandlingFailedException {
+        throws S3Exception, FileHandlingFailedException
+    {
         final var originalDokument1 = new DokumentModel();
         originalDokument1.setFilePath(new FilepathModel("test/file1.txt"));
         originalDokument1.setId(UUID.randomUUID());

@@ -69,7 +69,8 @@ class CsvRepositoryTest {
 
     @Test
     void readAllStaedtebaulicheOrientierungswertCsv()
-        throws CsvDataTypeMismatchException, CsvRequiredFieldEmptyException {
+        throws CsvDataTypeMismatchException, CsvRequiredFieldEmptyException
+    {
         final List<StaedtebaulicheOrientierungswertCsv> resultList =
             this.csvRepository.readAllStaedtebaulicheOrientierungswertCsv(this.testfileSo);
 
@@ -106,7 +107,8 @@ class CsvRepositoryTest {
 
     @Test
     void readAllSobonOrientierungswertSozialeInfrastrukturCsv()
-        throws CsvRequiredFieldEmptyException, CsvDataTypeMismatchException {
+        throws CsvRequiredFieldEmptyException, CsvDataTypeMismatchException
+    {
         final List<SobonOrientierungswertSozialeInfrastrukturCsv> resultList =
             this.csvRepository.readAllSobonOrientierungswertSozialeInfrastrukturCsv(this.testfileSobon);
 

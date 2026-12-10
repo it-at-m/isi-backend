@@ -66,7 +66,8 @@ public class AbfrageStatusController {
     )
     @PreAuthorize("hasAuthority(T(de.muenchen.isi.security.AuthoritiesEnum).ISI_BACKEND_READ_TRANSITIONS.name())")
     public ResponseEntity<List<TransitionDto>> transitionsAbfrage(@PathVariable @NotNull final UUID id)
-        throws EntityNotFoundException, UserRoleNotAllowedException {
+        throws EntityNotFoundException, UserRoleNotAllowedException
+    {
         final List<TransitionDto> transistions = abfrageStatusService
             .getStatusAbfrageEventsBasedOnStateAndAuthorities(id)
             .stream()
@@ -103,7 +104,12 @@ public class AbfrageStatusController {
         @PathVariable @NotNull final UUID id,
         @RequestParam(value = "anmerkung", required = false, defaultValue = "") String anmerkung
     )
-        throws EntityNotFoundException, AbfrageStatusNotAllowedException, StringLengthExceededException, UserRoleNotAllowedException {
+        throws
+            EntityNotFoundException,
+            AbfrageStatusNotAllowedException,
+            StringLengthExceededException,
+            UserRoleNotAllowedException
+    {
         this.abfrageStatusService.freigabeAbfrage(id, anmerkung);
         return ResponseEntity.ok().build();
     }
@@ -136,7 +142,12 @@ public class AbfrageStatusController {
         @PathVariable @NotNull final UUID id,
         @RequestParam(value = "anmerkung", required = false, defaultValue = "") String anmerkung
     )
-        throws EntityNotFoundException, AbfrageStatusNotAllowedException, StringLengthExceededException, UserRoleNotAllowedException {
+        throws
+            EntityNotFoundException,
+            AbfrageStatusNotAllowedException,
+            StringLengthExceededException,
+            UserRoleNotAllowedException
+    {
         this.abfrageStatusService.abbrechenAbfrage(id, anmerkung);
         return ResponseEntity.ok().build();
     }
@@ -174,7 +185,12 @@ public class AbfrageStatusController {
         @PathVariable @NotNull final UUID id,
         @RequestParam(value = "anmerkung", required = false, defaultValue = "") String anmerkung
     )
-        throws EntityNotFoundException, AbfrageStatusNotAllowedException, StringLengthExceededException, UserRoleNotAllowedException {
+        throws
+            EntityNotFoundException,
+            AbfrageStatusNotAllowedException,
+            StringLengthExceededException,
+            UserRoleNotAllowedException
+    {
         this.abfrageStatusService.zurueckAnAbfrageerstellungAbfrage(id, anmerkung);
         return ResponseEntity.ok().build();
     }
@@ -212,7 +228,15 @@ public class AbfrageStatusController {
         @PathVariable @NotNull final UUID id,
         @RequestParam(value = "anmerkung", required = false, defaultValue = "") String anmerkung
     )
-        throws EntityNotFoundException, AbfrageStatusNotAllowedException, StringLengthExceededException, UserRoleNotAllowedException, OptimisticLockingException, CalculationException, ReportingException {
+        throws
+            EntityNotFoundException,
+            AbfrageStatusNotAllowedException,
+            StringLengthExceededException,
+            UserRoleNotAllowedException,
+            OptimisticLockingException,
+            CalculationException,
+            ReportingException
+    {
         this.abfrageStatusService.inBearbeitungSetzenAbfrage(id, anmerkung);
         return ResponseEntity.ok().build();
     }
@@ -250,7 +274,12 @@ public class AbfrageStatusController {
         @PathVariable @NotNull final UUID id,
         @RequestParam(value = "anmerkung", required = false, defaultValue = "") String anmerkung
     )
-        throws EntityNotFoundException, AbfrageStatusNotAllowedException, StringLengthExceededException, UserRoleNotAllowedException {
+        throws
+            EntityNotFoundException,
+            AbfrageStatusNotAllowedException,
+            StringLengthExceededException,
+            UserRoleNotAllowedException
+    {
         this.abfrageStatusService.zurueckAnSachbearbeitungAbfrage(id, anmerkung);
         return ResponseEntity.ok().build();
     }
@@ -285,7 +314,12 @@ public class AbfrageStatusController {
         @PathVariable @NotNull final UUID id,
         @RequestParam(value = "anmerkung", required = false, defaultValue = "") String anmerkung
     )
-        throws EntityNotFoundException, AbfrageStatusNotAllowedException, StringLengthExceededException, UserRoleNotAllowedException {
+        throws
+            EntityNotFoundException,
+            AbfrageStatusNotAllowedException,
+            StringLengthExceededException,
+            UserRoleNotAllowedException
+    {
         this.abfrageStatusService.erledigtOhneFachreferat(id, anmerkung);
         return ResponseEntity.ok().build();
     }
@@ -323,7 +357,12 @@ public class AbfrageStatusController {
         @PathVariable @NotNull final UUID id,
         @RequestParam(value = "anmerkung", required = false, defaultValue = "") String anmerkung
     )
-        throws EntityNotFoundException, AbfrageStatusNotAllowedException, StringLengthExceededException, UserRoleNotAllowedException {
+        throws
+            EntityNotFoundException,
+            AbfrageStatusNotAllowedException,
+            StringLengthExceededException,
+            UserRoleNotAllowedException
+    {
         this.abfrageStatusService.verschickenDerStellungnahme(id, anmerkung);
         return ResponseEntity.ok().build();
     }
@@ -358,7 +397,12 @@ public class AbfrageStatusController {
         @PathVariable @NotNull final UUID id,
         @RequestParam(value = "anmerkung", required = false, defaultValue = "") String anmerkung
     )
-        throws EntityNotFoundException, AbfrageStatusNotAllowedException, StringLengthExceededException, UserRoleNotAllowedException {
+        throws
+            EntityNotFoundException,
+            AbfrageStatusNotAllowedException,
+            StringLengthExceededException,
+            UserRoleNotAllowedException
+    {
         this.abfrageStatusService.bedarfsmeldungErfolgt(id, anmerkung);
         return ResponseEntity.ok().build();
     }
@@ -393,7 +437,12 @@ public class AbfrageStatusController {
         @PathVariable @NotNull final UUID id,
         @RequestParam(value = "anmerkung", required = false, defaultValue = "") String anmerkung
     )
-        throws EntityNotFoundException, AbfrageStatusNotAllowedException, StringLengthExceededException, UserRoleNotAllowedException {
+        throws
+            EntityNotFoundException,
+            AbfrageStatusNotAllowedException,
+            StringLengthExceededException,
+            UserRoleNotAllowedException
+    {
         this.abfrageStatusService.erledigtMitFachreferat(id, anmerkung);
         return ResponseEntity.ok().build();
     }
@@ -431,7 +480,12 @@ public class AbfrageStatusController {
         @PathVariable @NotNull final UUID id,
         @RequestParam(value = "anmerkung", required = false, defaultValue = "") String anmerkung
     )
-        throws EntityNotFoundException, AbfrageStatusNotAllowedException, StringLengthExceededException, UserRoleNotAllowedException {
+        throws
+            EntityNotFoundException,
+            AbfrageStatusNotAllowedException,
+            StringLengthExceededException,
+            UserRoleNotAllowedException
+    {
         this.abfrageStatusService.erneuteBearbeitungSachbearbeitung(id, anmerkung);
         return ResponseEntity.ok().build();
     }

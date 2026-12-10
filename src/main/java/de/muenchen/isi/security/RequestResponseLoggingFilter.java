@@ -61,7 +61,8 @@ public class RequestResponseLoggingFilter implements Filter {
      */
     @Override
     public void doFilter(final ServletRequest request, final ServletResponse response, final FilterChain chain)
-        throws IOException, ServletException {
+        throws IOException, ServletException
+    {
         chain.doFilter(request, response);
         final HttpServletRequest httpRequest = (HttpServletRequest) request;
         final HttpServletResponse httpResponse = (HttpServletResponse) response;

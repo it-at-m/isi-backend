@@ -227,7 +227,13 @@ class AbfrageServiceTest {
 
     @Test
     void saveAbfrageWithId()
-        throws EntityNotFoundException, UniqueViolationException, OptimisticLockingException, CalculationException, ReportingException {
+        throws
+            EntityNotFoundException,
+            UniqueViolationException,
+            OptimisticLockingException,
+            CalculationException,
+            ReportingException
+    {
         final UUID uuid = UUID.randomUUID();
         final String sub = "1234";
         final BauleitplanverfahrenModel abfrage = new BauleitplanverfahrenModel();
@@ -271,7 +277,13 @@ class AbfrageServiceTest {
 
     @Test
     void saveAbfrageWithoutId()
-        throws UniqueViolationException, OptimisticLockingException, EntityNotFoundException, CalculationException, ReportingException {
+        throws
+            UniqueViolationException,
+            OptimisticLockingException,
+            EntityNotFoundException,
+            CalculationException,
+            ReportingException
+    {
         final UUID uuid = UUID.randomUUID();
         final String sub = "1234";
         final BauleitplanverfahrenModel abfrage = new BauleitplanverfahrenModel();
@@ -328,7 +340,16 @@ class AbfrageServiceTest {
 
     @Test
     void patchAngelegtBauleitplanverfahren()
-        throws EntityNotFoundException, UniqueViolationException, FileHandlingFailedException, OptimisticLockingException, AbfrageStatusNotAllowedException, CalculationException, ReportingException, UserRoleNotAllowedException {
+        throws
+            EntityNotFoundException,
+            UniqueViolationException,
+            FileHandlingFailedException,
+            OptimisticLockingException,
+            AbfrageStatusNotAllowedException,
+            CalculationException,
+            ReportingException,
+            UserRoleNotAllowedException
+    {
         final UUID abfrageId = UUID.randomUUID();
 
         final BauleitplanverfahrenAngelegtModel requestModel = new BauleitplanverfahrenAngelegtModel();
@@ -376,7 +397,16 @@ class AbfrageServiceTest {
 
     @Test
     void patchAngelegtBaugenehmigungsverfahren()
-        throws EntityNotFoundException, UniqueViolationException, FileHandlingFailedException, OptimisticLockingException, AbfrageStatusNotAllowedException, CalculationException, ReportingException, UserRoleNotAllowedException {
+        throws
+            EntityNotFoundException,
+            UniqueViolationException,
+            FileHandlingFailedException,
+            OptimisticLockingException,
+            AbfrageStatusNotAllowedException,
+            CalculationException,
+            ReportingException,
+            UserRoleNotAllowedException
+    {
         final UUID abfrageId = UUID.randomUUID();
 
         final BaugenehmigungsverfahrenAngelegtModel requestModel = new BaugenehmigungsverfahrenAngelegtModel();
@@ -421,7 +451,16 @@ class AbfrageServiceTest {
 
     @Test
     void patchAngelegtWeiteresVerfahren()
-        throws EntityNotFoundException, UniqueViolationException, FileHandlingFailedException, OptimisticLockingException, AbfrageStatusNotAllowedException, CalculationException, ReportingException, UserRoleNotAllowedException {
+        throws
+            EntityNotFoundException,
+            UniqueViolationException,
+            FileHandlingFailedException,
+            OptimisticLockingException,
+            AbfrageStatusNotAllowedException,
+            CalculationException,
+            ReportingException,
+            UserRoleNotAllowedException
+    {
         final UUID abfrageId = UUID.randomUUID();
 
         final WeiteresVerfahrenAngelegtModel requestModel = new WeiteresVerfahrenAngelegtModel();
@@ -462,7 +501,16 @@ class AbfrageServiceTest {
 
     @Test
     void patchAngelegtArtAbfrageNotSupportedBauleitplanverfahren()
-        throws UniqueViolationException, FileHandlingFailedException, OptimisticLockingException, EntityNotFoundException, AbfrageStatusNotAllowedException, CalculationException, ReportingException, UserRoleNotAllowedException {
+        throws
+            UniqueViolationException,
+            FileHandlingFailedException,
+            OptimisticLockingException,
+            EntityNotFoundException,
+            AbfrageStatusNotAllowedException,
+            CalculationException,
+            ReportingException,
+            UserRoleNotAllowedException
+    {
         final UUID abfrageId = UUID.randomUUID();
 
         final BauleitplanverfahrenAngelegtModel requestModel = new BauleitplanverfahrenAngelegtModel();
@@ -495,7 +543,16 @@ class AbfrageServiceTest {
 
     @Test
     void patchAngelegtArtAbfrageNotSupportedBaugenehmigungsverfahren()
-        throws UniqueViolationException, FileHandlingFailedException, OptimisticLockingException, EntityNotFoundException, AbfrageStatusNotAllowedException, CalculationException, ReportingException, UserRoleNotAllowedException {
+        throws
+            UniqueViolationException,
+            FileHandlingFailedException,
+            OptimisticLockingException,
+            EntityNotFoundException,
+            AbfrageStatusNotAllowedException,
+            CalculationException,
+            ReportingException,
+            UserRoleNotAllowedException
+    {
         final UUID abfrageId = UUID.randomUUID();
 
         final BaugenehmigungsverfahrenAngelegtModel requestModel = new BaugenehmigungsverfahrenAngelegtModel();
@@ -528,7 +585,16 @@ class AbfrageServiceTest {
 
     @Test
     void patchAngelegtArtAbfrageNotSupportedWeiteresVerfahren()
-        throws UniqueViolationException, FileHandlingFailedException, OptimisticLockingException, EntityNotFoundException, AbfrageStatusNotAllowedException, CalculationException, ReportingException, UserRoleNotAllowedException {
+        throws
+            UniqueViolationException,
+            FileHandlingFailedException,
+            OptimisticLockingException,
+            EntityNotFoundException,
+            AbfrageStatusNotAllowedException,
+            CalculationException,
+            ReportingException,
+            UserRoleNotAllowedException
+    {
         final UUID abfrageId = UUID.randomUUID();
 
         final var requestModel = new WeiteresVerfahrenAngelegtModel();
@@ -558,7 +624,15 @@ class AbfrageServiceTest {
 
     @Test
     void patchStartBearbeitungBauleitplanverfahren()
-        throws UniqueViolationException, OptimisticLockingException, EntityNotFoundException, AbfrageStatusNotAllowedException, CalculationException, ReportingException, UserRoleNotAllowedException {
+        throws
+            UniqueViolationException,
+            OptimisticLockingException,
+            EntityNotFoundException,
+            AbfrageStatusNotAllowedException,
+            CalculationException,
+            ReportingException,
+            UserRoleNotAllowedException
+    {
         final var uuid = UUID.randomUUID();
 
         final StadtbezirkModel abfrage_sb_08 = new StadtbezirkModel();
@@ -685,7 +759,15 @@ class AbfrageServiceTest {
 
     @Test
     void patchStartBearbeitungBaugenehmigungsverfahren()
-        throws UniqueViolationException, OptimisticLockingException, EntityNotFoundException, AbfrageStatusNotAllowedException, CalculationException, ReportingException, UserRoleNotAllowedException {
+        throws
+            UniqueViolationException,
+            OptimisticLockingException,
+            EntityNotFoundException,
+            AbfrageStatusNotAllowedException,
+            CalculationException,
+            ReportingException,
+            UserRoleNotAllowedException
+    {
         final var uuid = UUID.randomUUID();
 
         final StadtbezirkModel abfrage_sb_08 = new StadtbezirkModel();
@@ -808,7 +890,15 @@ class AbfrageServiceTest {
 
     @Test
     void patchStartBearbeitungWeiteresVerfahren()
-        throws UniqueViolationException, OptimisticLockingException, EntityNotFoundException, AbfrageStatusNotAllowedException, CalculationException, ReportingException, UserRoleNotAllowedException {
+        throws
+            UniqueViolationException,
+            OptimisticLockingException,
+            EntityNotFoundException,
+            AbfrageStatusNotAllowedException,
+            CalculationException,
+            ReportingException,
+            UserRoleNotAllowedException
+    {
         final var uuid = UUID.randomUUID();
 
         final StadtbezirkModel abfrage_sb_08 = new StadtbezirkModel();
@@ -927,7 +1017,14 @@ class AbfrageServiceTest {
 
     @Test
     void patchStartBearbeitungAbfrageNotSupportedBauleitplanverfahren()
-        throws UniqueViolationException, OptimisticLockingException, AbfrageStatusNotAllowedException, CalculationException, ReportingException, UserRoleNotAllowedException {
+        throws
+            UniqueViolationException,
+            OptimisticLockingException,
+            AbfrageStatusNotAllowedException,
+            CalculationException,
+            ReportingException,
+            UserRoleNotAllowedException
+    {
         final var uuid = UUID.randomUUID();
 
         final var requestModel = new BauleitplanverfahrenStartBearbeitungModel();
@@ -979,7 +1076,14 @@ class AbfrageServiceTest {
 
     @Test
     void patchStartBearbeitungAbfrageNotSupportedBaugenehmigungsverfahren()
-        throws UniqueViolationException, OptimisticLockingException, AbfrageStatusNotAllowedException, CalculationException, ReportingException, UserRoleNotAllowedException {
+        throws
+            UniqueViolationException,
+            OptimisticLockingException,
+            AbfrageStatusNotAllowedException,
+            CalculationException,
+            ReportingException,
+            UserRoleNotAllowedException
+    {
         final var uuid = UUID.randomUUID();
 
         final var requestModel = new BaugenehmigungsverfahrenStartBearbeitungModel();
@@ -1033,7 +1137,14 @@ class AbfrageServiceTest {
 
     @Test
     void patchStartBearbeitungAbfrageNotSupportedWeiteresVerfahren()
-        throws UniqueViolationException, OptimisticLockingException, AbfrageStatusNotAllowedException, CalculationException, ReportingException, UserRoleNotAllowedException {
+        throws
+            UniqueViolationException,
+            OptimisticLockingException,
+            AbfrageStatusNotAllowedException,
+            CalculationException,
+            ReportingException,
+            UserRoleNotAllowedException
+    {
         final var uuid = UUID.randomUUID();
 
         final var requestModel = new WeiteresVerfahrenStartBearbeitungModel();
@@ -1085,7 +1196,15 @@ class AbfrageServiceTest {
 
     @Test
     void patchEinpflegenBedarfsmeldungBauleitplanverfahren()
-        throws UniqueViolationException, OptimisticLockingException, EntityNotFoundException, AbfrageStatusNotAllowedException, CalculationException, ReportingException, UserRoleNotAllowedException {
+        throws
+            UniqueViolationException,
+            OptimisticLockingException,
+            EntityNotFoundException,
+            AbfrageStatusNotAllowedException,
+            CalculationException,
+            ReportingException,
+            UserRoleNotAllowedException
+    {
         final var uuid = UUID.randomUUID();
         final var uuidAbfragevariante = UUID.randomUUID();
         final var uuidAbfragevarianteSachbearbeitung = UUID.randomUUID();
@@ -1280,7 +1399,15 @@ class AbfrageServiceTest {
 
     @Test
     void patchEinpflegenBedarfsmeldungBaugenehmigungsverfahren()
-        throws UniqueViolationException, OptimisticLockingException, EntityNotFoundException, AbfrageStatusNotAllowedException, CalculationException, ReportingException, UserRoleNotAllowedException {
+        throws
+            UniqueViolationException,
+            OptimisticLockingException,
+            EntityNotFoundException,
+            AbfrageStatusNotAllowedException,
+            CalculationException,
+            ReportingException,
+            UserRoleNotAllowedException
+    {
         final var uuid = UUID.randomUUID();
         final var uuidAbfragevariante = UUID.randomUUID();
         final var uuidAbfragevarianteSachbearbeitung = UUID.randomUUID();
@@ -1476,7 +1603,15 @@ class AbfrageServiceTest {
 
     @Test
     void patchEinpflegenBedarfsmeldungWeiteresVerfahren()
-        throws UniqueViolationException, OptimisticLockingException, EntityNotFoundException, AbfrageStatusNotAllowedException, CalculationException, ReportingException, UserRoleNotAllowedException {
+        throws
+            UniqueViolationException,
+            OptimisticLockingException,
+            EntityNotFoundException,
+            AbfrageStatusNotAllowedException,
+            CalculationException,
+            ReportingException,
+            UserRoleNotAllowedException
+    {
         final var uuid = UUID.randomUUID();
         final var uuidAbfragevariante = UUID.randomUUID();
         final var uuidAbfragevarianteSachbearbeitung = UUID.randomUUID();
@@ -1665,7 +1800,14 @@ class AbfrageServiceTest {
 
     @Test
     void patchEinpflegenBedarfsmeldungAbfrageNotSupportedBauleitplanverfahren()
-        throws UniqueViolationException, OptimisticLockingException, AbfrageStatusNotAllowedException, CalculationException, ReportingException, UserRoleNotAllowedException {
+        throws
+            UniqueViolationException,
+            OptimisticLockingException,
+            AbfrageStatusNotAllowedException,
+            CalculationException,
+            ReportingException,
+            UserRoleNotAllowedException
+    {
         final var uuid = UUID.randomUUID();
         final var uuidAbfragevariante = UUID.randomUUID();
         final var uuidAbfragevarianteSachbearbeitung = UUID.randomUUID();
@@ -1818,7 +1960,14 @@ class AbfrageServiceTest {
 
     @Test
     void patchEinpflegenBedarfsmeldungAbfrageNotSupportedBaugenehmigungsverfahren()
-        throws UniqueViolationException, OptimisticLockingException, AbfrageStatusNotAllowedException, CalculationException, ReportingException, UserRoleNotAllowedException {
+        throws
+            UniqueViolationException,
+            OptimisticLockingException,
+            AbfrageStatusNotAllowedException,
+            CalculationException,
+            ReportingException,
+            UserRoleNotAllowedException
+    {
         final var uuid = UUID.randomUUID();
         final var uuidAbfragevariante = UUID.randomUUID();
         final var uuidAbfragevarianteSachbearbeitung = UUID.randomUUID();
@@ -1972,7 +2121,14 @@ class AbfrageServiceTest {
 
     @Test
     void patchEinpflegenBedarfsmeldungAbfrageNotSupportedWeiteresVerfahren()
-        throws UniqueViolationException, OptimisticLockingException, AbfrageStatusNotAllowedException, CalculationException, ReportingException, UserRoleNotAllowedException {
+        throws
+            UniqueViolationException,
+            OptimisticLockingException,
+            AbfrageStatusNotAllowedException,
+            CalculationException,
+            ReportingException,
+            UserRoleNotAllowedException
+    {
         final var uuid = UUID.randomUUID();
         final var uuidAbfragevariante = UUID.randomUUID();
         final var uuidAbfragevarianteSachbearbeitung = UUID.randomUUID();
@@ -2121,7 +2277,15 @@ class AbfrageServiceTest {
 
     @Test
     void patchEinplanungBedarfeBauleitplanverfahren()
-        throws UniqueViolationException, OptimisticLockingException, EntityNotFoundException, AbfrageStatusNotAllowedException, CalculationException, ReportingException, UserRoleNotAllowedException {
+        throws
+            UniqueViolationException,
+            OptimisticLockingException,
+            EntityNotFoundException,
+            AbfrageStatusNotAllowedException,
+            CalculationException,
+            ReportingException,
+            UserRoleNotAllowedException
+    {
         final var uuid = UUID.randomUUID();
         final var uuidAbfragevariante = UUID.randomUUID();
         final var uuidAbfragevarianteSachbearbeitung = UUID.randomUUID();
@@ -2316,7 +2480,15 @@ class AbfrageServiceTest {
 
     @Test
     void patchEinplanungBedarfeBaugenehmigungsverfahren()
-        throws UniqueViolationException, OptimisticLockingException, EntityNotFoundException, AbfrageStatusNotAllowedException, CalculationException, ReportingException, UserRoleNotAllowedException {
+        throws
+            UniqueViolationException,
+            OptimisticLockingException,
+            EntityNotFoundException,
+            AbfrageStatusNotAllowedException,
+            CalculationException,
+            ReportingException,
+            UserRoleNotAllowedException
+    {
         final var uuid = UUID.randomUUID();
         final var uuidAbfragevariante = UUID.randomUUID();
         final var uuidAbfragevarianteSachbearbeitung = UUID.randomUUID();
@@ -2511,7 +2683,15 @@ class AbfrageServiceTest {
 
     @Test
     void patchEinplanungBedarfeWeiteresVerfahren()
-        throws UniqueViolationException, OptimisticLockingException, EntityNotFoundException, AbfrageStatusNotAllowedException, CalculationException, ReportingException, UserRoleNotAllowedException {
+        throws
+            UniqueViolationException,
+            OptimisticLockingException,
+            EntityNotFoundException,
+            AbfrageStatusNotAllowedException,
+            CalculationException,
+            ReportingException,
+            UserRoleNotAllowedException
+    {
         final var uuid = UUID.randomUUID();
         final var uuidAbfragevariante = UUID.randomUUID();
         final var uuidAbfragevarianteSachbearbeitung = UUID.randomUUID();
@@ -2700,7 +2880,13 @@ class AbfrageServiceTest {
 
     @Test
     void patchEinplanungBedarfeAbfrageNotSupportedBauleitplanverfahren()
-        throws UniqueViolationException, OptimisticLockingException, AbfrageStatusNotAllowedException, CalculationException, ReportingException {
+        throws
+            UniqueViolationException,
+            OptimisticLockingException,
+            AbfrageStatusNotAllowedException,
+            CalculationException,
+            ReportingException
+    {
         final var uuid = UUID.randomUUID();
         final var uuidAbfragevariante = UUID.randomUUID();
         final var uuidAbfragevarianteSachbearbeitung = UUID.randomUUID();
@@ -2855,7 +3041,13 @@ class AbfrageServiceTest {
 
     @Test
     void patchEinplanungBedarfeAbfrageNotSupportedBaugenehmigungsverfahren()
-        throws UniqueViolationException, OptimisticLockingException, AbfrageStatusNotAllowedException, CalculationException, ReportingException {
+        throws
+            UniqueViolationException,
+            OptimisticLockingException,
+            AbfrageStatusNotAllowedException,
+            CalculationException,
+            ReportingException
+    {
         final var uuid = UUID.randomUUID();
         final var uuidAbfragevariante = UUID.randomUUID();
         final var uuidAbfragevarianteSachbearbeitung = UUID.randomUUID();
@@ -3010,7 +3202,13 @@ class AbfrageServiceTest {
 
     @Test
     void patchEinplanungBedarfeAbfrageNotSupportedWeiteresVerfahren()
-        throws UniqueViolationException, OptimisticLockingException, AbfrageStatusNotAllowedException, CalculationException, ReportingException {
+        throws
+            UniqueViolationException,
+            OptimisticLockingException,
+            AbfrageStatusNotAllowedException,
+            CalculationException,
+            ReportingException
+    {
         final var uuid = UUID.randomUUID();
         final var uuidAbfragevariante = UUID.randomUUID();
         final var uuidAbfragevarianteSachbearbeitung = UUID.randomUUID();
@@ -3161,7 +3359,13 @@ class AbfrageServiceTest {
 
     @Test
     void deleteByIdAbfrageerstellung()
-        throws UserRoleNotAllowedException, EntityIsReferencedException, EntityNotFoundException, AbfrageStatusNotAllowedException, ReportingException {
+        throws
+            UserRoleNotAllowedException,
+            EntityIsReferencedException,
+            EntityNotFoundException,
+            AbfrageStatusNotAllowedException,
+            ReportingException
+    {
         final UUID id = UUID.randomUUID();
 
         String[] roles = { "abfrageerstellung" };
@@ -3186,7 +3390,13 @@ class AbfrageServiceTest {
 
     @Test
     void deleteByIdAdmin()
-        throws UserRoleNotAllowedException, EntityIsReferencedException, EntityNotFoundException, AbfrageStatusNotAllowedException, ReportingException {
+        throws
+            UserRoleNotAllowedException,
+            EntityIsReferencedException,
+            EntityNotFoundException,
+            AbfrageStatusNotAllowedException,
+            ReportingException
+    {
         final UUID id = UUID.randomUUID();
 
         String[] roles = { "admin" };
@@ -3211,7 +3421,13 @@ class AbfrageServiceTest {
 
     @Test
     void deleteByIdAdminNotSameSub()
-        throws UserRoleNotAllowedException, EntityIsReferencedException, EntityNotFoundException, AbfrageStatusNotAllowedException, ReportingException {
+        throws
+            UserRoleNotAllowedException,
+            EntityIsReferencedException,
+            EntityNotFoundException,
+            AbfrageStatusNotAllowedException,
+            ReportingException
+    {
         final UUID id = UUID.randomUUID();
 
         String[] roles = { "admin" };
@@ -3329,7 +3545,8 @@ class AbfrageServiceTest {
 
     @Test
     void throwUserRoleNotAllowedOrAbfrageStatusNotAllowedExceptionWhenNotTheCorrectUserWithTheCorrectRole()
-        throws UserRoleNotAllowedException, AbfrageStatusNotAllowedException {
+        throws UserRoleNotAllowedException, AbfrageStatusNotAllowedException
+    {
         final UUID id = UUID.randomUUID();
         String[] roles = { "abfrageerstellung", "admin" };
         Mockito.when(this.authenticationUtils.getUserRoles()).thenReturn(List.of(roles));
@@ -3397,7 +3614,8 @@ class AbfrageServiceTest {
 
     @Test
     void throwEntityIsReferencedExceptionWhenAbfrageIsReferencingBauvorhaben()
-        throws EntityIsReferencedException, EntityNotFoundException {
+        throws EntityIsReferencedException, EntityNotFoundException
+    {
         this.abfrageService.throwEntityIsReferencedExceptionWhenAbfrageIsReferencingBauvorhaben(
             new BauleitplanverfahrenModel()
         );
@@ -3662,7 +3880,8 @@ class AbfrageServiceTest {
 
     @Test
     void blvInBgvBlvUebernehmenSourceArtAbfrageNotAllowed()
-        throws EntityNotFoundException, UserRoleNotAllowedException {
+        throws EntityNotFoundException, UserRoleNotAllowedException
+    {
         final UUID id = UUID.randomUUID();
 
         Mockito.when(this.abfrageRepository.findById(id)).thenReturn(Optional.of(new WeiteresVerfahren()));
