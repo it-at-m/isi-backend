@@ -213,8 +213,7 @@ public class KommentarControllerTest {
     }
 
     @Test
-    void createKommentarForInfrastruktureinrichtung_whenOptimisticLocking_shouldReturnPreconditionFailed()
-        throws Exception {
+    void createKommentarForInfrastruktureinrichtung_whenOptimisticLocking_shouldReturnPreconditionFailed() throws Exception {
         final KommentarInfrastruktureinrichtungDto request = new KommentarInfrastruktureinrichtungDto();
         request.setInfrastruktureinrichtung(UUID.randomUUID());
 
@@ -234,8 +233,7 @@ public class KommentarControllerTest {
     }
 
     @Test
-    void createKommentarForInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaeche_shouldReturnCreated()
-        throws Exception {
+    void createKommentarForInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaeche_shouldReturnCreated() throws Exception {
         final KommentarInfrastruktureinrichtungDto request = new KommentarInfrastruktureinrichtungDto();
         request.setInfrastruktureinrichtung(UUID.randomUUID());
 
@@ -437,8 +435,7 @@ public class KommentarControllerTest {
     }
 
     @Test
-    void deleteKommentarForInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaeche_shouldReturnNoContent()
-        throws Exception {
+    void deleteKommentarForInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaeche_shouldReturnNoContent() throws Exception {
         final var id = UUID.randomUUID();
         final Kommentar komentarEntity = new Kommentar();
         final Infrastruktureinrichtung infra = new Kinderkrippe();

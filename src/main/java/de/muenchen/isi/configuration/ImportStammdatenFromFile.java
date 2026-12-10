@@ -89,7 +89,8 @@ public class ImportStammdatenFromFile implements CommandLineRunner {
      * @throws FileImportFailedException  Wenn der Import der Datei fehlschlägt.
      */
     public void addSobonOrientierungswerteSozialeInfrastruktur(String filePath)
-        throws IOException, CsvAttributeErrorException, FileImportFailedException {
+        throws IOException, CsvAttributeErrorException, FileImportFailedException
+    {
         try (final var fileInputStream = this.createFileInputStream(filePath)) {
             this.stammdatenImportService.importSobonOrientierungswerteSozialeInfrastruktur(fileInputStream);
         }
@@ -104,7 +105,8 @@ public class ImportStammdatenFromFile implements CommandLineRunner {
      * @throws FileImportFailedException  Wenn der Import der Datei fehlschlägt.
      */
     public void addStaedtebaulicheOrientierungswerte(String filePath)
-        throws IOException, CsvAttributeErrorException, FileImportFailedException {
+        throws IOException, CsvAttributeErrorException, FileImportFailedException
+    {
         try (final var fileInputStream = this.createFileInputStream(filePath)) {
             this.stammdatenImportService.importStaedtebaulicheOrientierungswerte(fileInputStream);
         }

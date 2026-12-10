@@ -458,8 +458,7 @@ public class SearchDomainMapperTest {
     }
 
     @Test
-    void getCoordinateFromAdresseOrAdresseNullAndVerortungWithStoredCentroidWithoutMultiPolygon()
-        throws GeometryOperationFailedException {
+    void getCoordinateFromAdresseOrAdresseNullAndVerortungWithStoredCentroidWithoutMultiPolygon() throws GeometryOperationFailedException {
         VerortungMultiPolygon verortung = new VerortungMultiPolygon();
         verortung.setMultiPolygon(null);
         PointGeometry centroid = new PointGeometry();
@@ -474,8 +473,7 @@ public class SearchDomainMapperTest {
     }
 
     @Test
-    void getCoordinateFromAdresseOrAdresseNullAndVerortungWithIncompleteStoredCentroid()
-        throws GeometryOperationFailedException {
+    void getCoordinateFromAdresseOrAdresseNullAndVerortungWithIncompleteStoredCentroid() throws GeometryOperationFailedException {
         VerortungMultiPolygon verortung = new VerortungMultiPolygon();
         MultiPolygonGeometry multiPolygon = new MultiPolygonGeometry();
         multiPolygon.setType("MultiPolygon");

@@ -163,8 +163,7 @@ class InfrastruktureinrichtungControllerTest {
     }
 
     @Test
-    void createInfrastruktureinrichtungBedarfsmeldungSozialplanung_Grundschule_shouldReturnForbidden()
-        throws Exception {
+    void createInfrastruktureinrichtungBedarfsmeldungSozialplanung_Grundschule_shouldReturnForbidden() throws Exception {
         final GrundschuleDto request = new GrundschuleDto();
         request.setSchule(new SchuleDto());
         request.getSchule().setAnzahlKlassen(4);
@@ -215,8 +214,7 @@ class InfrastruktureinrichtungControllerTest {
     }
 
     @Test
-    void createInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaeche_HausfuerKinder_shouldReturnCreated()
-        throws Exception {
+    void createInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaeche_HausfuerKinder_shouldReturnCreated() throws Exception {
         final HausFuerKinderDto request = new HausFuerKinderDto();
         request.setInfrastruktureinrichtungTyp(InfrastruktureinrichtungTyp.HAUS_FUER_KINDER);
         request.setNameEinrichtung("Maikäfer");
@@ -249,8 +247,7 @@ class InfrastruktureinrichtungControllerTest {
     }
 
     @Test
-    void createInfrastruktureinrichtungBedarfsmeldungSozialplanung_HausfuerKinder_shouldReturnForbidden()
-        throws Exception {
+    void createInfrastruktureinrichtungBedarfsmeldungSozialplanung_HausfuerKinder_shouldReturnForbidden() throws Exception {
         final HausFuerKinderDto request = new HausFuerKinderDto();
         request.setInfrastruktureinrichtungTyp(InfrastruktureinrichtungTyp.HAUS_FUER_KINDER);
         request.setNameEinrichtung("Maikäfer");
@@ -276,8 +273,7 @@ class InfrastruktureinrichtungControllerTest {
     }
 
     @Test
-    void createInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaeche_Grundschule_shouldReturnForbidden()
-        throws Exception {
+    void createInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaeche_Grundschule_shouldReturnForbidden() throws Exception {
         final GrundschuleDto request = new GrundschuleDto();
         request.setSchule(new SchuleDto());
         request.setInfrastruktureinrichtungTyp(InfrastruktureinrichtungTyp.GRUNDSCHULE);
@@ -445,8 +441,7 @@ class InfrastruktureinrichtungControllerTest {
     }
 
     @Test
-    void createInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaeche_Nachbarschaftstreff_throwsForbidden()
-        throws Exception {
+    void createInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaeche_Nachbarschaftstreff_throwsForbidden() throws Exception {
         final NachbarschaftstreffDto request = new NachbarschaftstreffDto();
         request.setSobonRelevant(UncertainBoolean.FALSE);
         request.setInfrastruktureinrichtungTyp(InfrastruktureinrichtungTyp.NACHBARSCHAFTSTREFF);
@@ -471,8 +466,7 @@ class InfrastruktureinrichtungControllerTest {
     }
 
     @Test
-    void createInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaeche_whenReportingException_shouldReturnBadRequest()
-        throws Exception {
+    void createInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaeche_whenReportingException_shouldReturnBadRequest() throws Exception {
         final KinderkrippeDto request = new KinderkrippeDto();
         request.setSobonRelevant(UncertainBoolean.FALSE);
         request.setEinrichtungstraeger(Einrichtungstraeger.ELTERN_KIND_INITIATIVE);
@@ -533,8 +527,7 @@ class InfrastruktureinrichtungControllerTest {
     }
 
     @Test
-    void createInfrastruktureinrichtungBedarfsmeldungSozialplanung_whenOptimisticLocking_shouldReturnPreconditionFailed()
-        throws Exception {
+    void createInfrastruktureinrichtungBedarfsmeldungSozialplanung_whenOptimisticLocking_shouldReturnPreconditionFailed() throws Exception {
         final NachbarschaftstreffDto request = new NachbarschaftstreffDto();
         request.setSobonRelevant(UncertainBoolean.FALSE);
         request.setInfrastruktureinrichtungTyp(
@@ -594,8 +587,7 @@ class InfrastruktureinrichtungControllerTest {
     }
 
     @Test
-    void updateInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaeche_HausFuerKinder_shouldReturnOk()
-        throws Exception {
+    void updateInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaeche_HausFuerKinder_shouldReturnOk() throws Exception {
         final HausFuerKinderDto request = new HausFuerKinderDto();
         request.setSobonRelevant(UncertainBoolean.FALSE);
         request.setInfrastruktureinrichtungTyp(InfrastruktureinrichtungTyp.HAUS_FUER_KINDER);
@@ -689,8 +681,7 @@ class InfrastruktureinrichtungControllerTest {
     }
 
     @Test
-    void deleteInfrastruktureinrichtungBedarfsmeldungSozialplanungById_whenReferenced_shouldReturnConflict()
-        throws Exception {
+    void deleteInfrastruktureinrichtungBedarfsmeldungSozialplanungById_whenReferenced_shouldReturnConflict() throws Exception {
         final var id = UUID.randomUUID();
 
         when(this.infrastruktureinrichtungRepository.findInfrastruktureinrichtungTypById(id)).thenReturn(

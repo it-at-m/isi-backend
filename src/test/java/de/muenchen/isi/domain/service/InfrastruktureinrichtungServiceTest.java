@@ -203,7 +203,8 @@ class InfrastruktureinrichtungServiceTest {
     @Test
     @Transactional
     void saveInfrastruktureinrichtungNachbarschaftstreff()
-        throws OptimisticLockingException, EntityNotFoundException, ReportingException {
+        throws OptimisticLockingException, EntityNotFoundException, ReportingException
+    {
         var bauvorhaben = new Bauvorhaben();
         bauvorhaben.setNameVorhaben("Bauvorhaben");
         bauvorhaben.setVerfahrensstand(Verfahrensstand.RAHMENPLANUNG);
@@ -248,7 +249,8 @@ class InfrastruktureinrichtungServiceTest {
     @Test
     @Transactional
     void updateInfrastruktureinrichtung()
-        throws OptimisticLockingException, EntityNotFoundException, ReportingException {
+        throws OptimisticLockingException, EntityNotFoundException, ReportingException
+    {
         var bauvorhaben = new Bauvorhaben();
         bauvorhaben.setNameVorhaben("Bauvorhaben");
         bauvorhaben.setVerfahrensstand(Verfahrensstand.RAHMENPLANUNG);
@@ -319,7 +321,8 @@ class InfrastruktureinrichtungServiceTest {
     @Test
     @Transactional
     void updateInfrastruktureinrichtungFasstWiederholteAktualisierungenZusammen()
-        throws OptimisticLockingException, EntityNotFoundException, ReportingException {
+        throws OptimisticLockingException, EntityNotFoundException, ReportingException
+    {
         final MittelschuleModel mittelschule = new MittelschuleModel();
         mittelschule.setNameEinrichtung("Mittelschule");
         mittelschule.setStatus(StatusInfrastruktureinrichtung.UNGESICHERTE_PLANUNG);
@@ -343,7 +346,8 @@ class InfrastruktureinrichtungServiceTest {
     @Test
     @Transactional
     void updateInfrastruktureinrichtungNachbarschaftstreff()
-        throws OptimisticLockingException, EntityNotFoundException, ReportingException {
+        throws OptimisticLockingException, EntityNotFoundException, ReportingException
+    {
         var bauvorhaben = new Bauvorhaben();
         bauvorhaben.setNameVorhaben("Bauvorhaben");
         bauvorhaben.setVerfahrensstand(Verfahrensstand.RAHMENPLANUNG);
@@ -425,8 +429,7 @@ class InfrastruktureinrichtungServiceTest {
 
     @Test
     @Transactional
-    void throwEntityIsReferencedExceptionWhenInfrastruktureinrichtungIsReferencingBauvorhaben()
-        throws EntityIsReferencedException {
+    void throwEntityIsReferencedExceptionWhenInfrastruktureinrichtungIsReferencingBauvorhaben() throws EntityIsReferencedException {
         this.infrastruktureinrichtungService.throwEntityIsReferencedExceptionWhenInfrastruktureinrichtungIsReferencingBauvorhaben(
             new KinderkrippeModel()
         );

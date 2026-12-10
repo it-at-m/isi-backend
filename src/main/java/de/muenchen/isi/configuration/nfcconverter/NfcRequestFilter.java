@@ -78,7 +78,8 @@ public class NfcRequestFilter extends OncePerRequestFilter {
 
     @Override
     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain)
-        throws ServletException, IOException {
+        throws ServletException, IOException
+    {
         log.debug("Request-Type={}", request.getClass().getName());
         log.debug("Intercepting request for URI {}", request.getRequestURI());
 

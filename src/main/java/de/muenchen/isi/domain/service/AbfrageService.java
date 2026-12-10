@@ -119,7 +119,8 @@ public class AbfrageService {
      * @throws UserRoleNotAllowedException falls der User keine Berechtigung für die Abfrage hat.
      */
     public StatusAbfrage getStatusAbfrageById(final UUID id)
-        throws EntityNotFoundException, UserRoleNotAllowedException {
+        throws EntityNotFoundException, UserRoleNotAllowedException
+    {
         final var statusAbfrage = this.abfrageRepository.findStatusAbfrageById(id).orElseThrow(() -> {
             final var message = "Abfrage nicht gefunden.";
             log.error(message);
@@ -142,7 +143,8 @@ public class AbfrageService {
      * @throws ReportingException         falls bei der Übermittlung an die Reportingschnittstelle ein Fehler auftritt.
      */
     public AbfrageModel save(final AbfrageModel abfrage)
-        throws EntityNotFoundException, OptimisticLockingException, CalculationException, ReportingException {
+        throws EntityNotFoundException, OptimisticLockingException, CalculationException, ReportingException
+    {
         if (abfrage.getId() == null) {
             abfrage.setStatusAbfrage(StatusAbfrage.ANGELEGT);
             abfrage.setSub(authenticationUtils.getUserSub());
@@ -189,7 +191,15 @@ public class AbfrageService {
      * @throws UserRoleNotAllowedException       falls der User keine Berechtigung für die Abfrage hat.
      */
     public AbfrageModel patchAngelegt(final AbfrageAngelegtModel abfrage, final UUID id)
-        throws EntityNotFoundException, OptimisticLockingException, AbfrageStatusNotAllowedException, FileHandlingFailedException, UserRoleNotAllowedException, CalculationException, ReportingException {
+        throws
+            EntityNotFoundException,
+            OptimisticLockingException,
+            AbfrageStatusNotAllowedException,
+            FileHandlingFailedException,
+            UserRoleNotAllowedException,
+            CalculationException,
+            ReportingException
+    {
         final var originalAbfrageDb = this.getById(id);
         this.throwAbfrageStatusNotAllowedExceptionWhenStatusAbfrageIsInvalid(originalAbfrageDb, StatusAbfrage.ANGELEGT);
         this.changeRelevantAbfragevarianteOnBauvorhabenChangeAbfrageAngelegtModel(abfrage, originalAbfrageDb);
@@ -291,7 +301,14 @@ public class AbfrageService {
      * @throws UserRoleNotAllowedException      falls der User keine Berechtigung für die Abfrage hat.
      */
     public AbfrageModel patchStartBearbeitung(final AbfrageStartBearbeitungModel abfrage, final UUID id)
-        throws EntityNotFoundException, AbfrageStatusNotAllowedException, OptimisticLockingException, UserRoleNotAllowedException, CalculationException, ReportingException {
+        throws
+            EntityNotFoundException,
+            AbfrageStatusNotAllowedException,
+            OptimisticLockingException,
+            UserRoleNotAllowedException,
+            CalculationException,
+            ReportingException
+    {
         final var originalAbfrageDb = this.getById(id);
         this.throwAbfrageStatusNotAllowedExceptionWhenStatusAbfrageIsInvalid(
             originalAbfrageDb,
@@ -340,7 +357,14 @@ public class AbfrageService {
      * @throws UserRoleNotAllowedException      falls der User keine Berechtigung für die Abfrage hat.
      */
     public AbfrageModel patchEinpflegenBedarfsmeldung(final AbfrageEinpflegenBedarfsmeldungModel abfrage, final UUID id)
-        throws EntityNotFoundException, AbfrageStatusNotAllowedException, OptimisticLockingException, UserRoleNotAllowedException, CalculationException, ReportingException {
+        throws
+            EntityNotFoundException,
+            AbfrageStatusNotAllowedException,
+            OptimisticLockingException,
+            UserRoleNotAllowedException,
+            CalculationException,
+            ReportingException
+    {
         final var originalAbfrageDb = this.getById(id);
         this.throwAbfrageStatusNotAllowedExceptionWhenStatusAbfrageIsInvalid(
             originalAbfrageDb,
@@ -387,7 +411,14 @@ public class AbfrageService {
      * @throws ReportingException               falls bei der Übermittlung an die Reportingschnittstelle ein Fehler auftritt.
      */
     public AbfrageModel patchEinplanungBedarfe(final AbfrageEinplanungBedarfeModel abfrage, final UUID id)
-        throws EntityNotFoundException, AbfrageStatusNotAllowedException, OptimisticLockingException, UserRoleNotAllowedException, CalculationException, ReportingException {
+        throws
+            EntityNotFoundException,
+            AbfrageStatusNotAllowedException,
+            OptimisticLockingException,
+            UserRoleNotAllowedException,
+            CalculationException,
+            ReportingException
+    {
         final var originalAbfrageDb = this.getById(id);
         this.throwAbfrageStatusNotAllowedExceptionWhenStatusAbfrageIsInvalid(
             originalAbfrageDb,
@@ -432,7 +463,13 @@ public class AbfrageService {
      * @throws AbfrageStatusNotAllowedException falls die Abfrage den falschen Status hat.
      */
     public void deleteById(final UUID id)
-        throws EntityNotFoundException, EntityIsReferencedException, UserRoleNotAllowedException, AbfrageStatusNotAllowedException, ReportingException {
+        throws
+            EntityNotFoundException,
+            EntityIsReferencedException,
+            UserRoleNotAllowedException,
+            AbfrageStatusNotAllowedException,
+            ReportingException
+    {
         final var abfrage = this.getById(id);
         this.throwUserRoleNotAllowedOrAbfrageStatusNotAllowedExceptionWhenNotTheCorrectUserWithTheCorrectRole(abfrage);
         this.throwEntityIsReferencedExceptionWhenAbfrageIsReferencingBauvorhaben(abfrage);
@@ -480,8 +517,9 @@ public class AbfrageService {
      * @param abfrage zum Prüfen.
      * @throws EntityIsReferencedException falls das {@link AbfrageModel} ein {@link BauvorhabenModel} referenziert.
      */
-    protected void throwEntityIsReferencedExceptionWhenAbfrageIsReferencingBauvorhaben(final AbfrageModel abfrage)
-        throws EntityIsReferencedException {
+    protected void throwEntityIsReferencedExceptionWhenAbfrageIsReferencingBauvorhaben(
+        final AbfrageModel abfrage
+    ) throws EntityIsReferencedException {
         Optional<Bauvorhaben> bauvorhaben = Optional.empty();
         if (ObjectUtils.isNotEmpty(abfrage.getBauvorhaben())) {
             bauvorhaben = bauvorhabenRepository.findById(abfrage.getBauvorhaben());
@@ -533,7 +571,8 @@ public class AbfrageService {
      * @throws UserRoleNotAllowedException falls der User keine Berechtigung für die Abfrage hat.
      */
     public AbfrageModel getByAbfragevarianteId(final UUID abfragevarianteId)
-        throws EntityNotFoundException, UserRoleNotAllowedException {
+        throws EntityNotFoundException, UserRoleNotAllowedException
+    {
         final var abfrageIds = Stream.of(
             abfragevarianteBauleitplanverfahrenRepository.findAbfrageIdForAbfragevarianteById(abfragevarianteId),
             abfragevarianteBauleitplanverfahrenRepository.findAbfrageIdForAbfragevarianteSachbearbeitungById(
@@ -568,8 +607,9 @@ public class AbfrageService {
      * @param abfrage die bearbeitet werden soll.
      * @throws UserRoleNotAllowedException falls der User keine Berechtigung für die Abfrage hat.
      */
-    public void throwUserRoleNotAllowedExceptionWhenRoleIsAnwenderAndAbfragestatusIsNotErledigt(Abfrage abfrage)
-        throws UserRoleNotAllowedException {
+    public void throwUserRoleNotAllowedExceptionWhenRoleIsAnwenderAndAbfragestatusIsNotErledigt(
+        Abfrage abfrage
+    ) throws UserRoleNotAllowedException {
         throwUserRoleNotAllowedExceptionWhenRoleIsAnwenderAndAbfragestatusIsNotErledigt(abfrage.getStatusAbfrage());
     }
 
@@ -625,7 +665,8 @@ public class AbfrageService {
      * @throws UserRoleNotAllowedException falls der User keine Berechtigung für die Abfrage hat.
      */
     public BauleitplanverfahrenModel wvInBlvUebernehmen(final UUID id)
-        throws EntityNotFoundException, UserRoleNotAllowedException {
+        throws EntityNotFoundException, UserRoleNotAllowedException
+    {
         final var abfrage = this.getById(id);
         if (abfrage.getArtAbfrage() != ArtAbfrage.WEITERES_VERFAHREN) {
             final var message = "Die Art der Abfrage wird nicht unterstützt.";
@@ -648,7 +689,8 @@ public class AbfrageService {
      * @throws UserRoleNotAllowedException falls der User keine Berechtigung für die Abfrage hat.
      */
     public BaugenehmigungsverfahrenModel wvInBgvUebernehmen(final UUID id)
-        throws EntityNotFoundException, UserRoleNotAllowedException {
+        throws EntityNotFoundException, UserRoleNotAllowedException
+    {
         final var abfrage = this.getById(id);
         if (abfrage.getArtAbfrage() != ArtAbfrage.WEITERES_VERFAHREN) {
             final var message = "Die Art der Abfrage wird nicht unterstützt.";
@@ -671,7 +713,8 @@ public class AbfrageService {
      * @throws UserRoleNotAllowedException falls der User keine Berechtigung für die Abfrage hat.
      */
     public BaugenehmigungsverfahrenModel blvInBgvUebernehmen(final UUID id)
-        throws EntityNotFoundException, UserRoleNotAllowedException {
+        throws EntityNotFoundException, UserRoleNotAllowedException
+    {
         final var abfrage = this.getById(id);
         if (abfrage.getArtAbfrage() != ArtAbfrage.BAULEITPLANVERFAHREN) {
             final var message = "Die Art der Abfrage wird nicht unterstützt.";
