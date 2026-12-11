@@ -73,8 +73,9 @@ public class BauvorhabenController {
         }
     )
     @PreAuthorize("hasAuthority(T(de.muenchen.isi.security.AuthoritiesEnum).ISI_BACKEND_READ_BAUVORHABEN.name())")
-    public ResponseEntity<BauvorhabenDto> getBauvorhabenById(@PathVariable @NotNull final UUID id)
-        throws EntityNotFoundException {
+    public ResponseEntity<BauvorhabenDto> getBauvorhabenById(
+        @PathVariable @NotNull final UUID id
+    ) throws EntityNotFoundException {
         final var model = this.bauvorhabenService.getBauvorhabenById(id);
         this.verortungGeometrieService.fillGeometrie(id, model);
         final var dto = this.bauvorhabenApiMapper.model2Dto(model);
@@ -119,7 +120,13 @@ public class BauvorhabenController {
         @RequestBody @Valid @NotNull final BauvorhabenDto bauvorhabenDto,
         @RequestParam(required = false) final UUID abfrageId
     )
-        throws OptimisticLockingException, EntityNotFoundException, EntityIsReferencedException, UserRoleNotAllowedException, ReportingException {
+        throws
+            OptimisticLockingException,
+            EntityNotFoundException,
+            EntityIsReferencedException,
+            UserRoleNotAllowedException,
+            ReportingException
+    {
         var model = this.bauvorhabenApiMapper.dto2Model(bauvorhabenDto);
         model = this.bauvorhabenService.saveBauvorhaben(model, abfrageId);
         this.verortungGeometrieService.fillGeometrie(model.getId(), model);
@@ -169,7 +176,14 @@ public class BauvorhabenController {
     public ResponseEntity<BauvorhabenDto> updateBauvorhaben(
         @RequestBody @Valid @NotNull final BauvorhabenDto bauvorhabenDto
     )
-        throws EntityNotFoundException, OptimisticLockingException, FileHandlingFailedException, EntityIsReferencedException, UserRoleNotAllowedException, ReportingException {
+        throws
+            EntityNotFoundException,
+            OptimisticLockingException,
+            FileHandlingFailedException,
+            EntityIsReferencedException,
+            UserRoleNotAllowedException,
+            ReportingException
+    {
         var model = this.bauvorhabenApiMapper.dto2Model(bauvorhabenDto);
         model = this.bauvorhabenService.updateBauvorhaben(model);
         this.verortungGeometrieService.fillGeometrie(model.getId(), model);
@@ -222,7 +236,16 @@ public class BauvorhabenController {
     public ResponseEntity<BauvorhabenDto> putChangeRelevanteAbfragevariante(
         @RequestParam(value = "abfragevariante-id", defaultValue = "") @NotNull final UUID abfragevarianteId
     )
-        throws EntityNotFoundException, UniqueViolationException, OptimisticLockingException, AbfrageStatusNotAllowedException, BauvorhabenNotReferencedException, EntityIsReferencedException, UserRoleNotAllowedException, ReportingException {
+        throws
+            EntityNotFoundException,
+            UniqueViolationException,
+            OptimisticLockingException,
+            AbfrageStatusNotAllowedException,
+            BauvorhabenNotReferencedException,
+            EntityIsReferencedException,
+            UserRoleNotAllowedException,
+            ReportingException
+    {
         final var bauvorhaben = bauvorhabenService.changeRelevanteAbfragevariante(abfragevarianteId);
         verortungGeometrieService.fillGeometrie(bauvorhaben.getId(), bauvorhaben);
         final var saved = bauvorhabenApiMapper.model2Dto(bauvorhaben);
@@ -249,7 +272,8 @@ public class BauvorhabenController {
     )
     @PreAuthorize("hasAuthority(T(de.muenchen.isi.security.AuthoritiesEnum).ISI_BACKEND_DELETE_BAUVORHABEN.name())")
     public ResponseEntity<Void> deleteBauvorhaben(@PathVariable @NotNull final UUID id)
-        throws EntityNotFoundException, EntityIsReferencedException, ReportingException {
+        throws EntityNotFoundException, EntityIsReferencedException, ReportingException
+    {
         this.bauvorhabenService.deleteBauvorhaben(id);
         return ResponseEntity.noContent().build();
     }

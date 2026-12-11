@@ -450,8 +450,9 @@ public class KommentarController {
     @PreAuthorize(
         "hasAuthority(T(de.muenchen.isi.security.AuthoritiesEnum).ISI_BACKEND_DELETE_KOMMENTAR_BAUVORHABEN.name())"
     )
-    public ResponseEntity<Void> deleteKommentarForBauvorhaben(@PathVariable @NotNull final UUID id)
-        throws EntityNotFoundException {
+    public ResponseEntity<Void> deleteKommentarForBauvorhaben(
+        @PathVariable @NotNull final UUID id
+    ) throws EntityNotFoundException {
         final var kommentar = this.kommentarService.getKommentarEntityById(id);
         // Verify it's a Bauvorhaben comment
         if (kommentar.getBauvorhaben() == null) {
@@ -483,8 +484,9 @@ public class KommentarController {
     @PreAuthorize(
         "hasAuthority(T(de.muenchen.isi.security.AuthoritiesEnum).ISI_BACKEND_DELETE_KOMMENTAR_INFRASTRUKTUREINRICHTUNG.name())"
     )
-    public ResponseEntity<Void> deleteKommentarForInfrastruktureinrichtung(@PathVariable @NotNull final UUID id)
-        throws EntityNotFoundException {
+    public ResponseEntity<Void> deleteKommentarForInfrastruktureinrichtung(
+        @PathVariable @NotNull final UUID id
+    ) throws EntityNotFoundException {
         final var kommentar = this.kommentarService.getKommentarEntityById(id);
         // Überprüfen ob der Kommentar zu einer Infrastruktureinrichtung gehört
         if (kommentar.getInfrastruktureinrichtung() == null) {

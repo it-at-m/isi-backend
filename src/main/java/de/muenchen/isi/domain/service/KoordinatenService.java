@@ -143,8 +143,9 @@ public class KoordinatenService {
      * @return Ein JTS MultiPolygon-Objekt mit der SRID 4326.
      * @throws GeometryOperationFailedException Wenn die Geometrieoperation fehlschlägt oder das MultiPolygon nicht verarbeitet werden kann.
      */
-    public MultiPolygon createMultiPolygon(final MultiPolygonGeometryModel multiPolygonGeometry)
-        throws GeometryOperationFailedException {
+    public MultiPolygon createMultiPolygon(
+        final MultiPolygonGeometryModel multiPolygonGeometry
+    ) throws GeometryOperationFailedException {
         final GeometryJSON jsonGeometry = new GeometryJSON(NUMBER_GEO_JSON_DECIMALS);
         try {
             final String geoJsonMultiPolygon = OBJECT_WRITER.writeValueAsString(multiPolygonGeometry);
@@ -200,8 +201,9 @@ public class KoordinatenService {
      * @return Die Koordinaten des Punktes.
      * @throws GeometryOperationFailedException Wenn die Geometrieoperation fehlschlägt oder das MultiPolygon nicht verarbeitet werden kann.
      */
-    public Wgs84 getMultiPolygonPointOnSurface(final MultiPolygonGeometryModel multiPolygonGeometry)
-        throws GeometryOperationFailedException {
+    public Wgs84 getMultiPolygonPointOnSurface(
+        final MultiPolygonGeometryModel multiPolygonGeometry
+    ) throws GeometryOperationFailedException {
         final Point point = createMultiPolygon(multiPolygonGeometry).getInteriorPoint();
         final Wgs84 wgs84 = new Wgs84();
         wgs84.setLatitude(point.getY());

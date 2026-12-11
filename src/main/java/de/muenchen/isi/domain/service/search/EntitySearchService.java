@@ -87,8 +87,9 @@ public class EntitySearchService {
      * gesetzt sind. Ist mindestens eines der eben genannten Parameterattribute nicht gesetzt, so sind die Suchergebnisse nicht paginiert.
      * @throws EntityNotFoundException falls keine zu durchsuchende Entität im Methodenparameter gewählt ist.
      */
-    public SearchResultsModel searchForEntities(final SearchQueryAndSortingModel searchQueryAndSortingInformation)
-        throws EntityNotFoundException {
+    public SearchResultsModel searchForEntities(
+        final SearchQueryAndSortingModel searchQueryAndSortingInformation
+    ) throws EntityNotFoundException {
         // Ermittlung der suchbaren Entitäten
         final List<Class<? extends BaseEntity>> searchableEntities = searchPreparationService.getSearchableEntities(
             searchQueryAndSortingInformation

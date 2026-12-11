@@ -66,7 +66,8 @@ public class PersonalFilterService {
      * @throws UserRoleNotAllowedException falls der Nutzer nicht authentifiziert ist
      */
     public PersonalFilterResponseModel getByFilterID(final UUID filterId)
-        throws EntityNotFoundException, UserRoleNotAllowedException {
+        throws EntityNotFoundException, UserRoleNotAllowedException
+    {
         return personalFilterDomainMapper.entity2Model(this.getFilter(this.getPersoenlicheFilter(), filterId));
     }
 
@@ -80,7 +81,8 @@ public class PersonalFilterService {
      * @throws UserRoleNotAllowedException falls der Nutzer nicht authentifiziert ist
      */
     public PersonalFilterResponseModel update(final PersonalFilterRequestModel personalFilterRequestModel)
-        throws EntityNotFoundException, OptimisticLockingException, UserRoleNotAllowedException {
+        throws EntityNotFoundException, OptimisticLockingException, UserRoleNotAllowedException
+    {
         final var benutzer = benutzerService.getOrCreateBenutzer(FEHLERMELDUNG_NICHT_AUTHENTIFIZIERT);
         final var filter = this.getFilter(benutzer.getPersoenlicheFilter(), personalFilterRequestModel.getId());
         personalFilterDomainMapper.updateEntityFromModel(personalFilterRequestModel, filter);
@@ -99,7 +101,8 @@ public class PersonalFilterService {
      * @throws MaxCreationsReachedException falls der Nutzer bereits die maximale Anzahl an Filter erstellt hat
      */
     public PersonalFilterResponseModel save(final PersonalFilterRequestModel personalFilterRequestModel)
-        throws OptimisticLockingException, UserRoleNotAllowedException, MaxCreationsReachedException {
+        throws OptimisticLockingException, UserRoleNotAllowedException, MaxCreationsReachedException
+    {
         final var benutzer = benutzerService.getOrCreateBenutzer(FEHLERMELDUNG_NICHT_AUTHENTIFIZIERT);
         if (benutzer.getPersoenlicheFilter() == null) {
             benutzer.setPersoenlicheFilter(new ArrayList<>());
@@ -130,7 +133,8 @@ public class PersonalFilterService {
      * @throws UserRoleNotAllowedException falls der Nutzer nicht authentifiziert ist
      */
     public void delete(final UUID filterId)
-        throws EntityNotFoundException, OptimisticLockingException, UserRoleNotAllowedException {
+        throws EntityNotFoundException, OptimisticLockingException, UserRoleNotAllowedException
+    {
         final var benutzer = benutzerService.getOrCreateBenutzer(FEHLERMELDUNG_NICHT_AUTHENTIFIZIERT);
         final var filter = this.getFilter(benutzer.getPersoenlicheFilter(), filterId);
         benutzer.getPersoenlicheFilter().remove(filter);
@@ -158,8 +162,10 @@ public class PersonalFilterService {
      * @return den gefundenen Filter sofern keine Exception geworfen wurde
      * @throws EntityNotFoundException falls der Nutzer keinen persönlichen Filter mit dieser ID besitzt
      */
-    private PersoenlicherFilter getFilter(final List<PersoenlicherFilter> persoenlicheFilter, final UUID filterId)
-        throws EntityNotFoundException {
+    private PersoenlicherFilter getFilter(
+        final List<PersoenlicherFilter> persoenlicheFilter,
+        final UUID filterId
+    ) throws EntityNotFoundException {
         if (persoenlicheFilter != null) {
             for (final var filter : persoenlicheFilter) {
                 if (Objects.equals(filter.getId(), filterId)) {

@@ -79,8 +79,10 @@ public abstract class AbfrageDomainMapper {
     public abstract Abfrage model2Entity(final AbfrageModel model) throws EntityNotFoundException;
 
     @AfterMapping
-    public void afterMappingModel2Entity(final AbfrageModel model, @MappingTarget final Abfrage entity)
-        throws EntityNotFoundException {
+    public void afterMappingModel2Entity(
+        final AbfrageModel model,
+        @MappingTarget final Abfrage entity
+    ) throws EntityNotFoundException {
         if (ObjectUtils.isNotEmpty(model.getBauvorhaben())) {
             // Es wird nur eine Referenz gesetzt, um nicht den gesamten Objektgraphen der referenzierten Entität zu laden.
             if (!bauvorhabenRepository.existsById(model.getBauvorhaben())) {
