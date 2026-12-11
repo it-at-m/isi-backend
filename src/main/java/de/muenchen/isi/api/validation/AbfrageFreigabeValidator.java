@@ -28,9 +28,9 @@ public class AbfrageFreigabeValidator {
     /**
      * @param abfrage die gespeicherte Abfrage.
      * @throws ConstraintViolationException falls sich die Abfrage im Status {@link StatusAbfrage#ANGELEGT} befindet
-     *                                      und Pflichtangaben fehlen oder ungültig sind.
+     * und Pflichtangaben fehlen oder ungültig sind.
      */
-    public void validate(final AbfrageModel abfrage) {
+    public void validate(final AbfrageModel abfrage) throws ConstraintViolationException {
         if (abfrage.getStatusAbfrage() != StatusAbfrage.ANGELEGT) {
             // Die Prüfung des Status erfolgt bei der Statusänderung.
             return;

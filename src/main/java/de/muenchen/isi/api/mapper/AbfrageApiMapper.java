@@ -58,6 +58,9 @@ public interface AbfrageApiMapper {
 
     @AfterMapping
     default void afterMappingModel2Dto(final AbfrageModel model, @MappingTarget final AbfrageDto dto) {
+        if (model == null || dto == null) {
+            return;
+        }
         if (ArtAbfrage.BAULEITPLANVERFAHREN.equals(model.getArtAbfrage())) {
             final var bauleitplanverfahren = (BauleitplanverfahrenModel) model;
             dto.setDisplayName(bauleitplanverfahren.getDisplayName());

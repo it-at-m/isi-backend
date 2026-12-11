@@ -146,6 +146,17 @@ class AbfrageAngelegtEntwurfValidationTest {
     }
 
     @Test
+    void bearbeitungsfristMinIsValidForEntwurfAndInvalidForFreigabe() {
+        final var entwurf = createEntwurf();
+        entwurf.setFristBearbeitung(LocalDate.MIN);
+        assertThat(propertyPaths(validator.validate(entwurf)), is(empty()));
+        assertThat(
+            propertyPaths(validator.validate(entwurf, Default.class, Vollstaendig.class)),
+            hasItem("fristBearbeitung")
+        );
+    }
+
+    @Test
     void entwurfMitUnvollstaendigerAbfragevarianteIsInvalidForFreigabe() {
         final var entwurf = createEntwurf();
         entwurf.getAbfragevariantenBauleitplanverfahren().add(createAbfragevarianteEntwurf());
