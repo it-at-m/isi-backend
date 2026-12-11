@@ -61,8 +61,9 @@ public abstract class InfrastruktureinrichtungDomainMapper {
     @SubclassMapping(source = KinderkrippeModel.class, target = Kinderkrippe.class)
     @SubclassMapping(source = MittelschuleModel.class, target = Mittelschule.class)
     @SubclassMapping(source = NachbarschaftstreffModel.class, target = Nachbarschaftstreff.class)
-    public abstract Infrastruktureinrichtung model2Entity(final InfrastruktureinrichtungModel model)
-        throws EntityNotFoundException;
+    public abstract Infrastruktureinrichtung model2Entity(
+        final InfrastruktureinrichtungModel model
+    ) throws EntityNotFoundException;
 
     @AfterMapping
     void model2EntityAfterMapping(

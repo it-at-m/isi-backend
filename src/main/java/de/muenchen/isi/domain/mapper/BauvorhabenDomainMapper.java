@@ -31,8 +31,10 @@ public abstract class BauvorhabenDomainMapper {
     public abstract Bauvorhaben model2Entity(final BauvorhabenModel bauvorhabenModel) throws EntityNotFoundException;
 
     @AfterMapping
-    public void afterMappingModel2Entity(final BauvorhabenModel model, @MappingTarget final Bauvorhaben entity)
-        throws EntityNotFoundException {
+    public void afterMappingModel2Entity(
+        final BauvorhabenModel model,
+        @MappingTarget final Bauvorhaben entity
+    ) throws EntityNotFoundException {
         if (ObjectUtils.isNotEmpty(model.getRelevanteAbfragevariante())) {
             // Es wird nur eine Referenz gesetzt, um nicht den gesamten Objektgraphen der referenzierten Entität zu laden.
             if (!abfragevarianteRepository.existsById(model.getRelevanteAbfragevariante())) {

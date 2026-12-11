@@ -88,8 +88,9 @@ public class KommentarService {
      * @return den Kommentar.
      * @throws EntityNotFoundException falls kein Kommentar mit der ID existiert.
      */
-    public KommentarInfrastruktureinrichtungModel getKommentarForInfrastruktureinrichtungById(final UUID id)
-        throws EntityNotFoundException {
+    public KommentarInfrastruktureinrichtungModel getKommentarForInfrastruktureinrichtungById(
+        final UUID id
+    ) throws EntityNotFoundException {
         return kommentarInfrastruktureinrichtungMapper.entity2Model(this.getKommentarById(id));
     }
 
@@ -122,7 +123,8 @@ public class KommentarService {
      * @throws OptimisticLockingException falls der Kommentar in einer neueren Version gespeichert ist.
      */
     public KommentarBauvorhabenModel saveKommentarForBauvorhaben(final KommentarBauvorhabenModel kommentar)
-        throws OptimisticLockingException, EntityNotFoundException {
+        throws OptimisticLockingException, EntityNotFoundException
+    {
         final var isNew = kommentar.getId() == null;
         var entity = kommentarBauvorhabenMapper.model2Entity(kommentar);
         final var savedEntity = this.saveKommentar(entity);
@@ -172,7 +174,8 @@ public class KommentarService {
      * @throws OptimisticLockingException falls der Kommentar in einer neueren Version gespeichert ist.
      */
     public KommentarBauvorhabenModel updateKommentarForBauvorhaben(final KommentarBauvorhabenModel kommentar)
-        throws EntityNotFoundException, OptimisticLockingException, FileHandlingFailedException {
+        throws EntityNotFoundException, OptimisticLockingException, FileHandlingFailedException
+    {
         final var orignalKommentar = this.getKommentarForBauvorhabenById(kommentar.getId());
         dokumentService.deleteDokumenteFromOriginalDokumentenListWhichAreMissingInParameterAdaptedDokumentenListe(
             kommentar.getDokumente(),

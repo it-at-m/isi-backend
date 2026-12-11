@@ -64,7 +64,8 @@ public class MimeTypeService {
      * @throws MimeTypeNotAllowedException       falls der Mime-Type der referenzierten Datei nicht zulässig ist
      */
     public MimeTypeInformationModel extractMediaTypeInformationForAllowedMediaType(final FilepathModel filepath)
-        throws FileHandlingFailedException, MimeTypeExtractionFailedException, MimeTypeNotAllowedException {
+        throws FileHandlingFailedException, MimeTypeExtractionFailedException, MimeTypeNotAllowedException
+    {
         final MimeTypeInformationModel mimeTypeInformationModel = this.extractMediaTypeInformation(filepath);
         if (!this.allowedMimeTypes.contains(mimeTypeInformationModel.getType())) {
             this.deleteFile(filepath);
@@ -94,7 +95,8 @@ public class MimeTypeService {
      * @throws MimeTypeExtractionFailedException falls die Mime-Type-Ermittlung fehlgeschlagen ist
      */
     protected MimeTypeInformationModel extractMediaTypeInformation(final FilepathModel filepath)
-        throws FileHandlingFailedException, MimeTypeExtractionFailedException {
+        throws FileHandlingFailedException, MimeTypeExtractionFailedException
+    {
         final var fileInputStream = this.getInputStream(filepath);
         return this.extractMediaTypeInformationOfFileAndCloseStream(fileInputStream);
     }
@@ -121,8 +123,9 @@ public class MimeTypeService {
         }
     }
 
-    protected MimeTypeInformationModel extractMediaTypeInformationOfFileAndCloseStream(final InputStream file)
-        throws MimeTypeExtractionFailedException {
+    protected MimeTypeInformationModel extractMediaTypeInformationOfFileAndCloseStream(
+        final InputStream file
+    ) throws MimeTypeExtractionFailedException {
         try (
             final InputStream fileInputStream = file;
             final TikaInputStream tikaInputStream = TikaInputStream.get(fileInputStream)

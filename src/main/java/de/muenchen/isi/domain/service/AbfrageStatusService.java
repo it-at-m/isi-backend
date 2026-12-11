@@ -136,7 +136,12 @@ public class AbfrageStatusService {
      * @throws UserRoleNotAllowedException      falls der User keine Berechtigung für die Abfrage hat.
      */
     public void freigabeAbfrage(final UUID id, String anmerkung)
-        throws EntityNotFoundException, AbfrageStatusNotAllowedException, StringLengthExceededException, UserRoleNotAllowedException {
+        throws
+            EntityNotFoundException,
+            AbfrageStatusNotAllowedException,
+            StringLengthExceededException,
+            UserRoleNotAllowedException
+    {
         this.changeStatus(id, anmerkung, StatusAbfrageEvents.FREIGABE);
     }
 
@@ -152,7 +157,12 @@ public class AbfrageStatusService {
      * @throws UserRoleNotAllowedException      falls der User keine Berechtigung für die Abfrage hat.
      */
     public void inBearbeitungSetzenAbfrage(final UUID id, String anmerkung)
-        throws EntityNotFoundException, AbfrageStatusNotAllowedException, StringLengthExceededException, UserRoleNotAllowedException {
+        throws
+            EntityNotFoundException,
+            AbfrageStatusNotAllowedException,
+            StringLengthExceededException,
+            UserRoleNotAllowedException
+    {
         this.changeStatus(
             id,
             anmerkung,
@@ -199,7 +209,12 @@ public class AbfrageStatusService {
      * @throws UserRoleNotAllowedException      falls der User keine Berechtigung für die Abfrage hat.
      */
     public void abbrechenAbfrage(final UUID id, String anmerkung)
-        throws EntityNotFoundException, AbfrageStatusNotAllowedException, StringLengthExceededException, UserRoleNotAllowedException {
+        throws
+            EntityNotFoundException,
+            AbfrageStatusNotAllowedException,
+            StringLengthExceededException,
+            UserRoleNotAllowedException
+    {
         this.changeStatus(id, anmerkung, StatusAbfrageEvents.ABBRECHEN);
     }
 
@@ -214,7 +229,12 @@ public class AbfrageStatusService {
      * @throws UserRoleNotAllowedException      falls der User keine Berechtigung für die Abfrage hat.
      */
     public void zurueckAnAbfrageerstellungAbfrage(final UUID id, String anmerkung)
-        throws EntityNotFoundException, AbfrageStatusNotAllowedException, StringLengthExceededException, UserRoleNotAllowedException {
+        throws
+            EntityNotFoundException,
+            AbfrageStatusNotAllowedException,
+            StringLengthExceededException,
+            UserRoleNotAllowedException
+    {
         this.changeStatus(id, anmerkung, StatusAbfrageEvents.ZURUECK_AN_ABFRAGEERSTELLUNG);
     }
 
@@ -229,7 +249,12 @@ public class AbfrageStatusService {
      * @throws UserRoleNotAllowedException      falls der User keine Berechtigung für die Abfrage hat.
      */
     public void zurueckAnSachbearbeitungAbfrage(final UUID id, String anmerkung)
-        throws EntityNotFoundException, AbfrageStatusNotAllowedException, StringLengthExceededException, UserRoleNotAllowedException {
+        throws
+            EntityNotFoundException,
+            AbfrageStatusNotAllowedException,
+            StringLengthExceededException,
+            UserRoleNotAllowedException
+    {
         this.changeStatus(id, anmerkung, StatusAbfrageEvents.ZURUECK_AN_SACHBEARBEITUNG);
     }
 
@@ -244,7 +269,12 @@ public class AbfrageStatusService {
      * @throws UserRoleNotAllowedException      falls der User keine Berechtigung für die Abfrage hat.
      */
     public void erledigtOhneFachreferat(final UUID id, String anmerkung)
-        throws EntityNotFoundException, AbfrageStatusNotAllowedException, StringLengthExceededException, UserRoleNotAllowedException {
+        throws
+            EntityNotFoundException,
+            AbfrageStatusNotAllowedException,
+            StringLengthExceededException,
+            UserRoleNotAllowedException
+    {
         this.changeStatus(id, anmerkung, StatusAbfrageEvents.KEINE_BEARBEITUNG_NOETIG);
     }
 
@@ -259,7 +289,12 @@ public class AbfrageStatusService {
      * @throws UserRoleNotAllowedException      falls der User keine Berechtigung für die Abfrage hat.
      */
     public void verschickenDerStellungnahme(final UUID id, String anmerkung)
-        throws EntityNotFoundException, AbfrageStatusNotAllowedException, StringLengthExceededException, UserRoleNotAllowedException {
+        throws
+            EntityNotFoundException,
+            AbfrageStatusNotAllowedException,
+            StringLengthExceededException,
+            UserRoleNotAllowedException
+    {
         this.changeStatus(id, anmerkung, StatusAbfrageEvents.VERSCHICKEN_DER_STELLUNGNAHME);
     }
 
@@ -274,7 +309,12 @@ public class AbfrageStatusService {
      * @throws UserRoleNotAllowedException      falls der User keine Berechtigung für die Abfrage hat.
      */
     public void bedarfsmeldungErfolgt(final UUID id, String anmerkung)
-        throws EntityNotFoundException, AbfrageStatusNotAllowedException, StringLengthExceededException, UserRoleNotAllowedException {
+        throws
+            EntityNotFoundException,
+            AbfrageStatusNotAllowedException,
+            StringLengthExceededException,
+            UserRoleNotAllowedException
+    {
         this.changeStatus(id, anmerkung, StatusAbfrageEvents.BEDARFSMELDUNG_ERFOLGTE);
     }
 
@@ -289,7 +329,12 @@ public class AbfrageStatusService {
      * @throws UserRoleNotAllowedException      falls der User keine Berechtigung für die Abfrage hat.
      */
     public void erledigtMitFachreferat(final UUID id, String anmerkung)
-        throws EntityNotFoundException, AbfrageStatusNotAllowedException, StringLengthExceededException, UserRoleNotAllowedException {
+        throws
+            EntityNotFoundException,
+            AbfrageStatusNotAllowedException,
+            StringLengthExceededException,
+            UserRoleNotAllowedException
+    {
         this.changeStatus(id, anmerkung, StatusAbfrageEvents.SPEICHERN_VON_SOZIALINFRASTRUKTUR_VERSORGUNG);
     }
 
@@ -305,7 +350,12 @@ public class AbfrageStatusService {
      * @throws UserRoleNotAllowedException      falls der User keine Berechtigung für die Abfrage hat.
      */
     public void erneuteBearbeitungSachbearbeitung(final UUID id, String anmerkung)
-        throws EntityNotFoundException, AbfrageStatusNotAllowedException, StringLengthExceededException, UserRoleNotAllowedException {
+        throws
+            EntityNotFoundException,
+            AbfrageStatusNotAllowedException,
+            StringLengthExceededException,
+            UserRoleNotAllowedException
+    {
         this.changeStatus(id, anmerkung, StatusAbfrageEvents.ERNEUTE_BEARBEITUNG);
     }
 
@@ -321,7 +371,12 @@ public class AbfrageStatusService {
      * @throws UserRoleNotAllowedException      falls der User keine Berechtigung für die Abfrage hat.
      */
     private void changeStatus(final UUID id, final String anmerkung, final StatusAbfrageEvents event)
-        throws EntityNotFoundException, AbfrageStatusNotAllowedException, StringLengthExceededException, UserRoleNotAllowedException {
+        throws
+            EntityNotFoundException,
+            AbfrageStatusNotAllowedException,
+            StringLengthExceededException,
+            UserRoleNotAllowedException
+    {
         this.changeStatus(id, anmerkung, event, abfrage -> {});
     }
 
@@ -336,7 +391,12 @@ public class AbfrageStatusService {
         final StatusAbfrageEvents event,
         final Consumer<AbfrageModel> additionalChanges
     )
-        throws EntityNotFoundException, AbfrageStatusNotAllowedException, StringLengthExceededException, UserRoleNotAllowedException {
+        throws
+            EntityNotFoundException,
+            AbfrageStatusNotAllowedException,
+            StringLengthExceededException,
+            UserRoleNotAllowedException
+    {
         final var abfrage = this.abfrageService.getById(id);
         this.throwStringLengthExceededExceptionWhenAnmerkungExceedsLength(abfrage, anmerkung);
         additionalChanges.accept(abfrage);
@@ -462,7 +522,8 @@ public class AbfrageStatusService {
      * @throws UserRoleNotAllowedException falls der User keine Berechtigung für die Abfrage hat.
      */
     public List<TransitionModel> getStatusAbfrageEventsBasedOnStateAndAuthorities(final UUID id)
-        throws EntityNotFoundException, UserRoleNotAllowedException {
+        throws EntityNotFoundException, UserRoleNotAllowedException
+    {
         final Set<StatusAbfrageEvents> eventsForAuthorities = getStatusAbfrageEventsForAuthorities(
             authenticationUtils.getUserAuthorities()
         );
