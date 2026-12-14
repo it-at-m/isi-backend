@@ -4,8 +4,11 @@
  */
 package de.muenchen.isi.domain.model.infrastruktureinrichtung;
 
+import de.muenchen.isi.domain.model.common.PlatzverteilungEintragModel;
 import de.muenchen.isi.infrastructure.entity.enums.lookup.ArtGsNachmittagBetreuung;
 import de.muenchen.isi.infrastructure.entity.enums.lookup.Einrichtungstraeger;
+import java.util.ArrayList;
+import java.util.List;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.ToString;
@@ -26,4 +29,6 @@ public class GsNachmittagBetreuungModel extends InfrastruktureinrichtungModel {
     private Integer wohnungsnaheHortPlaetze;
 
     private Einrichtungstraeger einrichtungstraeger;
+
+    private List<PlatzverteilungEintragModel> verteilungGrundschulsprengel = new ArrayList<>();
 }

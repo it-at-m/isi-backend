@@ -5,6 +5,7 @@ import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.doNothing;
 import static org.mockito.Mockito.doThrow;
 import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
@@ -17,6 +18,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import com.fasterxml.jackson.databind.ObjectMapper;
 import de.muenchen.isi.TestConstants;
 import de.muenchen.isi.api.advice.RestExceptionHandler;
+import de.muenchen.isi.api.dto.common.PlatzverteilungEintragDto;
 import de.muenchen.isi.api.dto.infrastruktureinrichtung.GrundschuleDto;
 import de.muenchen.isi.api.dto.infrastruktureinrichtung.HausFuerKinderDto;
 import de.muenchen.isi.api.dto.infrastruktureinrichtung.InfrastruktureinrichtungDto;
@@ -41,6 +43,7 @@ import de.muenchen.isi.infrastructure.entity.enums.lookup.UncertainBoolean;
 import de.muenchen.isi.infrastructure.repository.InfrastruktureinrichtungRepository;
 import de.muenchen.isi.security.AuthenticationUtils;
 import io.micrometer.tracing.Tracer;
+import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 import org.junit.jupiter.api.Assertions;
@@ -234,6 +237,34 @@ class InfrastruktureinrichtungControllerTest {
                     () -> "Expected InvalidTypeException but was: " + result.getResolvedException()
                 )
             );
+    }
+
+    @Test
+    void createInfrastruktureinrichtung_whenPlatzverteilungUngueltig_shouldReturnBadRequest() throws Exception {
+        final var request = new KinderkrippeDto();
+        request.setSobonRelevant(UncertainBoolean.FALSE);
+        request.setInfrastruktureinrichtungTyp(InfrastruktureinrichtungTyp.KINDERKRIPPE);
+        request.setNameEinrichtung("Kinderkrippe");
+        request.setStatus(StatusInfrastruktureinrichtung.BESTAND);
+        request.setAnlassPlanung(AnlassPlanung.UNSPECIFIED);
+        request.setEinrichtungstraeger(Einrichtungstraeger.UNSPECIFIED);
+        final var eintrag1 = new PlatzverteilungEintragDto();
+        eintrag1.setPlanungsbereich("21_45");
+        eintrag1.setAnteil(60);
+        final var eintrag2 = new PlatzverteilungEintragDto();
+        eintrag2.setPlanungsbereich("22_15");
+        eintrag2.setAnteil(30);
+        request.setVerteilungKitaplanungsbereiche(List.of(eintrag1, eintrag2));
+
+        this.mockMvc
+            .perform(
+                post("/infrastruktureinrichtung")
+                    .contentType(MediaType.APPLICATION_JSON)
+                    .content(this.objectMapper.writeValueAsString(request))
+            )
+            .andExpect(status().isBadRequest());
+
+        verifyNoInteractions(this.infrastruktureinrichtungService);
     }
 
     @Test
