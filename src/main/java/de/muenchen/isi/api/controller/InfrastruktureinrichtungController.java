@@ -454,7 +454,8 @@ public class InfrastruktureinrichtungController {
         var valid = switch (rolle) {
             case Rolle.BEDARFSMELDUNG_KITA_SCHULE_FLAECHE -> typ == InfrastruktureinrichtungTyp.KINDERKRIPPE ||
                 typ == InfrastruktureinrichtungTyp.KINDERGARTEN ||
-                typ == InfrastruktureinrichtungTyp.HAUS_FUER_KINDER;
+                typ == InfrastruktureinrichtungTyp.HAUS_FUER_KINDER ||
+                typ == InfrastruktureinrichtungTyp.HORT;
             case Rolle.BEDARFSMELDUNG_SOZ -> typ == InfrastruktureinrichtungTyp.NACHBARSCHAFTSTREFF;
             default -> true;
         };

@@ -1,0 +1,82 @@
+/*
+ * Copyright (c): it@M - Dienstleister für Informations- und Telekommunikationstechnik
+ * der Landeshauptstadt München, 2026
+ */
+package de.muenchen.isi.infrastructure.entity.infrastruktureinrichtung;
+
+import de.muenchen.isi.infrastructure.entity.enums.lookup.Einrichtungstraeger;
+import de.muenchen.isi.infrastructure.entity.enums.lookup.InfrastruktureinrichtungTyp;
+import de.muenchen.isi.infrastructure.entity.enums.lookup.UncertainBoolean;
+import jakarta.persistence.Column;
+import jakarta.persistence.DiscriminatorValue;
+import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
+import lombok.Data;
+import lombok.EqualsAndHashCode;
+import lombok.ToString;
+import org.hibernate.search.mapper.pojo.mapping.definition.annotation.GenericField;
+import org.hibernate.search.mapper.pojo.mapping.definition.annotation.Indexed;
+
+@Entity
+@DiscriminatorValue(InfrastruktureinrichtungTyp.Values.HORT)
+@Data
+@ToString(callSuper = true)
+@EqualsAndHashCode(callSuper = true)
+@Indexed
+public class Hort extends Infrastruktureinrichtung {
+
+    @Enumerated(EnumType.STRING)
+    @Column
+    private Einrichtungstraeger einrichtungstraeger;
+
+    @Column
+    private Integer fertigstellungsmonat; // MM
+
+    @GenericField(name = "sobon_relevant_filter")
+    @Enumerated(EnumType.STRING)
+    @Column(columnDefinition = "varchar(255) not null")
+    private UncertainBoolean sobonRelevant;
+
+    @GenericField(name = "muenchner_kitafoerderung_filter")
+    @Column
+    private Boolean muenchnerKitafoerderung;
+
+    @GenericField(name = "regionalhort")
+    @Column
+    private Boolean regionalhort;
+
+    @GenericField(name = "integrationseinrichtung")
+    @Column
+    private Boolean integrationseinrichtung;
+
+    @Column
+    private String nameTraeger;
+
+    @Column(name = "hortplaetze_nach_be")
+    private Integer hortplaetzeNachBE;
+
+    @Column
+    private Integer belegungHortplaetze;
+
+    @Column
+    private Integer ueberregionaleHortplaetze;
+
+    @Column
+    private Integer sollBelegungHortKePlus;
+
+    @Column
+    private Integer sollBelegungHort;
+
+    @Column
+    private Integer integrationsplaetzeHortKePlus;
+
+    @Column
+    private Integer integrationsplaetzeHort;
+
+    @Column
+    private Integer belegungIntegrationsplaetzeHort;
+
+    @Column(name = "link_ke_plus")
+    private String linkKePlus;
+}

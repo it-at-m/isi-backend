@@ -22,7 +22,8 @@ public enum InfrastruktureinrichtungTyp implements ILookup {
     HAUS_FUER_KINDER("Haus für Kinder"),
     GRUNDSCHULE("Grundschule"),
     MITTELSCHULE("Mittelschule"),
-    NACHBARSCHAFTSTREFF("Nachbarschaftstreff");
+    NACHBARSCHAFTSTREFF("Nachbarschaftstreff"),
+    HORT("Hort");
 
     @Getter
     private final String bezeichnung;
@@ -47,5 +48,7 @@ public enum InfrastruktureinrichtungTyp implements ILookup {
         public static final String MITTELSCHULE = "MITTELSCHULE";
 
         public static final String NACHBARSCHAFTSTREFF = "NACHBARSCHAFTSTREFF";
+
+        public static final String HORT = "HORT";
     }
 }

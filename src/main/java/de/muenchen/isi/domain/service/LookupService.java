@@ -60,8 +60,8 @@ public class LookupService {
         model.setAnlassPlanung(this.getAnlassPlanung());
         model.setEinrichtungstraeger(this.getEinrichtungstraegerList());
         model.setEinrichtungstraegerSchulen(this.getEinrichtungstraegerSchuleList());
-        model.setEinrichtungstraegerKinderkrippeKindergartenHausFuerKinder(
-            this.getEinrichtungstraegerKinderkrippeKindergartenHausFuerKinder()
+        model.setEinrichtungstraegerKinderkrippeKindergartenHausFuerKinderHort(
+            this.getEinrichtungstraegerKinderkrippeKindergartenHausFuerKinderHort()
         );
         model.setInfrastruktureinrichtungArt(this.getInfrastruktureinrichtungArtList());
         model.setInfrastruktureinrichtungTyp(this.getInfrastruktureinrichtungTypList());
@@ -257,9 +257,9 @@ public class LookupService {
         return new LookupListModel(list);
     }
 
-    private LookupListModel getEinrichtungstraegerKinderkrippeKindergartenHausFuerKinder() {
+    private LookupListModel getEinrichtungstraegerKinderkrippeKindergartenHausFuerKinderHort() {
         final List<LookupEntryModel> list =
-            Einrichtungstraeger.getEinrichtungstraegerKinderkrippeKindergartenHausFuerKinder()
+            Einrichtungstraeger.getEinrichtungstraegerKinderkrippeKindergartenHausFuerKinderHort()
                 .stream()
                 .map(item -> new LookupEntryModel(item.toString(), item.getBezeichnung()))
                 .collect(Collectors.toList());

@@ -5,6 +5,7 @@ BEGIN;
 --
 CREATE TABLE isidbuser.hort (
     id                                  character varying(36) NOT NULL,
+    fertigstellungsmonat                integer,
     sobon_relevant                      varchar(255) NOT NULL DEFAULT 'UNSPECIFIED',
     einrichtungstraeger                 varchar(255) NOT NULL DEFAULT 'UNSPECIFIED',
     muenchner_kitafoerderung            boolean,
@@ -13,7 +14,7 @@ CREATE TABLE isidbuser.hort (
     name_traeger                        varchar(255),
     link_ke_plus                        varchar(8000),
     hortplaetze_nach_be                 integer,
-    belegung_hort                       integer,
+    belegung_hortplaetze                integer,
     ueberregionale_hortplaetze          integer,
     soll_belegung_hort_ke_plus          integer,
     soll_belegung_hort                  integer,
