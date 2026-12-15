@@ -30,6 +30,9 @@ public class HausFuerKinder extends Infrastruktureinrichtung {
     @Column
     private Einrichtungstraeger einrichtungstraeger;
 
+    @Column
+    private Integer fertigstellungsmonat; // MM
+
     @GenericField(name = "sobon_relevant_filter")
     @Enumerated(EnumType.STRING)
     @Column(columnDefinition = "varchar(255) not null")

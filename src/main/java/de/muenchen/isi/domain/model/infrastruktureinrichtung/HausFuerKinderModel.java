@@ -17,6 +17,8 @@ public class HausFuerKinderModel extends InfrastruktureinrichtungModel {
 
     private Einrichtungstraeger einrichtungstraeger;
 
+    private Integer fertigstellungsmonat; // MM
+
     private UncertainBoolean sobonRelevant;
 
     private Boolean muenchnerKitafoerderung;

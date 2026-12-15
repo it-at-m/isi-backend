@@ -6,6 +6,8 @@ package de.muenchen.isi.api.dto.infrastruktureinrichtung;
 
 import de.muenchen.isi.infrastructure.entity.enums.lookup.Einrichtungstraeger;
 import de.muenchen.isi.infrastructure.entity.enums.lookup.UncertainBoolean;
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotNull;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
@@ -17,6 +19,10 @@ import lombok.ToString;
 public class KindergartenDto extends InfrastruktureinrichtungDto {
 
     private Einrichtungstraeger einrichtungstraeger;
+
+    @Min(1)
+    @Max(12)
+    private Integer fertigstellungsmonat; // MM
 
     @NotNull
     private UncertainBoolean sobonRelevant;
