@@ -1,6 +1,12 @@
 BEGIN;
 
 --
+-- Kindergarten
+--
+ALTER TABLE IF EXISTS isidbuser.kindergarten
+    ADD COLUMN fertigstellungsmonat integer;
+
+--
 -- Haus für Kinder
 --
 ALTER TABLE IF EXISTS isidbuser.haus_fuer_kinder
@@ -14,6 +20,7 @@ ALTER TABLE IF EXISTS isidbuser.haus_fuer_kinder
     DROP COLUMN IF EXISTS wohnungsnahe_kinderkrippe_plaetze,
     DROP COLUMN IF EXISTS wohnungsnahe_kindergarten_plaetze,
 
+    ADD COLUMN fertigstellungsmonat integer,
     ADD COLUMN IF NOT EXISTS sobon_relevant varchar(255) NOT NULL DEFAULT 'UNSPECIFIED',
     ADD COLUMN IF NOT EXISTS muenchner_kitafoerderung boolean,
     ADD COLUMN IF NOT EXISTS mini_kita boolean,
