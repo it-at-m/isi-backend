@@ -8,7 +8,6 @@ import de.muenchen.isi.domain.exception.EntityNotFoundException;
 import de.muenchen.isi.domain.exception.InvalidTypeException;
 import de.muenchen.isi.domain.exception.OptimisticLockingException;
 import de.muenchen.isi.domain.exception.ReportingException;
-import de.muenchen.isi.domain.service.BauvorhabenService;
 import de.muenchen.isi.domain.service.InfrastruktureinrichtungService;
 import de.muenchen.isi.infrastructure.entity.enums.lookup.InfrastruktureinrichtungTyp;
 import de.muenchen.isi.infrastructure.repository.InfrastruktureinrichtungRepository;
@@ -44,8 +43,6 @@ import org.springframework.web.bind.annotation.RestController;
 public class InfrastruktureinrichtungController {
 
     private final InfrastruktureinrichtungService infrastruktureinrichtungService;
-
-    private final BauvorhabenService bauvorhabenService;
 
     private final InfrastruktureinrichtungApiMapper infrastruktureinrichtungApiMapper;
 
