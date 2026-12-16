@@ -112,16 +112,16 @@ public class HausFuerKinder extends Infrastruktureinrichtung {
     private Integer hortplaetzeNachBE;
 
     @Column
-    private Integer belegungHort;
+    private Integer belegungHortplaetze;
 
     @Column
     private Integer ueberregionaleHortplaetze;
 
     @Column
-    private Integer sollBelegungHortKePlus;
+    private Integer sollBelegungHortplaetzeKePlus;
 
     @Column
-    private Integer sollBelegungHort;
+    private Integer sollBelegungHortplaetze;
 
     @Column
     private Integer integrationsplaetzeHortKePlus;

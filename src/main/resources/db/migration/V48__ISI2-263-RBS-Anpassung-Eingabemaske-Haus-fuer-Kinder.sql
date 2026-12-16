@@ -49,10 +49,10 @@ ALTER TABLE IF EXISTS isidbuser.haus_fuer_kinder
     ADD COLUMN IF NOT EXISTS belegung_integrationsplaetze_kindergarten integer,
 
     ADD COLUMN IF NOT EXISTS hortplaetze_nach_be integer,
-    ADD COLUMN IF NOT EXISTS belegung_hort integer,
+    ADD COLUMN IF NOT EXISTS belegung_hortplaetze integer,
     ADD COLUMN IF NOT EXISTS ueberregionale_hortplaetze integer,
-    ADD COLUMN IF NOT EXISTS soll_belegung_hort_ke_plus integer,
-    ADD COLUMN IF NOT EXISTS soll_belegung_hort integer,
+    ADD COLUMN IF NOT EXISTS soll_belegung_hortplaetze_ke_plus integer,
+    ADD COLUMN IF NOT EXISTS soll_belegung_hortplaetze integer,
     ADD COLUMN IF NOT EXISTS integrationsplaetze_hort_ke_plus integer,
     ADD COLUMN IF NOT EXISTS integrationsplaetze_hort integer,
     ADD COLUMN IF NOT EXISTS belegung_integrationsplaetze_hort integer;
