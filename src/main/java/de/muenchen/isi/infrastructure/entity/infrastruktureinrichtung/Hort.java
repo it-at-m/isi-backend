@@ -53,6 +53,9 @@ public class Hort extends Infrastruktureinrichtung {
     @Column
     private String nameTraeger;
 
+    @Column(name = "gesamtplaetze_nach_be")
+    private Integer gesamtplaetzeNachBE;
+
     @Column(name = "hortplaetze_nach_be")
     private Integer hortplaetzeNachBE;
 
@@ -63,10 +66,10 @@ public class Hort extends Infrastruktureinrichtung {
     private Integer ueberregionaleHortplaetze;
 
     @Column
-    private Integer sollBelegungHortKePlus;
+    private Integer sollBelegungHortplaetzeKePlus;
 
     @Column
-    private Integer sollBelegungHort;
+    private Integer sollBelegungHortplaetze;
 
     @Column
     private Integer integrationsplaetzeHortKePlus;

@@ -35,15 +35,17 @@ public class HortDto extends InfrastruktureinrichtungDto {
 
     private String nameTraeger;
 
+    private Integer gesamtplaetzeNachBE;
+
     private Integer hortplaetzeNachBE;
 
     private Integer belegungHortplaetze;
 
     private Integer ueberregionaleHortplaetze;
 
-    private Integer sollBelegungHortKePlus;
+    private Integer sollBelegungHortplaetzeKePlus;
 
-    private Integer sollBelegungHort;
+    private Integer sollBelegungHortplaetze;
 
     private Integer integrationsplaetzeHortKePlus;
 
