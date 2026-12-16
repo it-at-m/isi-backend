@@ -69,11 +69,11 @@ public class HausFuerKinderModel extends InfrastruktureinrichtungModel {
 
     private Integer ueberregionaleHortplaetze;
 
-    private Integer belegungHort;
+    private Integer belegungHortplaetze;
 
-    private Integer sollBelegungHortKePlus;
+    private Integer sollBelegungHortplaetzeKePlus;
 
-    private Integer sollBelegungHort;
+    private Integer sollBelegungHortplaetze;
 
     private Integer integrationsplaetzeHortKePlus;
 
