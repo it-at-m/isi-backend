@@ -7,10 +7,12 @@ import de.muenchen.isi.api.validation.HasAllowedNumberOfDocuments;
 import de.muenchen.isi.api.validation.NotUnspecified;
 import de.muenchen.isi.api.validation.Start42VerfahrenValid;
 import de.muenchen.isi.api.validation.VerfahrensstandBauleitplanverfahrenValid;
+import de.muenchen.isi.api.validation.Vollstaendig;
 import de.muenchen.isi.infrastructure.entity.enums.lookup.SobonVerfahrensgrundsaetzeJahr;
 import de.muenchen.isi.infrastructure.entity.enums.lookup.UncertainBoolean;
 import de.muenchen.isi.infrastructure.entity.enums.lookup.Verfahrensstand;
 import jakarta.validation.Valid;
+import jakarta.validation.constraints.Future;
 import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
@@ -23,7 +25,7 @@ import lombok.ToString;
 @Data
 @ToString(callSuper = true)
 @EqualsAndHashCode(callSuper = true)
-@Start42VerfahrenValid
+@Start42VerfahrenValid(groups = Vollstaendig.class)
 public class BauleitplanverfahrenAngelegtDto extends AbfrageAngelegtDto {
 
     @Size(max = 255, message = "Es sind maximal {max} Zeichen erlaubt")
@@ -36,7 +38,7 @@ public class BauleitplanverfahrenAngelegtDto extends AbfrageAngelegtDto {
     private SobonVerfahrensgrundsaetzeJahr sobonJahr;
 
     @NotNull
-    @NotUnspecified
+    @NotUnspecified(groups = Vollstaendig.class)
     @VerfahrensstandBauleitplanverfahrenValid
     private Verfahrensstand verfahrensstand;
 
@@ -53,6 +55,7 @@ public class BauleitplanverfahrenAngelegtDto extends AbfrageAngelegtDto {
     private List<@Valid DokumentDto> dokumente;
 
     @NotNull
+    @Future(groups = Vollstaendig.class, message = "Die Bearbeitungsfrist muss in der Zukunft liegen.")
     private LocalDate fristBearbeitung;
 
     @NotNull
@@ -63,7 +66,7 @@ public class BauleitplanverfahrenAngelegtDto extends AbfrageAngelegtDto {
     @NotNull
     private Boolean start42VerfahrenDatumUnbekannt;
 
-    @NotEmpty
-    @Size(min = 1, max = 5)
+    @NotEmpty(groups = Vollstaendig.class)
+    @Size(max = 5)
     private List<@Valid @NotNull AbfragevarianteBauleitplanverfahrenAngelegtDto> abfragevariantenBauleitplanverfahren;
 }
