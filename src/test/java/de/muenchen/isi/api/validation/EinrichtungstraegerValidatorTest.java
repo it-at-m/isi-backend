@@ -6,6 +6,7 @@ import static org.hamcrest.Matchers.is;
 import de.muenchen.isi.api.dto.infrastruktureinrichtung.GrundschuleDto;
 import de.muenchen.isi.api.dto.infrastruktureinrichtung.GsNachmittagBetreuungDto;
 import de.muenchen.isi.api.dto.infrastruktureinrichtung.HausFuerKinderDto;
+import de.muenchen.isi.api.dto.infrastruktureinrichtung.HortDto;
 import de.muenchen.isi.api.dto.infrastruktureinrichtung.KindergartenDto;
 import de.muenchen.isi.api.dto.infrastruktureinrichtung.KinderkrippeDto;
 import de.muenchen.isi.api.dto.infrastruktureinrichtung.MittelschuleDto;
@@ -85,6 +86,32 @@ public class EinrichtungstraegerValidatorTest {
 
         value.setEinrichtungstraeger(Einrichtungstraeger.PRIVATE_TRAEGERSCHAFT);
         assertThat(this.validator.isValid(value, null), is(false));
+    }
+
+    @Test
+    void isValidHort() {
+        final HortDto value = new HortDto();
+
+        assertThat(this.validator.isValid(null, null), is(false));
+        assertThat(this.validator.isValid(value, null), is(true));
+
+        value.setStatus(StatusInfrastruktureinrichtung.BESTAND);
+        assertThat(this.validator.isValid(value, null), is(true));
+
+        value.setEinrichtungstraeger(Einrichtungstraeger.STAEDTISCHE_EINRICHTUNG);
+        assertThat(this.validator.isValid(value, null), is(true));
+
+        value.setEinrichtungstraeger(Einrichtungstraeger.UNSPECIFIED);
+        assertThat(this.validator.isValid(value, null), is(true));
+
+        value.setEinrichtungstraeger(Einrichtungstraeger.KIRCHLICHE_TRAEGERSCHAFT);
+        assertThat(this.validator.isValid(value, null), is(false));
+
+        value.setEinrichtungstraeger(Einrichtungstraeger.PRIVATE_TRAEGERSCHAFT);
+        assertThat(this.validator.isValid(value, null), is(false));
+
+        value.setEinrichtungstraeger(Einrichtungstraeger.ELTERN_KIND_INITIATIVE);
+        assertThat(this.validator.isValid(value, null), is(true));
     }
 
     @Test
