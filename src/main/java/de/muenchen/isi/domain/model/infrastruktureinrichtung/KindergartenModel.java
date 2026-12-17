@@ -4,8 +4,11 @@
  */
 package de.muenchen.isi.domain.model.infrastruktureinrichtung;
 
+import de.muenchen.isi.domain.model.common.PlatzverteilungEintragModel;
 import de.muenchen.isi.infrastructure.entity.enums.lookup.Einrichtungstraeger;
 import de.muenchen.isi.infrastructure.entity.enums.lookup.UncertainBoolean;
+import java.util.ArrayList;
+import java.util.List;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.ToString;
@@ -48,4 +51,6 @@ public class KindergartenModel extends InfrastruktureinrichtungModel {
     private Integer belegungIntegrationsplaetzeKindergarten;
 
     private String linkKePlus;
+
+    private List<PlatzverteilungEintragModel> verteilungKitaplanungsbereiche = new ArrayList<>();
 }
