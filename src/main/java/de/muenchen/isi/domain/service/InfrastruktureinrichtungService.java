@@ -113,8 +113,7 @@ public class InfrastruktureinrichtungService {
      * @throws EntityIsReferencedException falls ein {@link BauvorhabenModel} in der Infrastruktureinrichtung referenziert wird.
      */
     public void deleteInfrastruktureinrichtungById(final UUID id)
-        throws EntityNotFoundException, EntityIsReferencedException
-    {
+        throws EntityNotFoundException, EntityIsReferencedException {
         final var infrastruktureinrichtung = this.getInfrastruktureinrichtungById(id);
         this.throwEntityIsReferencedExceptionWhenInfrastruktureinrichtungIsReferencingBauvorhaben(
             infrastruktureinrichtung

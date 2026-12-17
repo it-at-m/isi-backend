@@ -239,14 +239,13 @@ class SearchNurEigeneInfrastruktureinrichtungenIntegrationTest {
     private static List<String> getNamen(final List<SearchResultModel> suchergebnisse) {
         return suchergebnisse
             .stream()
-            .map(
-                suchergebnis ->
-                    switch (suchergebnis) {
-                        case AbfrageSearchResultModel abfrage -> abfrage.getName();
-                        case BauvorhabenSearchResultModel bauvorhaben -> bauvorhaben.getNameVorhaben();
-                        case InfrastruktureinrichtungSearchResultModel einrichtung -> einrichtung.getNameEinrichtung();
-                        default -> throw new IllegalStateException("Unerwartetes Suchergebnis " + suchergebnis);
-                    }
+            .map(suchergebnis ->
+                switch (suchergebnis) {
+                    case AbfrageSearchResultModel abfrage -> abfrage.getName();
+                    case BauvorhabenSearchResultModel bauvorhaben -> bauvorhaben.getNameVorhaben();
+                    case InfrastruktureinrichtungSearchResultModel einrichtung -> einrichtung.getNameEinrichtung();
+                    default -> throw new IllegalStateException("Unerwartetes Suchergebnis " + suchergebnis);
+                }
             )
             .toList();
     }

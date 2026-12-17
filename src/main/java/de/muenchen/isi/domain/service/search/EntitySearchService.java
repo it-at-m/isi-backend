@@ -93,9 +93,8 @@ public class EntitySearchService {
      * gesetzt sind. Ist mindestens eines der eben genannten Parameterattribute nicht gesetzt, so sind die Suchergebnisse nicht paginiert.
      * @throws EntityNotFoundException falls keine zu durchsuchende Entität im Methodenparameter gewählt ist.
      */
-    public SearchResultsModel searchForEntities(
-        final SearchQueryAndSortingModel searchQueryAndSortingInformation
-    ) throws EntityNotFoundException {
+    public SearchResultsModel searchForEntities(final SearchQueryAndSortingModel searchQueryAndSortingInformation)
+        throws EntityNotFoundException {
         // Ermittlung der suchbaren Entitäten
         final List<Class<? extends BaseEntity>> searchableEntities = searchPreparationService.getSearchableEntities(
             searchQueryAndSortingInformation
@@ -287,13 +286,15 @@ public class EntitySearchService {
         final HashMap<String, List<?>> filterAttributeMap,
         final List<Class<? extends BaseEntity>> searchableEntities
     ) {
-        filterAttributeMap.keySet().removeIf(fieldPath -> {
-            final boolean fieldKnown = this.isFieldKnownInSearchScope(fieldPath, searchableEntities);
-            if (!fieldKnown) {
-                log.debug("Der Filter {} ist fuer den gewaehlten Suchscope nicht anwendbar.", fieldPath);
-            }
-            return !fieldKnown;
-        });
+        filterAttributeMap
+            .keySet()
+            .removeIf(fieldPath -> {
+                final boolean fieldKnown = this.isFieldKnownInSearchScope(fieldPath, searchableEntities);
+                if (!fieldKnown) {
+                    log.debug("Der Filter {} ist fuer den gewaehlten Suchscope nicht anwendbar.", fieldPath);
+                }
+                return !fieldKnown;
+            });
     }
 
     /**
@@ -332,13 +333,15 @@ public class EntitySearchService {
         filterAttributeMap.forEach((keyAttribute, valueList) -> {
             if (CollectionUtils.isNotEmpty(valueList)) {
                 root.add(
-                    function.bool().filter(b -> {
-                        var theBool = b.bool();
-                        for (final var value : valueList) {
-                            theBool.should(function.match().field(keyAttribute).matching(value));
-                        }
-                        return theBool;
-                    })
+                    function
+                        .bool()
+                        .filter(b -> {
+                            var theBool = b.bool();
+                            for (final var value : valueList) {
+                                theBool.should(function.match().field(keyAttribute).matching(value));
+                            }
+                            return theBool;
+                        })
                 );
             }
         });
@@ -386,23 +389,27 @@ public class EntitySearchService {
     ) {
         final var email = authenticationUtils.getEmail().toLowerCase(Locale.ROOT);
         root.add(
-            function.bool().filter(b -> {
-                var theBool = b.bool();
-                theBool.should(function.match().field(BaseEntity.INDEX_FIELD_BEARBEITER_EMAIL).matching(email));
-                theBool.should(function.not(function.exists().field(INDEX_FIELD_STATUS_INFRASTRUKTUREINRICHTUNG)));
-                return theBool;
-            })
+            function
+                .bool()
+                .filter(b -> {
+                    var theBool = b.bool();
+                    theBool.should(function.match().field(BaseEntity.INDEX_FIELD_BEARBEITER_EMAIL).matching(email));
+                    theBool.should(function.not(function.exists().field(INDEX_FIELD_STATUS_INFRASTRUKTUREINRICHTUNG)));
+                    return theBool;
+                })
         );
         if (CollectionUtils.isNotEmpty(filterStatusAbfrage)) {
             root.add(
-                function.bool().filter(b -> {
-                    var theBool = b.bool();
-                    for (final var status : filterStatusAbfrage) {
-                        theBool.should(function.match().field(INDEX_FIELD_STATUS_ABFRAGE).matching(status));
-                    }
-                    theBool.should(function.exists().field(INDEX_FIELD_STATUS_INFRASTRUKTUREINRICHTUNG));
-                    return theBool;
-                })
+                function
+                    .bool()
+                    .filter(b -> {
+                        var theBool = b.bool();
+                        for (final var status : filterStatusAbfrage) {
+                            theBool.should(function.match().field(INDEX_FIELD_STATUS_ABFRAGE).matching(status));
+                        }
+                        theBool.should(function.exists().field(INDEX_FIELD_STATUS_INFRASTRUKTUREINRICHTUNG));
+                        return theBool;
+                    })
             );
         }
     }
@@ -432,14 +439,16 @@ public class EntitySearchService {
             this.isFieldKnownInSearchScope(INDEX_FIELD_STATUS_ABFRAGE, searchableEntities)
         ) {
             root.add(
-                function.bool().filter(b -> {
-                    var theBool = b.bool();
-                    for (final var status : STATUS_ABFRAGE_FUER_ANWENDER) {
-                        theBool.should(function.match().field(INDEX_FIELD_STATUS_ABFRAGE).matching(status));
-                    }
-                    theBool.should(function.not(function.exists().field(INDEX_FIELD_STATUS_ABFRAGE)));
-                    return theBool;
-                })
+                function
+                    .bool()
+                    .filter(b -> {
+                        var theBool = b.bool();
+                        for (final var status : STATUS_ABFRAGE_FUER_ANWENDER) {
+                            theBool.should(function.match().field(INDEX_FIELD_STATUS_ABFRAGE).matching(status));
+                        }
+                        theBool.should(function.not(function.exists().field(INDEX_FIELD_STATUS_ABFRAGE)));
+                        return theBool;
+                    })
             );
         }
     }
@@ -463,71 +472,73 @@ public class EntitySearchService {
             ObjectUtils.isNotEmpty(searchQueryAndSortingInformation.getFilterRealisierungsbeginnBis())
         ) {
             root.add(
-                function.bool().must(b -> {
-                    var theBool = b.bool();
+                function
+                    .bool()
+                    .must(b -> {
+                        var theBool = b.bool();
 
-                    if (BooleanUtils.isTrue(searchQueryAndSortingInformation.getSelectBauleitplanverfahren())) {
-                        theBool.should(
-                            function
-                                .range()
-                                .field("abfragevariantenBauleitplanverfahren.realisierungVon")
-                                .between(
-                                    searchQueryAndSortingInformation.getFilterRealisierungsbeginnVon(),
-                                    searchQueryAndSortingInformation.getFilterRealisierungsbeginnBis()
-                                )
-                        );
-                        theBool.should(
-                            function
-                                .range()
-                                .field("abfragevariantenSachbearbeitungBauleitplanverfahren.realisierungVon")
-                                .between(
-                                    searchQueryAndSortingInformation.getFilterRealisierungsbeginnVon(),
-                                    searchQueryAndSortingInformation.getFilterRealisierungsbeginnBis()
-                                )
-                        );
-                    }
-                    if (BooleanUtils.isTrue(searchQueryAndSortingInformation.getSelectBaugenehmigungsverfahren())) {
-                        theBool.should(
-                            function
-                                .range()
-                                .field("abfragevariantenBaugenehmigungsverfahren.realisierungVon")
-                                .between(
-                                    searchQueryAndSortingInformation.getFilterRealisierungsbeginnVon(),
-                                    searchQueryAndSortingInformation.getFilterRealisierungsbeginnBis()
-                                )
-                        );
-                        theBool.should(
-                            function
-                                .range()
-                                .field("abfragevariantenSachbearbeitungBaugenehmigungsverfahren.realisierungVon")
-                                .between(
-                                    searchQueryAndSortingInformation.getFilterRealisierungsbeginnVon(),
-                                    searchQueryAndSortingInformation.getFilterRealisierungsbeginnBis()
-                                )
-                        );
-                    }
-                    if (BooleanUtils.isTrue(searchQueryAndSortingInformation.getSelectWeiteresVerfahren())) {
-                        theBool.should(
-                            function
-                                .range()
-                                .field("abfragevariantenWeiteresVerfahren.realisierungVon")
-                                .between(
-                                    searchQueryAndSortingInformation.getFilterRealisierungsbeginnVon(),
-                                    searchQueryAndSortingInformation.getFilterRealisierungsbeginnBis()
-                                )
-                        );
-                        theBool.should(
-                            function
-                                .range()
-                                .field("abfragevariantenSachbearbeitungWeiteresVerfahren.realisierungVon")
-                                .between(
-                                    searchQueryAndSortingInformation.getFilterRealisierungsbeginnVon(),
-                                    searchQueryAndSortingInformation.getFilterRealisierungsbeginnBis()
-                                )
-                        );
-                    }
-                    return theBool;
-                })
+                        if (BooleanUtils.isTrue(searchQueryAndSortingInformation.getSelectBauleitplanverfahren())) {
+                            theBool.should(
+                                function
+                                    .range()
+                                    .field("abfragevariantenBauleitplanverfahren.realisierungVon")
+                                    .between(
+                                        searchQueryAndSortingInformation.getFilterRealisierungsbeginnVon(),
+                                        searchQueryAndSortingInformation.getFilterRealisierungsbeginnBis()
+                                    )
+                            );
+                            theBool.should(
+                                function
+                                    .range()
+                                    .field("abfragevariantenSachbearbeitungBauleitplanverfahren.realisierungVon")
+                                    .between(
+                                        searchQueryAndSortingInformation.getFilterRealisierungsbeginnVon(),
+                                        searchQueryAndSortingInformation.getFilterRealisierungsbeginnBis()
+                                    )
+                            );
+                        }
+                        if (BooleanUtils.isTrue(searchQueryAndSortingInformation.getSelectBaugenehmigungsverfahren())) {
+                            theBool.should(
+                                function
+                                    .range()
+                                    .field("abfragevariantenBaugenehmigungsverfahren.realisierungVon")
+                                    .between(
+                                        searchQueryAndSortingInformation.getFilterRealisierungsbeginnVon(),
+                                        searchQueryAndSortingInformation.getFilterRealisierungsbeginnBis()
+                                    )
+                            );
+                            theBool.should(
+                                function
+                                    .range()
+                                    .field("abfragevariantenSachbearbeitungBaugenehmigungsverfahren.realisierungVon")
+                                    .between(
+                                        searchQueryAndSortingInformation.getFilterRealisierungsbeginnVon(),
+                                        searchQueryAndSortingInformation.getFilterRealisierungsbeginnBis()
+                                    )
+                            );
+                        }
+                        if (BooleanUtils.isTrue(searchQueryAndSortingInformation.getSelectWeiteresVerfahren())) {
+                            theBool.should(
+                                function
+                                    .range()
+                                    .field("abfragevariantenWeiteresVerfahren.realisierungVon")
+                                    .between(
+                                        searchQueryAndSortingInformation.getFilterRealisierungsbeginnVon(),
+                                        searchQueryAndSortingInformation.getFilterRealisierungsbeginnBis()
+                                    )
+                            );
+                            theBool.should(
+                                function
+                                    .range()
+                                    .field("abfragevariantenSachbearbeitungWeiteresVerfahren.realisierungVon")
+                                    .between(
+                                        searchQueryAndSortingInformation.getFilterRealisierungsbeginnVon(),
+                                        searchQueryAndSortingInformation.getFilterRealisierungsbeginnBis()
+                                    )
+                            );
+                        }
+                        return theBool;
+                    })
             );
         }
     }
@@ -551,70 +562,72 @@ public class EntitySearchService {
             ObjectUtils.isNotEmpty(searchQueryAndSortingInformation.getFilterWeGesamtBis())
         ) {
             root.add(
-                function.bool().must(b -> {
-                    var theBool = b.bool();
-                    if (BooleanUtils.isTrue(searchQueryAndSortingInformation.getSelectBauleitplanverfahren())) {
-                        theBool.should(
-                            function
-                                .range()
-                                .field("abfragevariantenBauleitplanverfahren.weGesamt")
-                                .between(
-                                    searchQueryAndSortingInformation.getFilterWeGesamtVon(),
-                                    searchQueryAndSortingInformation.getFilterWeGesamtBis()
-                                )
-                        );
-                        theBool.should(
-                            function
-                                .range()
-                                .field("abfragevariantenSachbearbeitungBauleitplanverfahren.weGesamt")
-                                .between(
-                                    searchQueryAndSortingInformation.getFilterWeGesamtVon(),
-                                    searchQueryAndSortingInformation.getFilterWeGesamtBis()
-                                )
-                        );
-                    }
-                    if (BooleanUtils.isTrue(searchQueryAndSortingInformation.getSelectBaugenehmigungsverfahren())) {
-                        theBool.should(
-                            function
-                                .range()
-                                .field("abfragevariantenBaugenehmigungsverfahren.weGesamt")
-                                .between(
-                                    searchQueryAndSortingInformation.getFilterWeGesamtVon(),
-                                    searchQueryAndSortingInformation.getFilterWeGesamtBis()
-                                )
-                        );
-                        theBool.should(
-                            function
-                                .range()
-                                .field("abfragevariantenSachbearbeitungBaugenehmigungsverfahren.weGesamt")
-                                .between(
-                                    searchQueryAndSortingInformation.getFilterWeGesamtVon(),
-                                    searchQueryAndSortingInformation.getFilterWeGesamtBis()
-                                )
-                        );
-                    }
-                    if (BooleanUtils.isTrue(searchQueryAndSortingInformation.getSelectWeiteresVerfahren())) {
-                        theBool.should(
-                            function
-                                .range()
-                                .field("abfragevariantenWeiteresVerfahren.weGesamt")
-                                .between(
-                                    searchQueryAndSortingInformation.getFilterWeGesamtVon(),
-                                    searchQueryAndSortingInformation.getFilterWeGesamtBis()
-                                )
-                        );
-                        theBool.should(
-                            function
-                                .range()
-                                .field("abfragevariantenSachbearbeitungWeiteresVerfahren.weGesamt")
-                                .between(
-                                    searchQueryAndSortingInformation.getFilterWeGesamtVon(),
-                                    searchQueryAndSortingInformation.getFilterWeGesamtBis()
-                                )
-                        );
-                    }
-                    return theBool;
-                })
+                function
+                    .bool()
+                    .must(b -> {
+                        var theBool = b.bool();
+                        if (BooleanUtils.isTrue(searchQueryAndSortingInformation.getSelectBauleitplanverfahren())) {
+                            theBool.should(
+                                function
+                                    .range()
+                                    .field("abfragevariantenBauleitplanverfahren.weGesamt")
+                                    .between(
+                                        searchQueryAndSortingInformation.getFilterWeGesamtVon(),
+                                        searchQueryAndSortingInformation.getFilterWeGesamtBis()
+                                    )
+                            );
+                            theBool.should(
+                                function
+                                    .range()
+                                    .field("abfragevariantenSachbearbeitungBauleitplanverfahren.weGesamt")
+                                    .between(
+                                        searchQueryAndSortingInformation.getFilterWeGesamtVon(),
+                                        searchQueryAndSortingInformation.getFilterWeGesamtBis()
+                                    )
+                            );
+                        }
+                        if (BooleanUtils.isTrue(searchQueryAndSortingInformation.getSelectBaugenehmigungsverfahren())) {
+                            theBool.should(
+                                function
+                                    .range()
+                                    .field("abfragevariantenBaugenehmigungsverfahren.weGesamt")
+                                    .between(
+                                        searchQueryAndSortingInformation.getFilterWeGesamtVon(),
+                                        searchQueryAndSortingInformation.getFilterWeGesamtBis()
+                                    )
+                            );
+                            theBool.should(
+                                function
+                                    .range()
+                                    .field("abfragevariantenSachbearbeitungBaugenehmigungsverfahren.weGesamt")
+                                    .between(
+                                        searchQueryAndSortingInformation.getFilterWeGesamtVon(),
+                                        searchQueryAndSortingInformation.getFilterWeGesamtBis()
+                                    )
+                            );
+                        }
+                        if (BooleanUtils.isTrue(searchQueryAndSortingInformation.getSelectWeiteresVerfahren())) {
+                            theBool.should(
+                                function
+                                    .range()
+                                    .field("abfragevariantenWeiteresVerfahren.weGesamt")
+                                    .between(
+                                        searchQueryAndSortingInformation.getFilterWeGesamtVon(),
+                                        searchQueryAndSortingInformation.getFilterWeGesamtBis()
+                                    )
+                            );
+                            theBool.should(
+                                function
+                                    .range()
+                                    .field("abfragevariantenSachbearbeitungWeiteresVerfahren.weGesamt")
+                                    .between(
+                                        searchQueryAndSortingInformation.getFilterWeGesamtVon(),
+                                        searchQueryAndSortingInformation.getFilterWeGesamtBis()
+                                    )
+                            );
+                        }
+                        return theBool;
+                    })
             );
         }
     }
@@ -638,70 +651,72 @@ public class EntitySearchService {
             ObjectUtils.isNotEmpty(searchQueryAndSortingInformation.getFilterGfWohnenGeplantBis())
         ) {
             root.add(
-                function.bool().must(b -> {
-                    var theBool = b.bool();
-                    if (BooleanUtils.isTrue(searchQueryAndSortingInformation.getSelectBauleitplanverfahren())) {
-                        theBool.should(
-                            function
-                                .range()
-                                .field("abfragevariantenBauleitplanverfahren.gfWohnenGesamt")
-                                .between(
-                                    searchQueryAndSortingInformation.getFilterGfWohnenGeplantVon(),
-                                    searchQueryAndSortingInformation.getFilterGfWohnenGeplantBis()
-                                )
-                        );
-                        theBool.should(
-                            function
-                                .range()
-                                .field("abfragevariantenSachbearbeitungBauleitplanverfahren.gfWohnenGesamt")
-                                .between(
-                                    searchQueryAndSortingInformation.getFilterGfWohnenGeplantVon(),
-                                    searchQueryAndSortingInformation.getFilterGfWohnenGeplantBis()
-                                )
-                        );
-                    }
-                    if (BooleanUtils.isTrue(searchQueryAndSortingInformation.getSelectBaugenehmigungsverfahren())) {
-                        theBool.should(
-                            function
-                                .range()
-                                .field("abfragevariantenBaugenehmigungsverfahren.gfWohnenGesamt")
-                                .between(
-                                    searchQueryAndSortingInformation.getFilterGfWohnenGeplantVon(),
-                                    searchQueryAndSortingInformation.getFilterGfWohnenGeplantBis()
-                                )
-                        );
-                        theBool.should(
-                            function
-                                .range()
-                                .field("abfragevariantenSachbearbeitungBaugenehmigungsverfahren.gfWohnenGesamt")
-                                .between(
-                                    searchQueryAndSortingInformation.getFilterGfWohnenGeplantVon(),
-                                    searchQueryAndSortingInformation.getFilterGfWohnenGeplantBis()
-                                )
-                        );
-                    }
-                    if (BooleanUtils.isTrue(searchQueryAndSortingInformation.getSelectWeiteresVerfahren())) {
-                        theBool.should(
-                            function
-                                .range()
-                                .field("abfragevariantenWeiteresVerfahren.gfWohnenGesamt")
-                                .between(
-                                    searchQueryAndSortingInformation.getFilterGfWohnenGeplantVon(),
-                                    searchQueryAndSortingInformation.getFilterGfWohnenGeplantBis()
-                                )
-                        );
-                        theBool.should(
-                            function
-                                .range()
-                                .field("abfragevariantenSachbearbeitungWeiteresVerfahren.gfWohnenGesamt")
-                                .between(
-                                    searchQueryAndSortingInformation.getFilterGfWohnenGeplantVon(),
-                                    searchQueryAndSortingInformation.getFilterGfWohnenGeplantBis()
-                                )
-                        );
-                    }
-                    return theBool;
-                })
+                function
+                    .bool()
+                    .must(b -> {
+                        var theBool = b.bool();
+                        if (BooleanUtils.isTrue(searchQueryAndSortingInformation.getSelectBauleitplanverfahren())) {
+                            theBool.should(
+                                function
+                                    .range()
+                                    .field("abfragevariantenBauleitplanverfahren.gfWohnenGesamt")
+                                    .between(
+                                        searchQueryAndSortingInformation.getFilterGfWohnenGeplantVon(),
+                                        searchQueryAndSortingInformation.getFilterGfWohnenGeplantBis()
+                                    )
+                            );
+                            theBool.should(
+                                function
+                                    .range()
+                                    .field("abfragevariantenSachbearbeitungBauleitplanverfahren.gfWohnenGesamt")
+                                    .between(
+                                        searchQueryAndSortingInformation.getFilterGfWohnenGeplantVon(),
+                                        searchQueryAndSortingInformation.getFilterGfWohnenGeplantBis()
+                                    )
+                            );
+                        }
+                        if (BooleanUtils.isTrue(searchQueryAndSortingInformation.getSelectBaugenehmigungsverfahren())) {
+                            theBool.should(
+                                function
+                                    .range()
+                                    .field("abfragevariantenBaugenehmigungsverfahren.gfWohnenGesamt")
+                                    .between(
+                                        searchQueryAndSortingInformation.getFilterGfWohnenGeplantVon(),
+                                        searchQueryAndSortingInformation.getFilterGfWohnenGeplantBis()
+                                    )
+                            );
+                            theBool.should(
+                                function
+                                    .range()
+                                    .field("abfragevariantenSachbearbeitungBaugenehmigungsverfahren.gfWohnenGesamt")
+                                    .between(
+                                        searchQueryAndSortingInformation.getFilterGfWohnenGeplantVon(),
+                                        searchQueryAndSortingInformation.getFilterGfWohnenGeplantBis()
+                                    )
+                            );
+                        }
+                        if (BooleanUtils.isTrue(searchQueryAndSortingInformation.getSelectWeiteresVerfahren())) {
+                            theBool.should(
+                                function
+                                    .range()
+                                    .field("abfragevariantenWeiteresVerfahren.gfWohnenGesamt")
+                                    .between(
+                                        searchQueryAndSortingInformation.getFilterGfWohnenGeplantVon(),
+                                        searchQueryAndSortingInformation.getFilterGfWohnenGeplantBis()
+                                    )
+                            );
+                            theBool.should(
+                                function
+                                    .range()
+                                    .field("abfragevariantenSachbearbeitungWeiteresVerfahren.gfWohnenGesamt")
+                                    .between(
+                                        searchQueryAndSortingInformation.getFilterGfWohnenGeplantVon(),
+                                        searchQueryAndSortingInformation.getFilterGfWohnenGeplantBis()
+                                    )
+                            );
+                        }
+                        return theBool;
+                    })
             );
         }
     }

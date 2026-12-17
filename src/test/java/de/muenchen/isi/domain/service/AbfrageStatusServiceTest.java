@@ -106,22 +106,12 @@ class AbfrageStatusServiceTest {
     @Transactional
     @MockCustomUser
     void statusChangeDoesNotLoadGeometrie()
-        throws
-            UniqueViolationException,
-            OptimisticLockingException,
-            StringLengthExceededException,
-            EntityNotFoundException,
-            AbfrageStatusNotAllowedException,
-            CalculationException,
-            ReportingException,
-            UserRoleNotAllowedException
-    {
+        throws UniqueViolationException, OptimisticLockingException, StringLengthExceededException, EntityNotFoundException, AbfrageStatusNotAllowedException, CalculationException, ReportingException, UserRoleNotAllowedException {
         final var uuid = this.abfrageService.save(TestData.createBauleitplanverfahrenModel()).getId();
         assertThat(this.verortungGeometrieRepository.existsById(uuid), is(true));
         this.entityManager.flush();
         this.entityManager.clear();
-        final var statistics = this.entityManager
-            .getEntityManagerFactory()
+        final var statistics = this.entityManager.getEntityManagerFactory()
             .unwrap(SessionFactory.class)
             .getStatistics();
         statistics.setStatisticsEnabled(true);
@@ -141,31 +131,13 @@ class AbfrageStatusServiceTest {
     @Transactional
     @MockCustomUser
     void freigabeInfrasturkturabfrageVonAngelegt()
-        throws
-            UniqueViolationException,
-            OptimisticLockingException,
-            StringLengthExceededException,
-            EntityNotFoundException,
-            AbfrageStatusNotAllowedException,
-            CalculationException,
-            ReportingException,
-            UserRoleNotAllowedException
-    {
+        throws UniqueViolationException, OptimisticLockingException, StringLengthExceededException, EntityNotFoundException, AbfrageStatusNotAllowedException, CalculationException, ReportingException, UserRoleNotAllowedException {
         this.freigabeInfrasturkturabfrageVonAngelegt(TestData.createBauleitplanverfahrenModel());
         this.freigabeInfrasturkturabfrageVonAngelegt(TestData.createBaugenehmigungsverfahrenModel());
     }
 
     void freigabeInfrasturkturabfrageVonAngelegt(final AbfrageModel abfrageToTest)
-        throws
-            EntityNotFoundException,
-            AbfrageStatusNotAllowedException,
-            UniqueViolationException,
-            OptimisticLockingException,
-            StringLengthExceededException,
-            CalculationException,
-            ReportingException,
-            UserRoleNotAllowedException
-    {
+        throws EntityNotFoundException, AbfrageStatusNotAllowedException, UniqueViolationException, OptimisticLockingException, StringLengthExceededException, CalculationException, ReportingException, UserRoleNotAllowedException {
         final var anmerkung = "";
         AbfrageModel abfrage = abfrageToTest;
         abfrage = this.abfrageService.save(abfrage);
@@ -242,31 +214,13 @@ class AbfrageStatusServiceTest {
     @Transactional
     @MockCustomUser
     void abbrechenAbfrageVonUebermitteltZurBearbeitung()
-        throws
-            UniqueViolationException,
-            OptimisticLockingException,
-            StringLengthExceededException,
-            EntityNotFoundException,
-            AbfrageStatusNotAllowedException,
-            CalculationException,
-            ReportingException,
-            UserRoleNotAllowedException
-    {
+        throws UniqueViolationException, OptimisticLockingException, StringLengthExceededException, EntityNotFoundException, AbfrageStatusNotAllowedException, CalculationException, ReportingException, UserRoleNotAllowedException {
         this.abbrechenAbfrageVonUebermitteltZurBearbeitung(TestData.createBauleitplanverfahrenModel());
         this.abbrechenAbfrageVonUebermitteltZurBearbeitung(TestData.createBaugenehmigungsverfahrenModel());
     }
 
     void abbrechenAbfrageVonUebermitteltZurBearbeitung(final AbfrageModel abfrageToTest)
-        throws
-            EntityNotFoundException,
-            AbfrageStatusNotAllowedException,
-            UniqueViolationException,
-            OptimisticLockingException,
-            StringLengthExceededException,
-            CalculationException,
-            ReportingException,
-            UserRoleNotAllowedException
-    {
+        throws EntityNotFoundException, AbfrageStatusNotAllowedException, UniqueViolationException, OptimisticLockingException, StringLengthExceededException, CalculationException, ReportingException, UserRoleNotAllowedException {
         final var anmerkung = "";
         AbfrageModel abfrage = abfrageToTest;
         abfrage = this.abfrageService.save(abfrage);
@@ -311,31 +265,13 @@ class AbfrageStatusServiceTest {
     @Transactional
     @MockCustomUser
     void inBearbeitungSetztVonUebermitteltZurBearbeitung()
-        throws
-            UniqueViolationException,
-            OptimisticLockingException,
-            StringLengthExceededException,
-            EntityNotFoundException,
-            AbfrageStatusNotAllowedException,
-            CalculationException,
-            ReportingException,
-            UserRoleNotAllowedException
-    {
+        throws UniqueViolationException, OptimisticLockingException, StringLengthExceededException, EntityNotFoundException, AbfrageStatusNotAllowedException, CalculationException, ReportingException, UserRoleNotAllowedException {
         this.inBearbeitungSetztVonUebermitteltZurBearbeitung(TestData.createBauleitplanverfahrenModel());
         this.inBearbeitungSetztVonUebermitteltZurBearbeitung(TestData.createBaugenehmigungsverfahrenModel());
     }
 
     void inBearbeitungSetztVonUebermitteltZurBearbeitung(final AbfrageModel abfrageToTest)
-        throws
-            EntityNotFoundException,
-            AbfrageStatusNotAllowedException,
-            UniqueViolationException,
-            OptimisticLockingException,
-            StringLengthExceededException,
-            CalculationException,
-            ReportingException,
-            UserRoleNotAllowedException
-    {
+        throws EntityNotFoundException, AbfrageStatusNotAllowedException, UniqueViolationException, OptimisticLockingException, StringLengthExceededException, CalculationException, ReportingException, UserRoleNotAllowedException {
         final var anmerkung = "";
         AbfrageModel abfrage = abfrageToTest;
         abfrage = this.abfrageService.save(abfrage);
@@ -380,16 +316,7 @@ class AbfrageStatusServiceTest {
     @Transactional
     @MockCustomUser
     void inBearbeitungSetzenSetztBauratenmethodikVorbelegungAnhandStart42VerfahrenFuerBauleitplanverfahren()
-        throws
-            UniqueViolationException,
-            OptimisticLockingException,
-            StringLengthExceededException,
-            EntityNotFoundException,
-            AbfrageStatusNotAllowedException,
-            CalculationException,
-            ReportingException,
-            UserRoleNotAllowedException
-    {
+        throws UniqueViolationException, OptimisticLockingException, StringLengthExceededException, EntityNotFoundException, AbfrageStatusNotAllowedException, CalculationException, ReportingException, UserRoleNotAllowedException {
         // Datum vor dem Stichtag 07/2026 -> alte Bauratenmethodik
         BauleitplanverfahrenModel bauleitplanverfahren = TestData.createBauleitplanverfahrenModel();
         bauleitplanverfahren.setStart42Verfahren(LocalDate.of(2026, 3, 1));
@@ -461,31 +388,13 @@ class AbfrageStatusServiceTest {
     @Transactional
     @MockCustomUser
     void abbrechenAbfrageVonStartBearbeitung()
-        throws
-            UniqueViolationException,
-            OptimisticLockingException,
-            StringLengthExceededException,
-            EntityNotFoundException,
-            AbfrageStatusNotAllowedException,
-            CalculationException,
-            ReportingException,
-            UserRoleNotAllowedException
-    {
+        throws UniqueViolationException, OptimisticLockingException, StringLengthExceededException, EntityNotFoundException, AbfrageStatusNotAllowedException, CalculationException, ReportingException, UserRoleNotAllowedException {
         this.abbrechenAbfrageVonStartBearbeitung(TestData.createBauleitplanverfahrenModel());
         this.abbrechenAbfrageVonStartBearbeitung(TestData.createBaugenehmigungsverfahrenModel());
     }
 
     void abbrechenAbfrageVonStartBearbeitung(final AbfrageModel abfrageToTest)
-        throws
-            EntityNotFoundException,
-            AbfrageStatusNotAllowedException,
-            UniqueViolationException,
-            OptimisticLockingException,
-            StringLengthExceededException,
-            CalculationException,
-            ReportingException,
-            UserRoleNotAllowedException
-    {
+        throws EntityNotFoundException, AbfrageStatusNotAllowedException, UniqueViolationException, OptimisticLockingException, StringLengthExceededException, CalculationException, ReportingException, UserRoleNotAllowedException {
         final var anmerkung = "";
         AbfrageModel abfrage = abfrageToTest;
         abfrage = this.abfrageService.save(abfrage);
@@ -530,31 +439,13 @@ class AbfrageStatusServiceTest {
     @Transactional
     @MockCustomUser
     void abbrechenAbfrageVonEinpflegenBedarfsmeldung()
-        throws
-            UniqueViolationException,
-            OptimisticLockingException,
-            StringLengthExceededException,
-            EntityNotFoundException,
-            AbfrageStatusNotAllowedException,
-            CalculationException,
-            ReportingException,
-            UserRoleNotAllowedException
-    {
+        throws UniqueViolationException, OptimisticLockingException, StringLengthExceededException, EntityNotFoundException, AbfrageStatusNotAllowedException, CalculationException, ReportingException, UserRoleNotAllowedException {
         this.abbrechenAbfrageVonEinpflegenBedarfsmeldung(TestData.createBauleitplanverfahrenModel());
         this.abbrechenAbfrageVonEinpflegenBedarfsmeldung(TestData.createBaugenehmigungsverfahrenModel());
     }
 
     void abbrechenAbfrageVonEinpflegenBedarfsmeldung(final AbfrageModel abfrageToTest)
-        throws
-            EntityNotFoundException,
-            AbfrageStatusNotAllowedException,
-            UniqueViolationException,
-            OptimisticLockingException,
-            StringLengthExceededException,
-            CalculationException,
-            ReportingException,
-            UserRoleNotAllowedException
-    {
+        throws EntityNotFoundException, AbfrageStatusNotAllowedException, UniqueViolationException, OptimisticLockingException, StringLengthExceededException, CalculationException, ReportingException, UserRoleNotAllowedException {
         final var anmerkung = "";
         AbfrageModel abfrage = abfrageToTest;
         abfrage = this.abfrageService.save(abfrage);
@@ -599,31 +490,13 @@ class AbfrageStatusServiceTest {
     @Transactional
     @MockCustomUser
     void abbrechenAbfrageVonEinplanungBedarfe()
-        throws
-            UniqueViolationException,
-            OptimisticLockingException,
-            StringLengthExceededException,
-            EntityNotFoundException,
-            AbfrageStatusNotAllowedException,
-            CalculationException,
-            ReportingException,
-            UserRoleNotAllowedException
-    {
+        throws UniqueViolationException, OptimisticLockingException, StringLengthExceededException, EntityNotFoundException, AbfrageStatusNotAllowedException, CalculationException, ReportingException, UserRoleNotAllowedException {
         this.abbrechenAbfrageVonEinplanungBedarfe(TestData.createBauleitplanverfahrenModel());
         this.abbrechenAbfrageVonEinplanungBedarfe(TestData.createBaugenehmigungsverfahrenModel());
     }
 
     void abbrechenAbfrageVonEinplanungBedarfe(final AbfrageModel abfrageToTest)
-        throws
-            EntityNotFoundException,
-            AbfrageStatusNotAllowedException,
-            UniqueViolationException,
-            OptimisticLockingException,
-            StringLengthExceededException,
-            CalculationException,
-            ReportingException,
-            UserRoleNotAllowedException
-    {
+        throws EntityNotFoundException, AbfrageStatusNotAllowedException, UniqueViolationException, OptimisticLockingException, StringLengthExceededException, CalculationException, ReportingException, UserRoleNotAllowedException {
         final var anmerkung = "";
         AbfrageModel abfrage = abfrageToTest;
         abfrage = this.abfrageService.save(abfrage);
@@ -668,31 +541,13 @@ class AbfrageStatusServiceTest {
     @Transactional
     @MockCustomUser
     void zurueckAnAbfrageerstellungVonStartBearbeitung()
-        throws
-            UniqueViolationException,
-            OptimisticLockingException,
-            StringLengthExceededException,
-            EntityNotFoundException,
-            AbfrageStatusNotAllowedException,
-            CalculationException,
-            ReportingException,
-            UserRoleNotAllowedException
-    {
+        throws UniqueViolationException, OptimisticLockingException, StringLengthExceededException, EntityNotFoundException, AbfrageStatusNotAllowedException, CalculationException, ReportingException, UserRoleNotAllowedException {
         this.zurueckAnAbfrageerstellungVonStartBearbeitung(TestData.createBauleitplanverfahrenModel());
         this.zurueckAnAbfrageerstellungVonStartBearbeitung(TestData.createBaugenehmigungsverfahrenModel());
     }
 
     void zurueckAnAbfrageerstellungVonStartBearbeitung(final AbfrageModel abfrageToTest)
-        throws
-            EntityNotFoundException,
-            AbfrageStatusNotAllowedException,
-            UniqueViolationException,
-            OptimisticLockingException,
-            StringLengthExceededException,
-            CalculationException,
-            ReportingException,
-            UserRoleNotAllowedException
-    {
+        throws EntityNotFoundException, AbfrageStatusNotAllowedException, UniqueViolationException, OptimisticLockingException, StringLengthExceededException, CalculationException, ReportingException, UserRoleNotAllowedException {
         final var anmerkung = "";
         AbfrageModel abfrage = abfrageToTest;
         abfrage = this.abfrageService.save(abfrage);
@@ -755,31 +610,13 @@ class AbfrageStatusServiceTest {
     @Transactional
     @MockCustomUser
     void zurueckAnAbfrageerstellungVonUebermitteltZurBearbeitung()
-        throws
-            UniqueViolationException,
-            OptimisticLockingException,
-            StringLengthExceededException,
-            EntityNotFoundException,
-            AbfrageStatusNotAllowedException,
-            CalculationException,
-            ReportingException,
-            UserRoleNotAllowedException
-    {
+        throws UniqueViolationException, OptimisticLockingException, StringLengthExceededException, EntityNotFoundException, AbfrageStatusNotAllowedException, CalculationException, ReportingException, UserRoleNotAllowedException {
         this.zurueckAnAbfrageerstellungVonUebermitteltZurBearbeitung(TestData.createBauleitplanverfahrenModel());
         this.zurueckAnAbfrageerstellungVonUebermitteltZurBearbeitung(TestData.createBaugenehmigungsverfahrenModel());
     }
 
     void zurueckAnAbfrageerstellungVonUebermitteltZurBearbeitung(final AbfrageModel abfrageToTest)
-        throws
-            EntityNotFoundException,
-            AbfrageStatusNotAllowedException,
-            UniqueViolationException,
-            OptimisticLockingException,
-            StringLengthExceededException,
-            CalculationException,
-            ReportingException,
-            UserRoleNotAllowedException
-    {
+        throws EntityNotFoundException, AbfrageStatusNotAllowedException, UniqueViolationException, OptimisticLockingException, StringLengthExceededException, CalculationException, ReportingException, UserRoleNotAllowedException {
         final var anmerkung = "";
         AbfrageModel abfrage = abfrageToTest;
         abfrage = this.abfrageService.save(abfrage);
@@ -842,31 +679,13 @@ class AbfrageStatusServiceTest {
     @Transactional
     @MockCustomUser
     void zurueckAnSachbearbeitungVonEinpflegenBedarfsmeldung()
-        throws
-            UniqueViolationException,
-            OptimisticLockingException,
-            StringLengthExceededException,
-            EntityNotFoundException,
-            AbfrageStatusNotAllowedException,
-            CalculationException,
-            ReportingException,
-            UserRoleNotAllowedException
-    {
+        throws UniqueViolationException, OptimisticLockingException, StringLengthExceededException, EntityNotFoundException, AbfrageStatusNotAllowedException, CalculationException, ReportingException, UserRoleNotAllowedException {
         this.zurueckAnSachbearbeitungVonEinpflegenBedarfsmeldung(TestData.createBauleitplanverfahrenModel());
         this.zurueckAnSachbearbeitungVonEinpflegenBedarfsmeldung(TestData.createBaugenehmigungsverfahrenModel());
     }
 
     void zurueckAnSachbearbeitungVonEinpflegenBedarfsmeldung(final AbfrageModel abfrageToTest)
-        throws
-            EntityNotFoundException,
-            AbfrageStatusNotAllowedException,
-            UniqueViolationException,
-            OptimisticLockingException,
-            StringLengthExceededException,
-            CalculationException,
-            ReportingException,
-            UserRoleNotAllowedException
-    {
+        throws EntityNotFoundException, AbfrageStatusNotAllowedException, UniqueViolationException, OptimisticLockingException, StringLengthExceededException, CalculationException, ReportingException, UserRoleNotAllowedException {
         final var anmerkung = "";
         AbfrageModel abfrage = abfrageToTest;
         abfrage = this.abfrageService.save(abfrage);
@@ -911,31 +730,13 @@ class AbfrageStatusServiceTest {
     @Transactional
     @MockCustomUser
     void erledigtOhneFachreferatVonStartBearbeitung()
-        throws
-            UniqueViolationException,
-            OptimisticLockingException,
-            StringLengthExceededException,
-            EntityNotFoundException,
-            AbfrageStatusNotAllowedException,
-            CalculationException,
-            ReportingException,
-            UserRoleNotAllowedException
-    {
+        throws UniqueViolationException, OptimisticLockingException, StringLengthExceededException, EntityNotFoundException, AbfrageStatusNotAllowedException, CalculationException, ReportingException, UserRoleNotAllowedException {
         this.erledigtOhneFachreferatVonStartBearbeitung(TestData.createBauleitplanverfahrenModel());
         this.erledigtOhneFachreferatVonStartBearbeitung(TestData.createBaugenehmigungsverfahrenModel());
     }
 
     void erledigtOhneFachreferatVonStartBearbeitung(final AbfrageModel abfrageToTest)
-        throws
-            EntityNotFoundException,
-            AbfrageStatusNotAllowedException,
-            UniqueViolationException,
-            OptimisticLockingException,
-            StringLengthExceededException,
-            CalculationException,
-            ReportingException,
-            UserRoleNotAllowedException
-    {
+        throws EntityNotFoundException, AbfrageStatusNotAllowedException, UniqueViolationException, OptimisticLockingException, StringLengthExceededException, CalculationException, ReportingException, UserRoleNotAllowedException {
         final var anmerkung = "";
         AbfrageModel abfrage = abfrageToTest;
         abfrage = this.abfrageService.save(abfrage);
@@ -1016,31 +817,13 @@ class AbfrageStatusServiceTest {
     @Transactional
     @MockCustomUser
     void verschickenDerStellungnahmeVonStartBearbeitung()
-        throws
-            UniqueViolationException,
-            OptimisticLockingException,
-            StringLengthExceededException,
-            EntityNotFoundException,
-            AbfrageStatusNotAllowedException,
-            CalculationException,
-            ReportingException,
-            UserRoleNotAllowedException
-    {
+        throws UniqueViolationException, OptimisticLockingException, StringLengthExceededException, EntityNotFoundException, AbfrageStatusNotAllowedException, CalculationException, ReportingException, UserRoleNotAllowedException {
         this.verschickenDerStellungnahmeVonStartBearbeitung(TestData.createBauleitplanverfahrenModel());
         this.verschickenDerStellungnahmeVonStartBearbeitung(TestData.createBaugenehmigungsverfahrenModel());
     }
 
     void verschickenDerStellungnahmeVonStartBearbeitung(final AbfrageModel abfrageToTest)
-        throws
-            EntityNotFoundException,
-            AbfrageStatusNotAllowedException,
-            UniqueViolationException,
-            OptimisticLockingException,
-            StringLengthExceededException,
-            CalculationException,
-            ReportingException,
-            UserRoleNotAllowedException
-    {
+        throws EntityNotFoundException, AbfrageStatusNotAllowedException, UniqueViolationException, OptimisticLockingException, StringLengthExceededException, CalculationException, ReportingException, UserRoleNotAllowedException {
         final var anmerkung = "";
         AbfrageModel abfrage = abfrageToTest;
         abfrage = this.abfrageService.save(abfrage);
@@ -1121,31 +904,13 @@ class AbfrageStatusServiceTest {
     @Transactional
     @MockCustomUser
     void bedarfsmeldungErfolgtVonEinpflegenBedarfsmeldung()
-        throws
-            UniqueViolationException,
-            OptimisticLockingException,
-            StringLengthExceededException,
-            EntityNotFoundException,
-            AbfrageStatusNotAllowedException,
-            CalculationException,
-            ReportingException,
-            UserRoleNotAllowedException
-    {
+        throws UniqueViolationException, OptimisticLockingException, StringLengthExceededException, EntityNotFoundException, AbfrageStatusNotAllowedException, CalculationException, ReportingException, UserRoleNotAllowedException {
         this.bedarfsmeldungErfolgtVonEinpflegenBedarfsmeldung(TestData.createBauleitplanverfahrenModel());
         this.bedarfsmeldungErfolgtVonEinpflegenBedarfsmeldung(TestData.createBaugenehmigungsverfahrenModel());
     }
 
     void bedarfsmeldungErfolgtVonEinpflegenBedarfsmeldung(final AbfrageModel abfrageToTest)
-        throws
-            EntityNotFoundException,
-            AbfrageStatusNotAllowedException,
-            UniqueViolationException,
-            OptimisticLockingException,
-            StringLengthExceededException,
-            CalculationException,
-            ReportingException,
-            UserRoleNotAllowedException
-    {
+        throws EntityNotFoundException, AbfrageStatusNotAllowedException, UniqueViolationException, OptimisticLockingException, StringLengthExceededException, CalculationException, ReportingException, UserRoleNotAllowedException {
         final var anmerkung = "";
         AbfrageModel abfrage = abfrageToTest;
         abfrage = this.abfrageService.save(abfrage);
@@ -1226,31 +991,13 @@ class AbfrageStatusServiceTest {
     @Transactional
     @MockCustomUser
     void erledigtMitFachreferatVonEinplanungBedarfe()
-        throws
-            UniqueViolationException,
-            OptimisticLockingException,
-            StringLengthExceededException,
-            EntityNotFoundException,
-            AbfrageStatusNotAllowedException,
-            CalculationException,
-            ReportingException,
-            UserRoleNotAllowedException
-    {
+        throws UniqueViolationException, OptimisticLockingException, StringLengthExceededException, EntityNotFoundException, AbfrageStatusNotAllowedException, CalculationException, ReportingException, UserRoleNotAllowedException {
         this.erledigtMitFachreferatVonEinplanungBedarfe(TestData.createBauleitplanverfahrenModel());
         this.erledigtMitFachreferatVonEinplanungBedarfe(TestData.createBaugenehmigungsverfahrenModel());
     }
 
     void erledigtMitFachreferatVonEinplanungBedarfe(final AbfrageModel abfrageToTest)
-        throws
-            EntityNotFoundException,
-            AbfrageStatusNotAllowedException,
-            UniqueViolationException,
-            OptimisticLockingException,
-            StringLengthExceededException,
-            CalculationException,
-            ReportingException,
-            UserRoleNotAllowedException
-    {
+        throws EntityNotFoundException, AbfrageStatusNotAllowedException, UniqueViolationException, OptimisticLockingException, StringLengthExceededException, CalculationException, ReportingException, UserRoleNotAllowedException {
         final var anmerkung = "";
         AbfrageModel abfrage = abfrageToTest;
         abfrage = this.abfrageService.save(abfrage);
@@ -1331,16 +1078,7 @@ class AbfrageStatusServiceTest {
     @Transactional
     @MockCustomUser
     void erneuteBearbeitungSachbearbeitungVonErledigtMitFachereferat()
-        throws
-            UniqueViolationException,
-            OptimisticLockingException,
-            StringLengthExceededException,
-            EntityNotFoundException,
-            AbfrageStatusNotAllowedException,
-            CalculationException,
-            ReportingException,
-            UserRoleNotAllowedException
-    {
+        throws UniqueViolationException, OptimisticLockingException, StringLengthExceededException, EntityNotFoundException, AbfrageStatusNotAllowedException, CalculationException, ReportingException, UserRoleNotAllowedException {
         this.erneuteBearbeitungSachbearbeitungVonErledigtMitFachereferat(TestData.createBauleitplanverfahrenModel());
         this.erneuteBearbeitungSachbearbeitungVonErledigtMitFachereferat(
             TestData.createBaugenehmigungsverfahrenModel()
@@ -1348,16 +1086,7 @@ class AbfrageStatusServiceTest {
     }
 
     void erneuteBearbeitungSachbearbeitungVonErledigtMitFachereferat(final AbfrageModel abfrageToTest)
-        throws
-            EntityNotFoundException,
-            AbfrageStatusNotAllowedException,
-            UniqueViolationException,
-            OptimisticLockingException,
-            StringLengthExceededException,
-            CalculationException,
-            ReportingException,
-            UserRoleNotAllowedException
-    {
+        throws EntityNotFoundException, AbfrageStatusNotAllowedException, UniqueViolationException, OptimisticLockingException, StringLengthExceededException, CalculationException, ReportingException, UserRoleNotAllowedException {
         final var anmerkung = "";
         AbfrageModel abfrage = abfrageToTest;
         abfrage = this.abfrageService.save(abfrage);
@@ -1427,16 +1156,7 @@ class AbfrageStatusServiceTest {
     @Transactional
     @MockCustomUser
     void erneuteBearbeitungSachbearbeitungVonErledigtOhneFachereferat()
-        throws
-            UniqueViolationException,
-            OptimisticLockingException,
-            StringLengthExceededException,
-            EntityNotFoundException,
-            AbfrageStatusNotAllowedException,
-            CalculationException,
-            ReportingException,
-            UserRoleNotAllowedException
-    {
+        throws UniqueViolationException, OptimisticLockingException, StringLengthExceededException, EntityNotFoundException, AbfrageStatusNotAllowedException, CalculationException, ReportingException, UserRoleNotAllowedException {
         this.erneuteBearbeitungSachbearbeitungVonErledigtOhneFachereferat(TestData.createBauleitplanverfahrenModel());
         this.erneuteBearbeitungSachbearbeitungVonErledigtOhneFachereferat(
             TestData.createBaugenehmigungsverfahrenModel()
@@ -1444,16 +1164,7 @@ class AbfrageStatusServiceTest {
     }
 
     void erneuteBearbeitungSachbearbeitungVonErledigtOhneFachereferat(final AbfrageModel abfrageToTest)
-        throws
-            EntityNotFoundException,
-            AbfrageStatusNotAllowedException,
-            UniqueViolationException,
-            OptimisticLockingException,
-            StringLengthExceededException,
-            CalculationException,
-            ReportingException,
-            UserRoleNotAllowedException
-    {
+        throws EntityNotFoundException, AbfrageStatusNotAllowedException, UniqueViolationException, OptimisticLockingException, StringLengthExceededException, CalculationException, ReportingException, UserRoleNotAllowedException {
         final var anmerkung = "";
         AbfrageModel abfrage = abfrageToTest;
         abfrage = this.abfrageService.save(abfrage);
@@ -1523,16 +1234,7 @@ class AbfrageStatusServiceTest {
     @Transactional
     @MockCustomUser
     void erneuteBearbeitungSachbearbeitungVonAbbruchUndErneutAbbrechen()
-        throws
-            UniqueViolationException,
-            OptimisticLockingException,
-            StringLengthExceededException,
-            EntityNotFoundException,
-            AbfrageStatusNotAllowedException,
-            CalculationException,
-            ReportingException,
-            UserRoleNotAllowedException
-    {
+        throws UniqueViolationException, OptimisticLockingException, StringLengthExceededException, EntityNotFoundException, AbfrageStatusNotAllowedException, CalculationException, ReportingException, UserRoleNotAllowedException {
         this.erneuteBearbeitungSachbearbeitungVonAbbruchUndErneutAbbrechen(TestData.createBauleitplanverfahrenModel());
         this.erneuteBearbeitungSachbearbeitungVonAbbruchUndErneutAbbrechen(
             TestData.createBaugenehmigungsverfahrenModel()
@@ -1540,16 +1242,7 @@ class AbfrageStatusServiceTest {
     }
 
     void erneuteBearbeitungSachbearbeitungVonAbbruchUndErneutAbbrechen(final AbfrageModel abfrageToTest)
-        throws
-            EntityNotFoundException,
-            AbfrageStatusNotAllowedException,
-            UniqueViolationException,
-            OptimisticLockingException,
-            StringLengthExceededException,
-            CalculationException,
-            ReportingException,
-            UserRoleNotAllowedException
-    {
+        throws EntityNotFoundException, AbfrageStatusNotAllowedException, UniqueViolationException, OptimisticLockingException, StringLengthExceededException, CalculationException, ReportingException, UserRoleNotAllowedException {
         AbfrageModel abfrage = this.abfrageService.save(abfrageToTest);
         abfrage.setStatusAbfrage(StatusAbfrage.START_BEARBEITUNG);
         abfrage = this.abfrageService.save(abfrage);
@@ -1575,14 +1268,7 @@ class AbfrageStatusServiceTest {
     @Transactional
     @MockCustomUser
     void inBearbeitungSetzenSpeichertKeineBauratenmethodikVorbelegungBeiUnerlaubtemStatus()
-        throws
-            UniqueViolationException,
-            OptimisticLockingException,
-            EntityNotFoundException,
-            CalculationException,
-            ReportingException,
-            UserRoleNotAllowedException
-    {
+        throws UniqueViolationException, OptimisticLockingException, EntityNotFoundException, CalculationException, ReportingException, UserRoleNotAllowedException {
         final BauleitplanverfahrenModel bauleitplanverfahren = TestData.createBauleitplanverfahrenModel();
         bauleitplanverfahren.setStart42Verfahren(LocalDate.of(2026, 3, 1));
         bauleitplanverfahren.setStart42VerfahrenDatumUnbekannt(false);
@@ -1601,31 +1287,13 @@ class AbfrageStatusServiceTest {
     @Transactional
     @MockCustomUser
     void addAbfrageAnmerkungTest()
-        throws
-            UniqueViolationException,
-            OptimisticLockingException,
-            StringLengthExceededException,
-            EntityNotFoundException,
-            AbfrageStatusNotAllowedException,
-            CalculationException,
-            ReportingException,
-            UserRoleNotAllowedException
-    {
+        throws UniqueViolationException, OptimisticLockingException, StringLengthExceededException, EntityNotFoundException, AbfrageStatusNotAllowedException, CalculationException, ReportingException, UserRoleNotAllowedException {
         this.addAbfrageAnmerkungTest(TestData.createBauleitplanverfahrenModel());
         this.addAbfrageAnmerkungTest(TestData.createBaugenehmigungsverfahrenModel());
     }
 
     void addAbfrageAnmerkungTest(final AbfrageModel abfrageToTest)
-        throws
-            EntityNotFoundException,
-            AbfrageStatusNotAllowedException,
-            UniqueViolationException,
-            OptimisticLockingException,
-            StringLengthExceededException,
-            CalculationException,
-            ReportingException,
-            UserRoleNotAllowedException
-    {
+        throws EntityNotFoundException, AbfrageStatusNotAllowedException, UniqueViolationException, OptimisticLockingException, StringLengthExceededException, CalculationException, ReportingException, UserRoleNotAllowedException {
         final var anmerkung = "Test";
         AbfrageModel abfrage = abfrageToTest;
         abfrage = this.abfrageService.save(abfrage);
@@ -1644,27 +1312,13 @@ class AbfrageStatusServiceTest {
     @Transactional
     @MockCustomUser
     void addAbfrageAnmerkungStringLengthExceededExceptionTest()
-        throws
-            UniqueViolationException,
-            OptimisticLockingException,
-            EntityNotFoundException,
-            CalculationException,
-            ReportingException,
-            UserRoleNotAllowedException
-    {
+        throws UniqueViolationException, OptimisticLockingException, EntityNotFoundException, CalculationException, ReportingException, UserRoleNotAllowedException {
         this.addAbfrageAnmerkungStringLengthExceededExceptionTest(TestData.createBauleitplanverfahrenModel());
         this.addAbfrageAnmerkungStringLengthExceededExceptionTest(TestData.createBaugenehmigungsverfahrenModel());
     }
 
     void addAbfrageAnmerkungStringLengthExceededExceptionTest(final AbfrageModel abfrageToTest)
-        throws
-            EntityNotFoundException,
-            UniqueViolationException,
-            OptimisticLockingException,
-            CalculationException,
-            ReportingException,
-            UserRoleNotAllowedException
-    {
+        throws EntityNotFoundException, UniqueViolationException, OptimisticLockingException, CalculationException, ReportingException, UserRoleNotAllowedException {
         final var anmerkung = new String(new char[2000]).replace("\0", "A");
         AbfrageModel abfrage = abfrageToTest;
         abfrage = this.abfrageService.save(abfrage);

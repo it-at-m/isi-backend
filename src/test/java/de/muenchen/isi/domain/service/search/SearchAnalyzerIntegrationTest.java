@@ -110,11 +110,8 @@ class SearchAnalyzerIntegrationTest {
             "bauleitplanverfahren-read | bebauungsplannummer | BV_123",
         }
     )
-    void nummernfelderTrennenAnUnterstrich(
-        final String index,
-        final String field,
-        final String value
-    ) throws IOException {
+    void nummernfelderTrennenAnUnterstrich(final String index, final String field, final String value)
+        throws IOException {
         assertThat(analyze(index, field, value), contains("bv", "123"));
     }
 

@@ -45,8 +45,7 @@ public class StammdatenImportService {
      * @throws CsvAttributeErrorException tritt auf, falls ein Attribut in der CSV nicht gesetzt oder fehlerhaft ist.
      */
     public void importStaedtebaulicheOrientierungswerte(final MultipartFile csvImportFile)
-        throws FileImportFailedException, CsvAttributeErrorException
-    {
+        throws FileImportFailedException, CsvAttributeErrorException {
         try (final var inputStream = csvImportFile.getInputStream()) {
             this.importStaedtebaulicheOrientierungswerte(inputStream);
         } catch (final IOException exception) {
@@ -65,14 +64,13 @@ public class StammdatenImportService {
      * @throws CsvAttributeErrorException tritt auf, falls ein Attribut in der CSV nicht gesetzt oder fehlerhaft ist.
      */
     public void importStaedtebaulicheOrientierungswerte(final InputStream csvImportFile)
-        throws FileImportFailedException, CsvAttributeErrorException
-    {
+        throws FileImportFailedException, CsvAttributeErrorException {
         try (final InputStreamReader csvInputStreamReader = new InputStreamReader(csvImportFile)) {
-            final List<StaedtebaulicheOrientierungswert> entities = this.csvRepository
-                .readAllStaedtebaulicheOrientierungswertCsv(csvInputStreamReader)
-                .stream()
-                .map(this.stammdatenDomainMapper::csv2Entity)
-                .collect(Collectors.toList());
+            final List<StaedtebaulicheOrientierungswert> entities =
+                this.csvRepository.readAllStaedtebaulicheOrientierungswertCsv(csvInputStreamReader)
+                    .stream()
+                    .map(this.stammdatenDomainMapper::csv2Entity)
+                    .collect(Collectors.toList());
             this.staedtebaulicheOrientierungswertRepository.saveAll(entities);
         } catch (final CsvDataTypeMismatchException | CsvRequiredFieldEmptyException exception) {
             log.error(exception.getMessage());
@@ -93,8 +91,7 @@ public class StammdatenImportService {
      * @throws CsvAttributeErrorException tritt auf, falls ein Attribut in der CSV nicht gesetzt oder fehlerhaft ist.
      */
     public void importSobonOrientierungswerteSozialeInfrastruktur(final MultipartFile csvImportFile)
-        throws CsvAttributeErrorException, FileImportFailedException
-    {
+        throws CsvAttributeErrorException, FileImportFailedException {
         try (final var inputStream = csvImportFile.getInputStream()) {
             this.importSobonOrientierungswerteSozialeInfrastruktur(inputStream);
         } catch (final IOException exception) {
@@ -115,14 +112,13 @@ public class StammdatenImportService {
      * @throws CsvAttributeErrorException tritt auf, falls ein Attribut in der CSV nicht gesetzt oder fehlerhaft ist.
      */
     public void importSobonOrientierungswerteSozialeInfrastruktur(final InputStream csvImportFile)
-        throws FileImportFailedException, CsvAttributeErrorException
-    {
+        throws FileImportFailedException, CsvAttributeErrorException {
         try (final InputStreamReader csvInputStreamReader = new InputStreamReader(csvImportFile)) {
-            final List<SobonOrientierungswertSozialeInfrastruktur> entities = this.csvRepository
-                .readAllSobonOrientierungswertSozialeInfrastrukturCsv(csvInputStreamReader)
-                .stream()
-                .map(this.stammdatenDomainMapper::csv2Entity)
-                .collect(Collectors.toList());
+            final List<SobonOrientierungswertSozialeInfrastruktur> entities =
+                this.csvRepository.readAllSobonOrientierungswertSozialeInfrastrukturCsv(csvInputStreamReader)
+                    .stream()
+                    .map(this.stammdatenDomainMapper::csv2Entity)
+                    .collect(Collectors.toList());
             this.sobonOrientierungswertSozialeInfrastrukturRepository.saveAll(entities);
         } catch (final CsvDataTypeMismatchException | CsvRequiredFieldEmptyException exception) {
             log.error(exception.getMessage());

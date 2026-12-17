@@ -136,12 +136,7 @@ public class AbfrageStatusService {
      * @throws UserRoleNotAllowedException      falls der User keine Berechtigung für die Abfrage hat.
      */
     public void freigabeAbfrage(final UUID id, String anmerkung)
-        throws
-            EntityNotFoundException,
-            AbfrageStatusNotAllowedException,
-            StringLengthExceededException,
-            UserRoleNotAllowedException
-    {
+        throws EntityNotFoundException, AbfrageStatusNotAllowedException, StringLengthExceededException, UserRoleNotAllowedException {
         this.changeStatus(id, anmerkung, StatusAbfrageEvents.FREIGABE);
     }
 
@@ -157,12 +152,7 @@ public class AbfrageStatusService {
      * @throws UserRoleNotAllowedException      falls der User keine Berechtigung für die Abfrage hat.
      */
     public void inBearbeitungSetzenAbfrage(final UUID id, String anmerkung)
-        throws
-            EntityNotFoundException,
-            AbfrageStatusNotAllowedException,
-            StringLengthExceededException,
-            UserRoleNotAllowedException
-    {
+        throws EntityNotFoundException, AbfrageStatusNotAllowedException, StringLengthExceededException, UserRoleNotAllowedException {
         this.changeStatus(
             id,
             anmerkung,
@@ -209,12 +199,7 @@ public class AbfrageStatusService {
      * @throws UserRoleNotAllowedException      falls der User keine Berechtigung für die Abfrage hat.
      */
     public void abbrechenAbfrage(final UUID id, String anmerkung)
-        throws
-            EntityNotFoundException,
-            AbfrageStatusNotAllowedException,
-            StringLengthExceededException,
-            UserRoleNotAllowedException
-    {
+        throws EntityNotFoundException, AbfrageStatusNotAllowedException, StringLengthExceededException, UserRoleNotAllowedException {
         this.changeStatus(id, anmerkung, StatusAbfrageEvents.ABBRECHEN);
     }
 
@@ -229,12 +214,7 @@ public class AbfrageStatusService {
      * @throws UserRoleNotAllowedException      falls der User keine Berechtigung für die Abfrage hat.
      */
     public void zurueckAnAbfrageerstellungAbfrage(final UUID id, String anmerkung)
-        throws
-            EntityNotFoundException,
-            AbfrageStatusNotAllowedException,
-            StringLengthExceededException,
-            UserRoleNotAllowedException
-    {
+        throws EntityNotFoundException, AbfrageStatusNotAllowedException, StringLengthExceededException, UserRoleNotAllowedException {
         this.changeStatus(id, anmerkung, StatusAbfrageEvents.ZURUECK_AN_ABFRAGEERSTELLUNG);
     }
 
@@ -249,12 +229,7 @@ public class AbfrageStatusService {
      * @throws UserRoleNotAllowedException      falls der User keine Berechtigung für die Abfrage hat.
      */
     public void zurueckAnSachbearbeitungAbfrage(final UUID id, String anmerkung)
-        throws
-            EntityNotFoundException,
-            AbfrageStatusNotAllowedException,
-            StringLengthExceededException,
-            UserRoleNotAllowedException
-    {
+        throws EntityNotFoundException, AbfrageStatusNotAllowedException, StringLengthExceededException, UserRoleNotAllowedException {
         this.changeStatus(id, anmerkung, StatusAbfrageEvents.ZURUECK_AN_SACHBEARBEITUNG);
     }
 
@@ -269,12 +244,7 @@ public class AbfrageStatusService {
      * @throws UserRoleNotAllowedException      falls der User keine Berechtigung für die Abfrage hat.
      */
     public void erledigtOhneFachreferat(final UUID id, String anmerkung)
-        throws
-            EntityNotFoundException,
-            AbfrageStatusNotAllowedException,
-            StringLengthExceededException,
-            UserRoleNotAllowedException
-    {
+        throws EntityNotFoundException, AbfrageStatusNotAllowedException, StringLengthExceededException, UserRoleNotAllowedException {
         this.changeStatus(id, anmerkung, StatusAbfrageEvents.KEINE_BEARBEITUNG_NOETIG);
     }
 
@@ -289,12 +259,7 @@ public class AbfrageStatusService {
      * @throws UserRoleNotAllowedException      falls der User keine Berechtigung für die Abfrage hat.
      */
     public void verschickenDerStellungnahme(final UUID id, String anmerkung)
-        throws
-            EntityNotFoundException,
-            AbfrageStatusNotAllowedException,
-            StringLengthExceededException,
-            UserRoleNotAllowedException
-    {
+        throws EntityNotFoundException, AbfrageStatusNotAllowedException, StringLengthExceededException, UserRoleNotAllowedException {
         this.changeStatus(id, anmerkung, StatusAbfrageEvents.VERSCHICKEN_DER_STELLUNGNAHME);
     }
 
@@ -309,12 +274,7 @@ public class AbfrageStatusService {
      * @throws UserRoleNotAllowedException      falls der User keine Berechtigung für die Abfrage hat.
      */
     public void bedarfsmeldungErfolgt(final UUID id, String anmerkung)
-        throws
-            EntityNotFoundException,
-            AbfrageStatusNotAllowedException,
-            StringLengthExceededException,
-            UserRoleNotAllowedException
-    {
+        throws EntityNotFoundException, AbfrageStatusNotAllowedException, StringLengthExceededException, UserRoleNotAllowedException {
         this.changeStatus(id, anmerkung, StatusAbfrageEvents.BEDARFSMELDUNG_ERFOLGTE);
     }
 
@@ -329,12 +289,7 @@ public class AbfrageStatusService {
      * @throws UserRoleNotAllowedException      falls der User keine Berechtigung für die Abfrage hat.
      */
     public void erledigtMitFachreferat(final UUID id, String anmerkung)
-        throws
-            EntityNotFoundException,
-            AbfrageStatusNotAllowedException,
-            StringLengthExceededException,
-            UserRoleNotAllowedException
-    {
+        throws EntityNotFoundException, AbfrageStatusNotAllowedException, StringLengthExceededException, UserRoleNotAllowedException {
         this.changeStatus(id, anmerkung, StatusAbfrageEvents.SPEICHERN_VON_SOZIALINFRASTRUKTUR_VERSORGUNG);
     }
 
@@ -350,12 +305,7 @@ public class AbfrageStatusService {
      * @throws UserRoleNotAllowedException      falls der User keine Berechtigung für die Abfrage hat.
      */
     public void erneuteBearbeitungSachbearbeitung(final UUID id, String anmerkung)
-        throws
-            EntityNotFoundException,
-            AbfrageStatusNotAllowedException,
-            StringLengthExceededException,
-            UserRoleNotAllowedException
-    {
+        throws EntityNotFoundException, AbfrageStatusNotAllowedException, StringLengthExceededException, UserRoleNotAllowedException {
         this.changeStatus(id, anmerkung, StatusAbfrageEvents.ERNEUTE_BEARBEITUNG);
     }
 
@@ -371,12 +321,7 @@ public class AbfrageStatusService {
      * @throws UserRoleNotAllowedException      falls der User keine Berechtigung für die Abfrage hat.
      */
     private void changeStatus(final UUID id, final String anmerkung, final StatusAbfrageEvents event)
-        throws
-            EntityNotFoundException,
-            AbfrageStatusNotAllowedException,
-            StringLengthExceededException,
-            UserRoleNotAllowedException
-    {
+        throws EntityNotFoundException, AbfrageStatusNotAllowedException, StringLengthExceededException, UserRoleNotAllowedException {
         this.changeStatus(id, anmerkung, event, abfrage -> {});
     }
 
@@ -391,12 +336,7 @@ public class AbfrageStatusService {
         final StatusAbfrageEvents event,
         final Consumer<AbfrageModel> additionalChanges
     )
-        throws
-            EntityNotFoundException,
-            AbfrageStatusNotAllowedException,
-            StringLengthExceededException,
-            UserRoleNotAllowedException
-    {
+        throws EntityNotFoundException, AbfrageStatusNotAllowedException, StringLengthExceededException, UserRoleNotAllowedException {
         final var abfrage = this.abfrageService.getById(id);
         this.throwStringLengthExceededExceptionWhenAnmerkungExceedsLength(abfrage, anmerkung);
         additionalChanges.accept(abfrage);
@@ -425,56 +365,58 @@ public class AbfrageStatusService {
 
         stateMachine.stopReactively().block();
 
-        stateMachine.getStateMachineAccessor().doWithAllRegions(stateMachineAccess -> {
-            // Setzt den Status der Abfrage in der StateMachine.
-            stateMachineAccess
-                .resetStateMachineReactively(
-                    new DefaultStateMachineContext<>(abfrage.getStatusAbfrage(), null, null, null)
-                )
-                .block();
+        stateMachine
+            .getStateMachineAccessor()
+            .doWithAllRegions(stateMachineAccess -> {
+                // Setzt den Status der Abfrage in der StateMachine.
+                stateMachineAccess
+                    .resetStateMachineReactively(
+                        new DefaultStateMachineContext<>(abfrage.getStatusAbfrage(), null, null, null)
+                    )
+                    .block();
 
-            // Der Interceptor speichert bei einer Statusänderung die Abfrage mit dem neuen Status.
-            stateMachineAccess.addStateMachineInterceptor(
-                new StateMachineInterceptorAdapter<>() {
-                    /**
-                     * Verhalten siehe {@link StateMachineInterceptor#preTransition(StateContext)}
-                     *
-                     * Die Rückgabe des Wertes null führt in der StateMachine zum Ergebnis {@link StateMachineEventResult.ResultType#DENIED}
-                     */
-                    @Override
-                    public StateContext<StatusAbfrage, StatusAbfrageEvents> preTransition(
-                        final StateContext<StatusAbfrage, StatusAbfrageEvents> stateContext
-                    ) {
-                        try {
-                            // Setzen des neuen Status
-                            abfrage.setStatusAbfrage(stateContext.getTransition().getTarget().getId());
-                            // Anfügen der Anmerkung
-                            abfrage.setAnmerkung(appendAnmerkung(abfrage.getAnmerkung(), anmerkung));
-                            // Erweitern der Bearbeitungshistorie
-                            final var abfrageWithHistorie =
-                                abfrageBearbeitungshistorieService.appendBearbeitungshistorieToAbfrage(
-                                    abfrage,
-                                    BearbeitungsArt.STATUSAENDERUNG
+                // Der Interceptor speichert bei einer Statusänderung die Abfrage mit dem neuen Status.
+                stateMachineAccess.addStateMachineInterceptor(
+                    new StateMachineInterceptorAdapter<>() {
+                        /**
+                         * Verhalten siehe {@link StateMachineInterceptor#preTransition(StateContext)}
+                         *
+                         * Die Rückgabe des Wertes null führt in der StateMachine zum Ergebnis {@link StateMachineEventResult.ResultType#DENIED}
+                         */
+                        @Override
+                        public StateContext<StatusAbfrage, StatusAbfrageEvents> preTransition(
+                            final StateContext<StatusAbfrage, StatusAbfrageEvents> stateContext
+                        ) {
+                            try {
+                                // Setzen des neuen Status
+                                abfrage.setStatusAbfrage(stateContext.getTransition().getTarget().getId());
+                                // Anfügen der Anmerkung
+                                abfrage.setAnmerkung(appendAnmerkung(abfrage.getAnmerkung(), anmerkung));
+                                // Erweitern der Bearbeitungshistorie
+                                final var abfrageWithHistorie =
+                                    abfrageBearbeitungshistorieService.appendBearbeitungshistorieToAbfrage(
+                                        abfrage,
+                                        BearbeitungsArt.STATUSAENDERUNG
+                                    );
+                                // Speichern der Abfrage
+                                AbfrageStatusService.this.abfrageService.save(abfrageWithHistorie);
+                                // Asynchrones Versenden der Information für anstehende Aufgabe
+                                sendWorkAssignmentInformationService.sendWorkAssignmentInformationAsync(
+                                    abfrageWithHistorie,
+                                    stateContext.getEvent()
                                 );
-                            // Speichern der Abfrage
-                            AbfrageStatusService.this.abfrageService.save(abfrageWithHistorie);
-                            // Asynchrones Versenden der Information für anstehende Aufgabe
-                            sendWorkAssignmentInformationService.sendWorkAssignmentInformationAsync(
-                                abfrageWithHistorie,
-                                stateContext.getEvent()
-                            );
-                        } catch (final EntityNotFoundException | OptimisticLockingException exception) {
-                            log.error(exception.getMessage(), exception);
-                            return null;
-                        } catch (final Exception exception) {
-                            log.error("Bei der Statusänderung ist ein Fehler aufgetreten.", exception);
-                            return null;
+                            } catch (final EntityNotFoundException | OptimisticLockingException exception) {
+                                log.error(exception.getMessage(), exception);
+                                return null;
+                            } catch (final Exception exception) {
+                                log.error("Bei der Statusänderung ist ein Fehler aufgetreten.", exception);
+                                return null;
+                            }
+                            return stateContext;
                         }
-                        return stateContext;
                     }
-                }
-            );
-        });
+                );
+            });
 
         stateMachine.startReactively().block();
         return stateMachine;
@@ -496,16 +438,18 @@ public class AbfrageStatusService {
             message
         );
         try {
-            result.toStream().forEach(stateMachineEventResult -> {
-                if (stateMachineEventResult.getResultType() == StateMachineEventResult.ResultType.DENIED) {
-                    final var errorMessage = String.format(
-                        "Status Änderung ist nicht möglich. Aktueller Status: %s.",
-                        stateMachine.getState().getId()
-                    );
-                    log.error(errorMessage);
-                    throw new StateMachineTransitionFailedException(errorMessage);
-                }
-            });
+            result
+                .toStream()
+                .forEach(stateMachineEventResult -> {
+                    if (stateMachineEventResult.getResultType() == StateMachineEventResult.ResultType.DENIED) {
+                        final var errorMessage = String.format(
+                            "Status Änderung ist nicht möglich. Aktueller Status: %s.",
+                            stateMachine.getState().getId()
+                        );
+                        log.error(errorMessage);
+                        throw new StateMachineTransitionFailedException(errorMessage);
+                    }
+                });
         } catch (final StateMachineTransitionFailedException exception) {
             throw new AbfrageStatusNotAllowedException(exception.getMessage(), exception);
         }
@@ -522,8 +466,7 @@ public class AbfrageStatusService {
      * @throws UserRoleNotAllowedException falls der User keine Berechtigung für die Abfrage hat.
      */
     public List<TransitionModel> getStatusAbfrageEventsBasedOnStateAndAuthorities(final UUID id)
-        throws EntityNotFoundException, UserRoleNotAllowedException
-    {
+        throws EntityNotFoundException, UserRoleNotAllowedException {
         final Set<StatusAbfrageEvents> eventsForAuthorities = getStatusAbfrageEventsForAuthorities(
             authenticationUtils.getUserAuthorities()
         );

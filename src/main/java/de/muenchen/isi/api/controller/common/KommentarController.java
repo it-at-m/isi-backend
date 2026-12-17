@@ -175,7 +175,9 @@ public class KommentarController {
     @PreAuthorize(
         "hasAuthority(T(de.muenchen.isi.security.AuthoritiesEnum).ISI_BACKEND_WRITE_KOMMENTAR_INFRASTRUKTUREINRICHTUNG_BEDARFSMELDUNG_KITA_SCHULE_FLAECHE.name())"
     )
-    public ResponseEntity<KommentarInfrastruktureinrichtungDto> createKommentarForInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaeche(
+    public ResponseEntity<
+        KommentarInfrastruktureinrichtungDto
+    > createKommentarForInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaeche(
         @RequestBody @Valid @NotNull final KommentarInfrastruktureinrichtungDto kommentarDto
     ) throws EntityNotFoundException, OptimisticLockingException, InvalidTypeException {
         if (kommentarDto.getId() != null || kommentarDto.getInfrastruktureinrichtung() == null) {
@@ -220,7 +222,9 @@ public class KommentarController {
     @PreAuthorize(
         "hasAuthority(T(de.muenchen.isi.security.AuthoritiesEnum).ISI_BACKEND_WRITE_KOMMENTAR_INFRASTRUKTUREINRICHTUNG_BEDARFSMELDUNG_SOZIALPLANUNG.name())"
     )
-    public ResponseEntity<KommentarInfrastruktureinrichtungDto> createKommentarForInfrastruktureinrichtungBedarfsmeldungSozialplanung(
+    public ResponseEntity<
+        KommentarInfrastruktureinrichtungDto
+    > createKommentarForInfrastruktureinrichtungBedarfsmeldungSozialplanung(
         @RequestBody @Valid @NotNull final KommentarInfrastruktureinrichtungDto kommentarDto
     ) throws EntityNotFoundException, OptimisticLockingException, InvalidTypeException {
         if (kommentarDto.getId() != null || kommentarDto.getInfrastruktureinrichtung() == null) {
@@ -354,7 +358,9 @@ public class KommentarController {
     @PreAuthorize(
         "hasAuthority(T(de.muenchen.isi.security.AuthoritiesEnum).ISI_BACKEND_WRITE_KOMMENTAR_INFRASTRUKTUREINRICHTUNG_BEDARFSMELDUNG_KITA_SCHULE_FLAECHE.name())"
     )
-    public ResponseEntity<KommentarInfrastruktureinrichtungDto> updateKommentarForInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaeche(
+    public ResponseEntity<
+        KommentarInfrastruktureinrichtungDto
+    > updateKommentarForInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaeche(
         @RequestBody @Valid @NotNull final KommentarInfrastruktureinrichtungDto kommentarDto
     ) throws EntityNotFoundException, OptimisticLockingException, FileHandlingFailedException, InvalidTypeException {
         final var savedKommentar = this.kommentarService.getKommentarEntityById(kommentarDto.getId());
@@ -408,7 +414,9 @@ public class KommentarController {
     @PreAuthorize(
         "hasAuthority(T(de.muenchen.isi.security.AuthoritiesEnum).ISI_BACKEND_WRITE_KOMMENTAR_INFRASTRUKTUREINRICHTUNG_BEDARFSMELDUNG_SOZIALPLANUNG.name())"
     )
-    public ResponseEntity<KommentarInfrastruktureinrichtungDto> updateKommentarForInfrastruktureinrichtungBedarfsmeldungSozialplanung(
+    public ResponseEntity<
+        KommentarInfrastruktureinrichtungDto
+    > updateKommentarForInfrastruktureinrichtungBedarfsmeldungSozialplanung(
         @RequestBody @Valid @NotNull final KommentarInfrastruktureinrichtungDto kommentarDto
     ) throws EntityNotFoundException, OptimisticLockingException, FileHandlingFailedException, InvalidTypeException {
         final var savedKommentar = this.kommentarService.getKommentarEntityById(kommentarDto.getId());
@@ -450,9 +458,8 @@ public class KommentarController {
     @PreAuthorize(
         "hasAuthority(T(de.muenchen.isi.security.AuthoritiesEnum).ISI_BACKEND_DELETE_KOMMENTAR_BAUVORHABEN.name())"
     )
-    public ResponseEntity<Void> deleteKommentarForBauvorhaben(
-        @PathVariable @NotNull final UUID id
-    ) throws EntityNotFoundException {
+    public ResponseEntity<Void> deleteKommentarForBauvorhaben(@PathVariable @NotNull final UUID id)
+        throws EntityNotFoundException {
         final var kommentar = this.kommentarService.getKommentarEntityById(id);
         // Verify it's a Bauvorhaben comment
         if (kommentar.getBauvorhaben() == null) {
@@ -484,9 +491,8 @@ public class KommentarController {
     @PreAuthorize(
         "hasAuthority(T(de.muenchen.isi.security.AuthoritiesEnum).ISI_BACKEND_DELETE_KOMMENTAR_INFRASTRUKTUREINRICHTUNG.name())"
     )
-    public ResponseEntity<Void> deleteKommentarForInfrastruktureinrichtung(
-        @PathVariable @NotNull final UUID id
-    ) throws EntityNotFoundException {
+    public ResponseEntity<Void> deleteKommentarForInfrastruktureinrichtung(@PathVariable @NotNull final UUID id)
+        throws EntityNotFoundException {
         final var kommentar = this.kommentarService.getKommentarEntityById(id);
         // Überprüfen ob der Kommentar zu einer Infrastruktureinrichtung gehört
         if (kommentar.getInfrastruktureinrichtung() == null) {

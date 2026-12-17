@@ -40,42 +40,42 @@ class VerortungMigrationTest {
     private static final String EINRICHTUNG = UUID.randomUUID().toString();
 
     private static final String SQUARE = """
-    {"type":"MultiPolygon","coordinates":[[[[11.0,48.0],[11.1,48.0],[11.1,48.1],[11.0,48.1],[11.0,48.0]]]]}""";
+        {"type":"MultiPolygon","coordinates":[[[[11.0,48.0],[11.1,48.0],[11.1,48.1],[11.0,48.1],[11.0,48.0]]]]}""";
 
     /** Zwei Teilflächen, die erste hat ein Loch. Der geometrische Schwerpunkt läge im Loch. */
     private static final String MULTI_PART = """
-    {"type":"MultiPolygon","coordinates":[
-      [[[11.0,48.0],[11.1,48.0],[11.1,48.1],[11.0,48.1],[11.0,48.0]],
-       [[11.01,48.01],[11.01,48.09],[11.09,48.09],[11.09,48.01],[11.01,48.01]]],
-      [[[11.2,48.2],[11.3,48.2],[11.3,48.3],[11.2,48.3],[11.2,48.2]]]]}""";
+        {"type":"MultiPolygon","coordinates":[
+          [[[11.0,48.0],[11.1,48.0],[11.1,48.1],[11.0,48.1],[11.0,48.0]],
+           [[11.01,48.01],[11.01,48.09],[11.09,48.09],[11.09,48.01],[11.01,48.01]]],
+          [[[11.2,48.2],[11.3,48.2],[11.3,48.3],[11.2,48.3],[11.2,48.2]]]]}""";
 
     private static final String FULL_VERORTUNG = """
-    {"multiPolygon":%1$s,
-     "centroid":{"type":"Point","coordinates":[1,2]},
-     "centroidUtm":{"zone":"32U","east":1,"north":2},
-     "stadtbezirke":[{"nummer":"09","name":"Neuhausen","multiPolygon":%2$s}],
-     "bezirksteile":[{"nummer":"09.1","multiPolygon":%2$s}],
-     "viertel":[{"nummer":"09.1.1","flaecheQm":1000,"multiPolygon":%2$s}],
-     "gemarkungen":[{"nummer":1900,"name":"Gemarkung","multiPolygon":%2$s,"flurstuecke":[
-        {"nummer":"19001","zaehler":19001,"nenner":null,"gemarkungNummer":1900,"flaecheQm":10,"multiPolygon":%2$s},
-        {"nummer":"1900/2","zaehler":1900,"nenner":2,"gemarkungNummer":null,"multiPolygon":%2$s},
-        {"nummer":"1900/2","zaehler":1900,"nenner":2,"gemarkungNummer":1900,"flaecheQm":20,"multiPolygon":%2$s}]}],
-     "kitaplanungsbereiche":[{"kitaPlb":200,"kitaPlbT":"zwei","multiPolygon":%2$s},{"kitaPlb":100,"kitaPlbT":"eins","multiPolygon":%2$s}],
-     "grundschulsprengel":[{"nummer":101,"multiPolygon":%2$s}],
-     "mittelschulsprengel":[{"nummer":201,"multiPolygon":%2$s}]}""".formatted(MULTI_PART, SQUARE);
+        {"multiPolygon":%1$s,
+         "centroid":{"type":"Point","coordinates":[1,2]},
+         "centroidUtm":{"zone":"32U","east":1,"north":2},
+         "stadtbezirke":[{"nummer":"09","name":"Neuhausen","multiPolygon":%2$s}],
+         "bezirksteile":[{"nummer":"09.1","multiPolygon":%2$s}],
+         "viertel":[{"nummer":"09.1.1","flaecheQm":1000,"multiPolygon":%2$s}],
+         "gemarkungen":[{"nummer":1900,"name":"Gemarkung","multiPolygon":%2$s,"flurstuecke":[
+            {"nummer":"19001","zaehler":19001,"nenner":null,"gemarkungNummer":1900,"flaecheQm":10,"multiPolygon":%2$s},
+            {"nummer":"1900/2","zaehler":1900,"nenner":2,"gemarkungNummer":null,"multiPolygon":%2$s},
+            {"nummer":"1900/2","zaehler":1900,"nenner":2,"gemarkungNummer":1900,"flaecheQm":20,"multiPolygon":%2$s}]}],
+         "kitaplanungsbereiche":[{"kitaPlb":200,"kitaPlbT":"zwei","multiPolygon":%2$s},{"kitaPlb":100,"kitaPlbT":"eins","multiPolygon":%2$s}],
+         "grundschulsprengel":[{"nummer":101,"multiPolygon":%2$s}],
+         "mittelschulsprengel":[{"nummer":201,"multiPolygon":%2$s}]}""".formatted(MULTI_PART, SQUARE);
 
     private static final String ONLY_UMGRIFF = """
-    {"multiPolygon":%s,"stadtbezirke":[],"bezirksteile":[],"viertel":[],"gemarkungen":[],
-     "kitaplanungsbereiche":[],"grundschulsprengel":[],"mittelschulsprengel":[]}""".formatted(SQUARE);
+        {"multiPolygon":%s,"stadtbezirke":[],"bezirksteile":[],"viertel":[],"gemarkungen":[],
+         "kitaplanungsbereiche":[],"grundschulsprengel":[],"mittelschulsprengel":[]}""".formatted(SQUARE);
 
     private static final String WITHOUT_UMGRIFF = """
-    {"multiPolygon":null,"stadtbezirke":[{"nummer":"01","name":"Altstadt","multiPolygon":%s}]}""".formatted(SQUARE);
+        {"multiPolygon":null,"stadtbezirke":[{"nummer":"01","name":"Altstadt","multiPolygon":%s}]}""".formatted(SQUARE);
 
     private static final String POINT = """
-    {"point":{"type":"Point","coordinates":[11.5,48.1]},"pointUtm":{"zone":"32U","east":1,"north":2},
-     "stadtbezirke":[{"nummer":"05","name":"Au","multiPolygon":%s}],"viertel":null,"gemarkungen":null}""".formatted(
-        SQUARE
-    );
+        {"point":{"type":"Point","coordinates":[11.5,48.1]},"pointUtm":{"zone":"32U","east":1,"north":2},
+         "stadtbezirke":[{"nummer":"05","name":"Au","multiPolygon":%s}],"viertel":null,"gemarkungen":null}""".formatted(
+            SQUARE
+        );
 
     private static JdbcTemplate jdbc;
 
@@ -199,9 +199,10 @@ class VerortungMigrationTest {
         // Der alte Platzhalter-Schwerpunkt ist überschrieben.
         assertThat(
             queryLong(
-                "SELECT ((verortung -> 'centroidUtm' ->> 'east')::numeric)::bigint FROM isidbuser.bauvorhaben WHERE id = ?",
-                BAUVORHABEN
-            ) > 1000,
+                    "SELECT ((verortung -> 'centroidUtm' ->> 'east')::numeric)::bigint FROM isidbuser.bauvorhaben WHERE id = ?",
+                    BAUVORHABEN
+                ) >
+                1000,
             is(true)
         );
     }
@@ -302,8 +303,8 @@ class VerortungMigrationTest {
             """
             {"multiPolygon":%s,"gemarkungen":[{"nummer":1900,"flurstuecke":[{"nummer":"1","multiPolygon":
               {"type":"MultiPolygon","coordinates":[[[[11.0,48.0],[11.1],[11.1,48.1],[11.0,48.0]]]]}}]}]}""".formatted(
-                SQUARE
-            )
+                    SQUARE
+                )
         );
         bauvorhaben(database, ordinateNull, umgriff("[[[[11.0,48.0],[11.1,null],[11.1,48.1],[11.0,48.0]]]]"));
         bauvorhaben(database, ordinateText, umgriff("[[[[11.0,48.0],[\"11.1\",48.0],[11.1,48.1],[11.0,48.0]]]]"));
@@ -331,13 +332,13 @@ class VerortungMigrationTest {
         final var different = UUID.randomUUID().toString();
         final var same = UUID.randomUUID().toString();
         final var flurstuecke = """
-        {"multiPolygon":%s,"gemarkungen":[{"nummer":1900,"flurstuecke":[
-          {"nummer":"7","zaehler":7,"multiPolygon":%s},
-          {"nummer":"7","zaehler":7,"gemarkungNummer":1900,"multiPolygon":%s}]}]}""";
+            {"multiPolygon":%s,"gemarkungen":[{"nummer":1900,"flurstuecke":[
+              {"nummer":"7","zaehler":7,"multiPolygon":%s},
+              {"nummer":"7","zaehler":7,"gemarkungNummer":1900,"multiPolygon":%s}]}]}""";
         final var shifted = """
-        {"type":"MultiPolygon","coordinates":[[[[11.1,48.0],[11.1,48.1],[11.0,48.1],[11.0,48.0],[11.1,48.0]]]]}""";
+            {"type":"MultiPolygon","coordinates":[[[[11.1,48.0],[11.1,48.1],[11.0,48.1],[11.0,48.0],[11.1,48.0]]]]}""";
         final var other = """
-        {"type":"MultiPolygon","coordinates":[[[[12.0,48.0],[12.1,48.0],[12.1,48.1],[12.0,48.0]]]]}""";
+            {"type":"MultiPolygon","coordinates":[[[[12.0,48.0],[12.1,48.0],[12.1,48.1],[12.0,48.0]]]]}""";
         bauvorhaben(database, different, flurstuecke.formatted(SQUARE, SQUARE, other));
         bauvorhaben(database, same, flurstuecke.formatted(SQUARE, SQUARE, shifted));
 

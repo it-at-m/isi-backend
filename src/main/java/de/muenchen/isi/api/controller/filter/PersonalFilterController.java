@@ -81,8 +81,7 @@ public class PersonalFilterController {
         }
     )
     public PersonalFilterResponseDto getByFilterID(@PathVariable @NotNull UUID filterId)
-        throws EntityNotFoundException, UserRoleNotAllowedException
-    {
+        throws EntityNotFoundException, UserRoleNotAllowedException {
         var responseModel = personalFilterService.getByFilterID(filterId);
         return personalFilterApiMapper.model2Dto(responseModel);
     }
@@ -185,8 +184,7 @@ public class PersonalFilterController {
     @Transactional(rollbackFor = OptimisticLockingException.class)
     @DeleteMapping("/delete/{filterId}")
     public void deleteFilter(@PathVariable UUID filterId)
-        throws EntityNotFoundException, UserRoleNotAllowedException, OptimisticLockingException
-    {
+        throws EntityNotFoundException, UserRoleNotAllowedException, OptimisticLockingException {
         personalFilterService.delete(filterId);
     }
 }

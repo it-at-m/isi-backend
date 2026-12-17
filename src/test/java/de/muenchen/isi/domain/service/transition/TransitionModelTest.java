@@ -77,14 +77,7 @@ public class TransitionModelTest {
     @Transactional
     @MockCustomUser
     void possibleTransitionsAngelegtAndRoleAdmin()
-        throws
-            UniqueViolationException,
-            OptimisticLockingException,
-            EntityNotFoundException,
-            CalculationException,
-            ReportingException,
-            UserRoleNotAllowedException
-    {
+        throws UniqueViolationException, OptimisticLockingException, EntityNotFoundException, CalculationException, ReportingException, UserRoleNotAllowedException {
         AbfrageModel abfrage = TestData.createBauleitplanverfahrenModel();
         abfrage = this.abfrageService.save(abfrage);
         abfrage.setStatusAbfrage(StatusAbfrage.ANGELEGT);
@@ -108,14 +101,7 @@ public class TransitionModelTest {
     @Transactional
     @MockCustomUser(roles = { "sachbearbeitung" })
     void possibleTransitionsAngelegtAndRoleSachbearbeitung()
-        throws
-            UniqueViolationException,
-            OptimisticLockingException,
-            EntityNotFoundException,
-            CalculationException,
-            ReportingException,
-            UserRoleNotAllowedException
-    {
+        throws UniqueViolationException, OptimisticLockingException, EntityNotFoundException, CalculationException, ReportingException, UserRoleNotAllowedException {
         AbfrageModel abfrage = TestData.createBauleitplanverfahrenModel();
         abfrage = this.abfrageService.save(abfrage);
         abfrage.setStatusAbfrage(StatusAbfrage.ANGELEGT);
@@ -132,14 +118,7 @@ public class TransitionModelTest {
     @Transactional
     @MockCustomUser(roles = { "abfrageerstellung" })
     void possibleTransitionsAngelegtAndRoleAbfrageerstellung()
-        throws
-            UniqueViolationException,
-            OptimisticLockingException,
-            EntityNotFoundException,
-            CalculationException,
-            ReportingException,
-            UserRoleNotAllowedException
-    {
+        throws UniqueViolationException, OptimisticLockingException, EntityNotFoundException, CalculationException, ReportingException, UserRoleNotAllowedException {
         AbfrageModel abfrage = TestData.createBauleitplanverfahrenModel();
         abfrage = this.abfrageService.save(abfrage);
         abfrage.setStatusAbfrage(StatusAbfrage.ANGELEGT);
@@ -163,13 +142,7 @@ public class TransitionModelTest {
     @Transactional
     @MockCustomUser(roles = { "anwender" })
     void possibleTransitionsAngelegtAndRoleAnwender()
-        throws
-            UniqueViolationException,
-            OptimisticLockingException,
-            EntityNotFoundException,
-            CalculationException,
-            ReportingException
-    {
+        throws UniqueViolationException, OptimisticLockingException, EntityNotFoundException, CalculationException, ReportingException {
         AbfrageModel abfrage = TestData.createBauleitplanverfahrenModel();
         abfrage = this.abfrageService.save(abfrage);
         abfrage.setStatusAbfrage(StatusAbfrage.ANGELEGT);
@@ -185,14 +158,7 @@ public class TransitionModelTest {
     @Transactional
     @MockCustomUser
     void possibleTransitionsUebermitteltZurBearbeitungAndRoleAdmin()
-        throws
-            UniqueViolationException,
-            OptimisticLockingException,
-            EntityNotFoundException,
-            CalculationException,
-            ReportingException,
-            UserRoleNotAllowedException
-    {
+        throws UniqueViolationException, OptimisticLockingException, EntityNotFoundException, CalculationException, ReportingException, UserRoleNotAllowedException {
         AbfrageModel abfrage = TestData.createBauleitplanverfahrenModel();
         abfrage = this.abfrageService.save(abfrage);
         abfrage.setStatusAbfrage(StatusAbfrage.UEBERMITTELT_ZUR_BEARBEITUNG);
@@ -237,14 +203,7 @@ public class TransitionModelTest {
     @Transactional
     @MockCustomUser(roles = { "sachbearbeitung" })
     void possibleTransitionsUebermitteltZurBearbeitungAndRoleSachbearbeitung()
-        throws
-            UniqueViolationException,
-            OptimisticLockingException,
-            EntityNotFoundException,
-            CalculationException,
-            ReportingException,
-            UserRoleNotAllowedException
-    {
+        throws UniqueViolationException, OptimisticLockingException, EntityNotFoundException, CalculationException, ReportingException, UserRoleNotAllowedException {
         AbfrageModel abfrage = TestData.createBauleitplanverfahrenModel();
         abfrage = this.abfrageService.save(abfrage);
         abfrage.setStatusAbfrage(StatusAbfrage.UEBERMITTELT_ZUR_BEARBEITUNG);
@@ -290,14 +249,7 @@ public class TransitionModelTest {
     @Transactional
     @MockCustomUser(roles = { "abfrageerstellung" })
     void possibleTransitionsUebermitteltZurBearbeitungAndRoleAbfrageerstellung()
-        throws
-            UniqueViolationException,
-            OptimisticLockingException,
-            EntityNotFoundException,
-            CalculationException,
-            ReportingException,
-            UserRoleNotAllowedException
-    {
+        throws UniqueViolationException, OptimisticLockingException, EntityNotFoundException, CalculationException, ReportingException, UserRoleNotAllowedException {
         AbfrageModel abfrage = TestData.createBauleitplanverfahrenModel();
         abfrage = this.abfrageService.save(abfrage);
         abfrage.setStatusAbfrage(StatusAbfrage.UEBERMITTELT_ZUR_BEARBEITUNG);
@@ -314,13 +266,7 @@ public class TransitionModelTest {
     @Transactional
     @MockCustomUser(roles = { "anwender" })
     void possibleTransitionsUebermitteltZurBearbeitungAndRoleAnwender()
-        throws
-            UniqueViolationException,
-            OptimisticLockingException,
-            EntityNotFoundException,
-            CalculationException,
-            ReportingException
-    {
+        throws UniqueViolationException, OptimisticLockingException, EntityNotFoundException, CalculationException, ReportingException {
         AbfrageModel abfrage = TestData.createBauleitplanverfahrenModel();
         abfrage = this.abfrageService.save(abfrage);
         abfrage.setStatusAbfrage(StatusAbfrage.UEBERMITTELT_ZUR_BEARBEITUNG);
@@ -336,14 +282,7 @@ public class TransitionModelTest {
     @Transactional
     @MockCustomUser
     void possibleTransitionsStartBearbeitungAndRoleAdmin()
-        throws
-            UniqueViolationException,
-            OptimisticLockingException,
-            EntityNotFoundException,
-            CalculationException,
-            ReportingException,
-            UserRoleNotAllowedException
-    {
+        throws UniqueViolationException, OptimisticLockingException, EntityNotFoundException, CalculationException, ReportingException, UserRoleNotAllowedException {
         AbfrageModel abfrage = TestData.createBauleitplanverfahrenModel();
         abfrage = this.abfrageService.save(abfrage);
         abfrage.setStatusAbfrage(StatusAbfrage.START_BEARBEITUNG);
@@ -398,14 +337,7 @@ public class TransitionModelTest {
     @Transactional
     @MockCustomUser(roles = { "sachbearbeitung" })
     void possibleTransitionsStartBearbeitungAndRoleSachbearbeitung()
-        throws
-            UniqueViolationException,
-            OptimisticLockingException,
-            EntityNotFoundException,
-            CalculationException,
-            ReportingException,
-            UserRoleNotAllowedException
-    {
+        throws UniqueViolationException, OptimisticLockingException, EntityNotFoundException, CalculationException, ReportingException, UserRoleNotAllowedException {
         AbfrageModel abfrage = TestData.createBauleitplanverfahrenModel();
         abfrage = this.abfrageService.save(abfrage);
         abfrage.setStatusAbfrage(StatusAbfrage.START_BEARBEITUNG);
@@ -459,14 +391,7 @@ public class TransitionModelTest {
     @Transactional
     @MockCustomUser(roles = { "abfrageerstellung" })
     void possibleTransitionsStartBearbeitungAndRoleAbfrageerstellung()
-        throws
-            UniqueViolationException,
-            OptimisticLockingException,
-            EntityNotFoundException,
-            CalculationException,
-            ReportingException,
-            UserRoleNotAllowedException
-    {
+        throws UniqueViolationException, OptimisticLockingException, EntityNotFoundException, CalculationException, ReportingException, UserRoleNotAllowedException {
         AbfrageModel abfrage = TestData.createBauleitplanverfahrenModel();
         abfrage = this.abfrageService.save(abfrage);
         abfrage.setStatusAbfrage(StatusAbfrage.START_BEARBEITUNG);
@@ -483,13 +408,7 @@ public class TransitionModelTest {
     @Transactional
     @MockCustomUser(roles = { "anwender" })
     void possibleTransitionsStartBearbeitungAndRoleAnwender()
-        throws
-            UniqueViolationException,
-            OptimisticLockingException,
-            EntityNotFoundException,
-            CalculationException,
-            ReportingException
-    {
+        throws UniqueViolationException, OptimisticLockingException, EntityNotFoundException, CalculationException, ReportingException {
         AbfrageModel abfrage = TestData.createBauleitplanverfahrenModel();
         abfrage = this.abfrageService.save(abfrage);
         abfrage.setStatusAbfrage(StatusAbfrage.START_BEARBEITUNG);
@@ -505,14 +424,7 @@ public class TransitionModelTest {
     @Transactional
     @MockCustomUser
     void possibleTransitionsBearbeitungFachreferateAndRoleAdmin()
-        throws
-            UniqueViolationException,
-            OptimisticLockingException,
-            EntityNotFoundException,
-            CalculationException,
-            ReportingException,
-            UserRoleNotAllowedException
-    {
+        throws UniqueViolationException, OptimisticLockingException, EntityNotFoundException, CalculationException, ReportingException, UserRoleNotAllowedException {
         AbfrageModel abfrage = TestData.createBauleitplanverfahrenModel();
         abfrage = this.abfrageService.save(abfrage);
         abfrage.setStatusAbfrage(StatusAbfrage.EINPFLEGEN_BEDARFSMELDUNG);
@@ -558,14 +470,7 @@ public class TransitionModelTest {
     @Transactional
     @MockCustomUser(roles = { "sachbearbeitung" })
     void possibleTransitionsEinpflegenBedarfsmeldungAndRoleSachbearbeitung()
-        throws
-            UniqueViolationException,
-            OptimisticLockingException,
-            EntityNotFoundException,
-            CalculationException,
-            ReportingException,
-            UserRoleNotAllowedException
-    {
+        throws UniqueViolationException, OptimisticLockingException, EntityNotFoundException, CalculationException, ReportingException, UserRoleNotAllowedException {
         AbfrageModel abfrage = TestData.createBauleitplanverfahrenModel();
         abfrage = this.abfrageService.save(abfrage);
         abfrage.setStatusAbfrage(StatusAbfrage.EINPFLEGEN_BEDARFSMELDUNG);
@@ -610,14 +515,7 @@ public class TransitionModelTest {
     @Transactional
     @MockCustomUser(roles = { "abfrageerstellung" })
     void possibleTransitionsEinpflegenBedarfsmeldungAndRoleAbfrageerstellung()
-        throws
-            UniqueViolationException,
-            OptimisticLockingException,
-            EntityNotFoundException,
-            CalculationException,
-            ReportingException,
-            UserRoleNotAllowedException
-    {
+        throws UniqueViolationException, OptimisticLockingException, EntityNotFoundException, CalculationException, ReportingException, UserRoleNotAllowedException {
         AbfrageModel abfrage = TestData.createBauleitplanverfahrenModel();
         abfrage = this.abfrageService.save(abfrage);
         abfrage.setStatusAbfrage(StatusAbfrage.EINPFLEGEN_BEDARFSMELDUNG);
@@ -634,13 +532,7 @@ public class TransitionModelTest {
     @Transactional
     @MockCustomUser(roles = { "anwender" })
     void possibleTransitionsEinpflegenBedarfsmeldungAndRoleAnwender()
-        throws
-            UniqueViolationException,
-            OptimisticLockingException,
-            EntityNotFoundException,
-            CalculationException,
-            ReportingException
-    {
+        throws UniqueViolationException, OptimisticLockingException, EntityNotFoundException, CalculationException, ReportingException {
         AbfrageModel abfrage = TestData.createBauleitplanverfahrenModel();
         abfrage = this.abfrageService.save(abfrage);
         abfrage.setStatusAbfrage(StatusAbfrage.EINPFLEGEN_BEDARFSMELDUNG);
@@ -656,14 +548,7 @@ public class TransitionModelTest {
     @Transactional
     @MockCustomUser
     void possibleTransitionsEinplanungBedarfeAndRoleAdmin()
-        throws
-            UniqueViolationException,
-            OptimisticLockingException,
-            EntityNotFoundException,
-            CalculationException,
-            ReportingException,
-            UserRoleNotAllowedException
-    {
+        throws UniqueViolationException, OptimisticLockingException, EntityNotFoundException, CalculationException, ReportingException, UserRoleNotAllowedException {
         AbfrageModel abfrage = TestData.createBauleitplanverfahrenModel();
         abfrage = this.abfrageService.save(abfrage);
         abfrage.setStatusAbfrage(StatusAbfrage.EINPLANUNG_BEDARFE);
@@ -700,14 +585,7 @@ public class TransitionModelTest {
     @Transactional
     @MockCustomUser(roles = { "sachbearbeitung" })
     void possibleTransitionsEinplanungBedarfeAndRoleSachbearbeitung()
-        throws
-            UniqueViolationException,
-            OptimisticLockingException,
-            EntityNotFoundException,
-            CalculationException,
-            ReportingException,
-            UserRoleNotAllowedException
-    {
+        throws UniqueViolationException, OptimisticLockingException, EntityNotFoundException, CalculationException, ReportingException, UserRoleNotAllowedException {
         AbfrageModel abfrage = TestData.createBauleitplanverfahrenModel();
         abfrage = this.abfrageService.save(abfrage);
         abfrage.setStatusAbfrage(StatusAbfrage.EINPLANUNG_BEDARFE);
@@ -735,14 +613,7 @@ public class TransitionModelTest {
     @Transactional
     @MockCustomUser(roles = { "abfrageerstellung" })
     void possibleTransitionsEinplanungBedarfeAndRoleAbfrageerstellung()
-        throws
-            UniqueViolationException,
-            OptimisticLockingException,
-            EntityNotFoundException,
-            CalculationException,
-            ReportingException,
-            UserRoleNotAllowedException
-    {
+        throws UniqueViolationException, OptimisticLockingException, EntityNotFoundException, CalculationException, ReportingException, UserRoleNotAllowedException {
         AbfrageModel abfrage = TestData.createBauleitplanverfahrenModel();
         abfrage = this.abfrageService.save(abfrage);
         abfrage.setStatusAbfrage(StatusAbfrage.EINPLANUNG_BEDARFE);
@@ -770,13 +641,7 @@ public class TransitionModelTest {
     @Transactional
     @MockCustomUser(roles = { "anwender" })
     void possibleTransitionsEinplanungBedarfeAndRoleAnwender()
-        throws
-            UniqueViolationException,
-            OptimisticLockingException,
-            EntityNotFoundException,
-            CalculationException,
-            ReportingException
-    {
+        throws UniqueViolationException, OptimisticLockingException, EntityNotFoundException, CalculationException, ReportingException {
         AbfrageModel abfrage = TestData.createBauleitplanverfahrenModel();
         abfrage = this.abfrageService.save(abfrage);
         abfrage.setStatusAbfrage(StatusAbfrage.EINPLANUNG_BEDARFE);
@@ -792,14 +657,7 @@ public class TransitionModelTest {
     @Transactional
     @MockCustomUser
     void possibleTransitionsErledigtMitFachreferateRoleAdmin()
-        throws
-            UniqueViolationException,
-            OptimisticLockingException,
-            EntityNotFoundException,
-            CalculationException,
-            ReportingException,
-            UserRoleNotAllowedException
-    {
+        throws UniqueViolationException, OptimisticLockingException, EntityNotFoundException, CalculationException, ReportingException, UserRoleNotAllowedException {
         AbfrageModel abfrage = TestData.createBauleitplanverfahrenModel();
         abfrage = this.abfrageService.save(abfrage);
         abfrage.setStatusAbfrage(StatusAbfrage.ERLEDIGT_MIT_FACHREFERAT);
@@ -828,14 +686,7 @@ public class TransitionModelTest {
     @Transactional
     @MockCustomUser
     void possibleTransitionsErledigtOhneFachreferateRoleAdmin()
-        throws
-            UniqueViolationException,
-            OptimisticLockingException,
-            EntityNotFoundException,
-            CalculationException,
-            ReportingException,
-            UserRoleNotAllowedException
-    {
+        throws UniqueViolationException, OptimisticLockingException, EntityNotFoundException, CalculationException, ReportingException, UserRoleNotAllowedException {
         AbfrageModel abfrage = TestData.createBauleitplanverfahrenModel();
         abfrage = this.abfrageService.save(abfrage);
         abfrage.setStatusAbfrage(StatusAbfrage.ERLEDIGT_OHNE_FACHREFERAT);
@@ -864,14 +715,7 @@ public class TransitionModelTest {
     @Transactional
     @MockCustomUser(roles = { "sachbearbeitung" })
     void possibleTransitionsErledigtMitFachRoleSachbearbeitung()
-        throws
-            UniqueViolationException,
-            OptimisticLockingException,
-            EntityNotFoundException,
-            CalculationException,
-            ReportingException,
-            UserRoleNotAllowedException
-    {
+        throws UniqueViolationException, OptimisticLockingException, EntityNotFoundException, CalculationException, ReportingException, UserRoleNotAllowedException {
         AbfrageModel abfrage = TestData.createBauleitplanverfahrenModel();
         abfrage = this.abfrageService.save(abfrage);
         abfrage.setStatusAbfrage(StatusAbfrage.ERLEDIGT_MIT_FACHREFERAT);
@@ -900,14 +744,7 @@ public class TransitionModelTest {
     @Transactional
     @MockCustomUser(roles = { "sachbearbeitung" })
     void possibleTransitionsErledigtOhneFachreferatRoleSachbearbeitung()
-        throws
-            UniqueViolationException,
-            OptimisticLockingException,
-            EntityNotFoundException,
-            CalculationException,
-            ReportingException,
-            UserRoleNotAllowedException
-    {
+        throws UniqueViolationException, OptimisticLockingException, EntityNotFoundException, CalculationException, ReportingException, UserRoleNotAllowedException {
         AbfrageModel abfrage = TestData.createBauleitplanverfahrenModel();
         abfrage = this.abfrageService.save(abfrage);
         abfrage.setStatusAbfrage(StatusAbfrage.ERLEDIGT_OHNE_FACHREFERAT);
@@ -936,14 +773,7 @@ public class TransitionModelTest {
     @Transactional
     @MockCustomUser(roles = { "abfrageerstellung" })
     void possibleTransitionsErledigtOhneFachreferatRoleAbfrageerstellung()
-        throws
-            UniqueViolationException,
-            OptimisticLockingException,
-            EntityNotFoundException,
-            CalculationException,
-            ReportingException,
-            UserRoleNotAllowedException
-    {
+        throws UniqueViolationException, OptimisticLockingException, EntityNotFoundException, CalculationException, ReportingException, UserRoleNotAllowedException {
         AbfrageModel abfrage = TestData.createBauleitplanverfahrenModel();
         abfrage = this.abfrageService.save(abfrage);
         abfrage.setStatusAbfrage(StatusAbfrage.ERLEDIGT_OHNE_FACHREFERAT);
@@ -960,14 +790,7 @@ public class TransitionModelTest {
     @Transactional
     @MockCustomUser(roles = { "abfrageerstellung" })
     void possibleTransitionsErledigtMitFachreferatRoleAbfrageerstellung()
-        throws
-            UniqueViolationException,
-            OptimisticLockingException,
-            EntityNotFoundException,
-            CalculationException,
-            ReportingException,
-            UserRoleNotAllowedException
-    {
+        throws UniqueViolationException, OptimisticLockingException, EntityNotFoundException, CalculationException, ReportingException, UserRoleNotAllowedException {
         AbfrageModel abfrage = TestData.createBauleitplanverfahrenModel();
         abfrage = this.abfrageService.save(abfrage);
         abfrage.setStatusAbfrage(StatusAbfrage.ERLEDIGT_MIT_FACHREFERAT);
@@ -984,14 +807,7 @@ public class TransitionModelTest {
     @Transactional
     @MockCustomUser(roles = { "anwender" })
     void possibleTransitionsErledigtOhneFachreferateRoleAnwender()
-        throws
-            UniqueViolationException,
-            OptimisticLockingException,
-            EntityNotFoundException,
-            CalculationException,
-            ReportingException,
-            UserRoleNotAllowedException
-    {
+        throws UniqueViolationException, OptimisticLockingException, EntityNotFoundException, CalculationException, ReportingException, UserRoleNotAllowedException {
         AbfrageModel abfrage = TestData.createBauleitplanverfahrenModel();
         abfrage = this.abfrageService.save(abfrage);
         abfrage.setStatusAbfrage(StatusAbfrage.ERLEDIGT_OHNE_FACHREFERAT);
@@ -1008,14 +824,7 @@ public class TransitionModelTest {
     @Transactional
     @MockCustomUser(roles = { "anwender" })
     void possibleTransitionsErledigtMitFachreferateRoleAnwender()
-        throws
-            UniqueViolationException,
-            OptimisticLockingException,
-            EntityNotFoundException,
-            CalculationException,
-            ReportingException,
-            UserRoleNotAllowedException
-    {
+        throws UniqueViolationException, OptimisticLockingException, EntityNotFoundException, CalculationException, ReportingException, UserRoleNotAllowedException {
         AbfrageModel abfrage = TestData.createBauleitplanverfahrenModel();
         abfrage = this.abfrageService.save(abfrage);
         abfrage.setStatusAbfrage(StatusAbfrage.ERLEDIGT_MIT_FACHREFERAT);
@@ -1032,14 +841,7 @@ public class TransitionModelTest {
     @Transactional
     @MockCustomUser
     void possibleTransitionsAbbruchRoleAdmin()
-        throws
-            UniqueViolationException,
-            OptimisticLockingException,
-            EntityNotFoundException,
-            CalculationException,
-            ReportingException,
-            UserRoleNotAllowedException
-    {
+        throws UniqueViolationException, OptimisticLockingException, EntityNotFoundException, CalculationException, ReportingException, UserRoleNotAllowedException {
         final var uuid = this.createAbfrageWithStatus(StatusAbfrage.ABBRUCH);
 
         List<TransitionModel> possibleTransitions =
@@ -1053,14 +855,7 @@ public class TransitionModelTest {
     @Transactional
     @MockCustomUser(roles = { "sachbearbeitung" })
     void possibleTransitionsAbbruchRoleSachbearbeitung()
-        throws
-            UniqueViolationException,
-            OptimisticLockingException,
-            EntityNotFoundException,
-            CalculationException,
-            ReportingException,
-            UserRoleNotAllowedException
-    {
+        throws UniqueViolationException, OptimisticLockingException, EntityNotFoundException, CalculationException, ReportingException, UserRoleNotAllowedException {
         final var uuid = this.createAbfrageWithStatus(StatusAbfrage.ABBRUCH);
 
         List<TransitionModel> possibleTransitions =
@@ -1074,14 +869,7 @@ public class TransitionModelTest {
     @Transactional
     @MockCustomUser(roles = { "abfrageerstellung" })
     void possibleTransitionsAbbruchRoleAbfrageerstellung()
-        throws
-            UniqueViolationException,
-            OptimisticLockingException,
-            EntityNotFoundException,
-            CalculationException,
-            ReportingException,
-            UserRoleNotAllowedException
-    {
+        throws UniqueViolationException, OptimisticLockingException, EntityNotFoundException, CalculationException, ReportingException, UserRoleNotAllowedException {
         final var uuid = this.createAbfrageWithStatus(StatusAbfrage.ABBRUCH);
 
         List<TransitionModel> possibleTransitions =
@@ -1094,14 +882,7 @@ public class TransitionModelTest {
     @Transactional
     @MockCustomUser(roles = { "anwender" })
     void possibleTransitionsAbbruchRoleAnwender()
-        throws
-            UniqueViolationException,
-            OptimisticLockingException,
-            EntityNotFoundException,
-            CalculationException,
-            ReportingException,
-            UserRoleNotAllowedException
-    {
+        throws UniqueViolationException, OptimisticLockingException, EntityNotFoundException, CalculationException, ReportingException, UserRoleNotAllowedException {
         final var uuid = this.createAbfrageWithStatus(StatusAbfrage.ABBRUCH);
 
         Assertions.assertThrows(UserRoleNotAllowedException.class, () ->
@@ -1110,13 +891,7 @@ public class TransitionModelTest {
     }
 
     private UUID createAbfrageWithStatus(final StatusAbfrage statusAbfrage)
-        throws
-            UniqueViolationException,
-            OptimisticLockingException,
-            EntityNotFoundException,
-            CalculationException,
-            ReportingException
-    {
+        throws UniqueViolationException, OptimisticLockingException, EntityNotFoundException, CalculationException, ReportingException {
         AbfrageModel abfrage = this.abfrageService.save(TestData.createBauleitplanverfahrenModel());
         abfrage.setStatusAbfrage(statusAbfrage);
         return this.abfrageService.save(abfrage).getId();
