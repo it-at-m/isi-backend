@@ -535,8 +535,9 @@ public class InfrastrukturbedarfService {
      * @return die Altersklasse des Einrichtungstyps.
      * @throws CalculationException falls für den Einrichtungstyp keine Bedarfsberechnung vorgesehen ist.
      */
-    protected Altersklasse getAltersklasse(final InfrastruktureinrichtungTyp einrichtungstyp)
-        throws CalculationException {
+    protected Altersklasse getAltersklasse(
+        final InfrastruktureinrichtungTyp einrichtungstyp
+    ) throws CalculationException {
         return switch (einrichtungstyp) {
             case KINDERKRIPPE -> Altersklasse.NULL_ZWEI;
             case KINDERGARTEN -> Altersklasse.DREI_SECHSEINHALB;

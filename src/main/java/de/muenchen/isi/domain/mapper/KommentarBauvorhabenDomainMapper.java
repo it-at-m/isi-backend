@@ -28,8 +28,10 @@ public abstract class KommentarBauvorhabenDomainMapper {
     public abstract Kommentar model2Entity(final KommentarBauvorhabenModel model) throws EntityNotFoundException;
 
     @AfterMapping
-    void afterMappingModel2Entity(final KommentarBauvorhabenModel model, @MappingTarget final Kommentar entity)
-        throws EntityNotFoundException {
+    void afterMappingModel2Entity(
+        final KommentarBauvorhabenModel model,
+        @MappingTarget final Kommentar entity
+    ) throws EntityNotFoundException {
         if (ObjectUtils.isNotEmpty(model.getBauvorhaben())) {
             // Es wird nur eine Referenz gesetzt, um nicht den gesamten Objektgraphen der referenzierten Entität zu laden.
             if (!bauvorhabenRepository.existsById(model.getBauvorhaben())) {

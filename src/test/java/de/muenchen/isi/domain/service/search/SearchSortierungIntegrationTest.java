@@ -59,8 +59,9 @@ class SearchSortierungIntegrationTest {
     @ParameterizedTest
     @Transactional
     @EnumSource(SortOrder.class)
-    void sortiertAbfragenVorhabenUndInfrastruktureinrichtungenNachBearbeitungsfrist(final SortOrder sortOrder)
-        throws Exception {
+    void sortiertAbfragenVorhabenUndInfrastruktureinrichtungenNachBearbeitungsfrist(
+        final SortOrder sortOrder
+    ) throws Exception {
         final var query = new SearchQueryAndSortingModel();
         query.setSelectBauleitplanverfahren(true);
         query.setSelectBaugenehmigungsverfahren(true);

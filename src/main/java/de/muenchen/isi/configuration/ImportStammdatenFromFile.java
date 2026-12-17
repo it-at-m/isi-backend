@@ -36,12 +36,12 @@ public class ImportStammdatenFromFile implements CommandLineRunner {
 
     public ImportStammdatenFromFile(
         @Value("${stammdaten.csv-locations.import-files:false}") final Boolean importCsvFiles,
-        @Value("${stammdaten.csv-locations.sobon-orientierungswerte-sozialinfrastruktur}") final List<
-            String
-        > csvSobonOrientierungswertSozialeInfrastruktur,
-        @Value("${stammdaten.csv-locations.staedtebauliche-orientierungswerte}") final List<
-            String
-        > csvStaedtebaulicheOrientierungswerte,
+        @Value(
+            "${stammdaten.csv-locations.sobon-orientierungswerte-sozialinfrastruktur}"
+        ) final List<String> csvSobonOrientierungswertSozialeInfrastruktur,
+        @Value(
+            "${stammdaten.csv-locations.staedtebauliche-orientierungswerte}"
+        ) final List<String> csvStaedtebaulicheOrientierungswerte,
         final StammdatenImportService stammdatenImportService,
         final SobonOrientierungswertSozialeInfrastrukturRepository sobonOrientierungswertSozialeInfrastrukturRepository,
         final StaedtebaulicheOrientierungswertRepository staedtebaulicheOrientierungswertRepository
@@ -89,7 +89,8 @@ public class ImportStammdatenFromFile implements CommandLineRunner {
      * @throws FileImportFailedException  Wenn der Import der Datei fehlschlägt.
      */
     public void addSobonOrientierungswerteSozialeInfrastruktur(String filePath)
-        throws IOException, CsvAttributeErrorException, FileImportFailedException {
+        throws IOException, CsvAttributeErrorException, FileImportFailedException
+    {
         try (final var fileInputStream = this.createFileInputStream(filePath)) {
             this.stammdatenImportService.importSobonOrientierungswerteSozialeInfrastruktur(fileInputStream);
         }
@@ -104,7 +105,8 @@ public class ImportStammdatenFromFile implements CommandLineRunner {
      * @throws FileImportFailedException  Wenn der Import der Datei fehlschlägt.
      */
     public void addStaedtebaulicheOrientierungswerte(String filePath)
-        throws IOException, CsvAttributeErrorException, FileImportFailedException {
+        throws IOException, CsvAttributeErrorException, FileImportFailedException
+    {
         try (final var fileInputStream = this.createFileInputStream(filePath)) {
             this.stammdatenImportService.importStaedtebaulicheOrientierungswerte(fileInputStream);
         }

@@ -47,13 +47,11 @@ public class BenutzerService {
      */
     public Benutzer getOrCreateBenutzer(final String fehlermeldung) throws UserRoleNotAllowedException {
         final var userSub = this.getSubFromAuthenticatedUser(fehlermeldung);
-        return benutzerRepository
-            .findByPersonalID(userSub)
-            .orElseGet(() -> {
-                final var benutzer = new Benutzer();
-                benutzer.setPersonalID(userSub);
-                return benutzer;
-            });
+        return benutzerRepository.findByPersonalID(userSub).orElseGet(() -> {
+            final var benutzer = new Benutzer();
+            benutzer.setPersonalID(userSub);
+            return benutzer;
+        });
     }
 
     /**

@@ -50,8 +50,9 @@ public class KoordinatenController {
         }
     )
     @PreAuthorize("hasAuthority(T(de.muenchen.isi.security.AuthoritiesEnum).ISI_BACKEND_KOORDINATEN_TRANSFORM.name())")
-    public ResponseEntity<UtmDto> wgs84toUtm32(@RequestBody @Valid @NotNull final Wgs84Dto wgs84Dto)
-        throws KoordinatenException {
+    public ResponseEntity<UtmDto> wgs84toUtm32(
+        @RequestBody @Valid @NotNull final Wgs84Dto wgs84Dto
+    ) throws KoordinatenException {
         final var utmModel = this.koordinatenService.wgs84ToUtm32(koordinatenApiMapper.dto2Model(wgs84Dto));
         final var utmDto = this.koordinatenApiMapper.model2Dto(utmModel);
         return ResponseEntity.ok(utmDto);
@@ -73,8 +74,9 @@ public class KoordinatenController {
         }
     )
     @PreAuthorize("hasAuthority(T(de.muenchen.isi.security.AuthoritiesEnum).ISI_BACKEND_KOORDINATEN_TRANSFORM.name())")
-    public ResponseEntity<Wgs84Dto> utm32ToWgs84(@RequestBody @Valid @NotNull final UtmDto utmDto)
-        throws KoordinatenException {
+    public ResponseEntity<Wgs84Dto> utm32ToWgs84(
+        @RequestBody @Valid @NotNull final UtmDto utmDto
+    ) throws KoordinatenException {
         final var wgs84Model = this.koordinatenService.utm32ToWgs84(koordinatenApiMapper.dto2Model(utmDto));
         final var wgs84Dto = koordinatenApiMapper.model2Dto(wgs84Model);
         return ResponseEntity.ok(wgs84Dto);

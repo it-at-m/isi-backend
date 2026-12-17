@@ -63,7 +63,8 @@ public class StartseitenEinstellungService {
      * @throws OptimisticLockingException falls bereits eine neuere Version der Entität gespeichert ist.
      */
     public StartseitenEinstellungModel save(final StartseitenEinstellungModel startseitenEinstellungModel)
-        throws UserRoleNotAllowedException, OptimisticLockingException {
+        throws UserRoleNotAllowedException, OptimisticLockingException
+    {
         final var benutzer = benutzerService.getOrCreateBenutzer(FEHLERMELDUNG_NICHT_AUTHENTIFIZIERT);
         benutzer.setStartseitenEinstellung(benutzerDomainMapper.model2Entity(startseitenEinstellungModel));
         final var gespeichert = benutzerService.save(benutzer);

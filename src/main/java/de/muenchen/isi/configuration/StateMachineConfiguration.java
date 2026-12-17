@@ -35,8 +35,9 @@ public class StateMachineConfiguration extends StateMachineConfigurerAdapter<Sta
      * @throws Exception wenn ein Fehler in der Configuration auftritt
      */
     @Override
-    public void configure(StateMachineTransitionConfigurer<StatusAbfrage, StatusAbfrageEvents> transitions)
-        throws Exception {
+    public void configure(
+        StateMachineTransitionConfigurer<StatusAbfrage, StatusAbfrageEvents> transitions
+    ) throws Exception {
         transitions
             .withExternal()
             .source(StatusAbfrage.ANGELEGT)

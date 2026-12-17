@@ -43,7 +43,8 @@ class MimeTypeServiceTest {
 
     @Test
     void extractMediaTypeInformationForAllowedMediaType()
-        throws S3Exception, FileHandlingFailedException, MimeTypeExtractionFailedException, MimeTypeNotAllowedException {
+        throws S3Exception, FileHandlingFailedException, MimeTypeExtractionFailedException, MimeTypeNotAllowedException
+    {
         InputStream file = this.getClass().getClassLoader().getResourceAsStream("pdf_for_test.pdf");
 
         Mockito.when(
@@ -86,7 +87,8 @@ class MimeTypeServiceTest {
 
     @Test
     void extractMediaTypeInformation()
-        throws S3Exception, FileHandlingFailedException, MimeTypeExtractionFailedException {
+        throws S3Exception, FileHandlingFailedException, MimeTypeExtractionFailedException
+    {
         final InputStream file = this.getClass().getClassLoader().getResourceAsStream("pdf_for_test.pdf");
 
         Mockito.when(

@@ -56,7 +56,8 @@ public class FoerdermixStammController {
         "hasAuthority(T(de.muenchen.isi.security.AuthoritiesEnum).ISI_BACKEND_READ_STAMMDATEN_FOERDERMIX.name())"
     )
     public ResponseEntity<List<FoerdermixStammDto>> getFoerdermixStaemme() {
-        final List<FoerdermixStammDto> foerdermixStammList = this.foerdermixStammService.getFoerdermixStaemme()
+        final List<FoerdermixStammDto> foerdermixStammList = this.foerdermixStammService
+            .getFoerdermixStaemme()
             .stream()
             .map(this.stammdatenApiMapper::model2Dto)
             .collect(Collectors.toList());
@@ -79,8 +80,9 @@ public class FoerdermixStammController {
     @PreAuthorize(
         "hasAuthority(T(de.muenchen.isi.security.AuthoritiesEnum).ISI_BACKEND_READ_STAMMDATEN_FOERDERMIX.name())"
     )
-    public ResponseEntity<FoerdermixStammDto> getFoerdermixStammById(@PathVariable @NotNull final UUID id)
-        throws EntityNotFoundException {
+    public ResponseEntity<FoerdermixStammDto> getFoerdermixStammById(
+        @PathVariable @NotNull final UUID id
+    ) throws EntityNotFoundException {
         final var model = this.foerdermixStammService.getFoerdermixStammById(id);
         final var dto = this.stammdatenApiMapper.model2Dto(model);
         return ResponseEntity.ok(dto);
@@ -162,8 +164,9 @@ public class FoerdermixStammController {
         "hasAuthority(T(de.muenchen.isi.security.AuthoritiesEnum).ISI_BACKEND_DELETE_STAMMDATEN_FOERDERMIX.name())"
     )
     @Transactional
-    public ResponseEntity<Void> deleteFoerdermixStammById(@PathVariable @NotNull final UUID id)
-        throws EntityNotFoundException {
+    public ResponseEntity<Void> deleteFoerdermixStammById(
+        @PathVariable @NotNull final UUID id
+    ) throws EntityNotFoundException {
         this.foerdermixStammService.deleteFoerdermixStammById(id);
         return ResponseEntity.noContent().build();
     }

@@ -72,8 +72,7 @@ public class OrphanFileCleanupService {
      * @return die Auflistung der Dateipfade im S3-Storage welche nicht durch Dokumente im Backend referenziert werden.
      * @throws CronJobFailedException sobald beim Holen der Dateipfade vom S3-Storage oder der Dokumente von Backend ein Fehler auftritt.
      */
-    protected Set<String> determineFilePathsInS3WhichAreNotReferencedByBackendDokuments()
-        throws CronJobFailedException {
+    protected Set<String> determineFilePathsInS3WhichAreNotReferencedByBackendDokuments() throws CronJobFailedException {
         try {
             // Extrahieren der im S3-Storage gespeicherten Dateien.
             final ListResult filesInS3 = this.s3OutPort.getFilesWithPrefix(this.bucket, S3_ROOT_FOLDER, true);

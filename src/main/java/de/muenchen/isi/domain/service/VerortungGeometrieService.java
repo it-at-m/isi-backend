@@ -95,22 +95,20 @@ public class VerortungGeometrieService {
         if (verortung == null) {
             return;
         }
-        verortungGeometrieRepository
-            .findById(ownerId)
-            .ifPresent(geometrie -> {
-                verortung.setMultiPolygon(koordinatenService.createMultiPolygonModel(geometrie.getUmgriff()));
-                final var polygons = geometrie
-                    .getFlurstuecke()
-                    .stream()
-                    .collect(
-                        Collectors.toMap(
-                            flurstueck -> flurstueckKey(flurstueck.getGemarkungNummer(), flurstueck.getNummer()),
-                            VerortungFlurstueck::getGeometrie,
-                            (first, second) -> first
-                        )
-                    );
-                fillFlurstuecke(verortung, polygons);
-            });
+        verortungGeometrieRepository.findById(ownerId).ifPresent(geometrie -> {
+            verortung.setMultiPolygon(koordinatenService.createMultiPolygonModel(geometrie.getUmgriff()));
+            final var polygons = geometrie
+                .getFlurstuecke()
+                .stream()
+                .collect(
+                    Collectors.toMap(
+                        flurstueck -> flurstueckKey(flurstueck.getGemarkungNummer(), flurstueck.getNummer()),
+                        VerortungFlurstueck::getGeometrie,
+                        (first, second) -> first
+                    )
+                );
+            fillFlurstuecke(verortung, polygons);
+        });
     }
 
     /**

@@ -163,7 +163,13 @@ public class BauvorhabenServiceTest {
 
     @Test
     void saveBauvorhabenUebernimmtFortgeschriebeneBearbeitungshistorie()
-        throws OptimisticLockingException, EntityNotFoundException, EntityIsReferencedException, UserRoleNotAllowedException, ReportingException {
+        throws
+            OptimisticLockingException,
+            EntityNotFoundException,
+            EntityIsReferencedException,
+            UserRoleNotAllowedException,
+            ReportingException
+    {
         final BauvorhabenModel bauvorhaben = new BauvorhabenModel();
         bauvorhaben.setId(UUID.randomUUID());
         bauvorhaben.setBauvorhabenNummer("1");
@@ -396,7 +402,14 @@ public class BauvorhabenServiceTest {
 
     @Test
     void saveBauvorhabenTest()
-        throws UniqueViolationException, OptimisticLockingException, EntityNotFoundException, EntityIsReferencedException, UserRoleNotAllowedException, ReportingException {
+        throws
+            UniqueViolationException,
+            OptimisticLockingException,
+            EntityNotFoundException,
+            EntityIsReferencedException,
+            UserRoleNotAllowedException,
+            ReportingException
+    {
         final BauvorhabenModel bauvorhaben = new BauvorhabenModel();
         bauvorhaben.setId(null);
 
@@ -422,7 +435,14 @@ public class BauvorhabenServiceTest {
 
     @Test
     void saveBauvorhabenBauvorhabennummerTest()
-        throws UniqueViolationException, OptimisticLockingException, EntityNotFoundException, EntityIsReferencedException, UserRoleNotAllowedException, ReportingException {
+        throws
+            UniqueViolationException,
+            OptimisticLockingException,
+            EntityNotFoundException,
+            EntityIsReferencedException,
+            UserRoleNotAllowedException,
+            ReportingException
+    {
         // BauvorhabenModel
         final BauvorhabenModel bauvorhaben = new BauvorhabenModel();
         bauvorhaben.setId(null);
@@ -520,7 +540,15 @@ public class BauvorhabenServiceTest {
 
     @Test
     void saveBauvorhabenReferencedByAbfrage()
-        throws EntityNotFoundException, UniqueViolationException, OptimisticLockingException, EntityIsReferencedException, UserRoleNotAllowedException, CalculationException, ReportingException {
+        throws
+            EntityNotFoundException,
+            UniqueViolationException,
+            OptimisticLockingException,
+            EntityIsReferencedException,
+            UserRoleNotAllowedException,
+            CalculationException,
+            ReportingException
+    {
         final UUID abfrageId = UUID.randomUUID();
         final BauvorhabenModel bauvorhaben = new BauvorhabenModel();
         bauvorhaben.setId(null);
@@ -565,7 +593,8 @@ public class BauvorhabenServiceTest {
 
     @Test
     void throwEntityNotFoundExceptionSaveBauvorhabenReferencedByAbfrage()
-        throws EntityNotFoundException, UserRoleNotAllowedException {
+        throws EntityNotFoundException, UserRoleNotAllowedException
+    {
         final UUID abfrageId = UUID.randomUUID();
         final BauvorhabenModel bauvorhaben = new BauvorhabenModel();
         bauvorhaben.setId(null);
@@ -595,7 +624,13 @@ public class BauvorhabenServiceTest {
 
     @Test
     void throwEntityIsReferencedExceptionSaveBauvorhabenReferencedByAbfrage()
-        throws EntityNotFoundException, UniqueViolationException, OptimisticLockingException, EntityIsReferencedException, UserRoleNotAllowedException {
+        throws
+            EntityNotFoundException,
+            UniqueViolationException,
+            OptimisticLockingException,
+            EntityIsReferencedException,
+            UserRoleNotAllowedException
+    {
         final UUID abfrageId = UUID.randomUUID();
         final BauvorhabenModel bauvorhaben = new BauvorhabenModel();
         bauvorhaben.setId(null);
@@ -627,7 +662,15 @@ public class BauvorhabenServiceTest {
 
     @Test
     void updateBauvorhabenTest()
-        throws EntityNotFoundException, UniqueViolationException, OptimisticLockingException, FileHandlingFailedException, EntityIsReferencedException, UserRoleNotAllowedException, ReportingException {
+        throws
+            EntityNotFoundException,
+            UniqueViolationException,
+            OptimisticLockingException,
+            FileHandlingFailedException,
+            EntityIsReferencedException,
+            UserRoleNotAllowedException,
+            ReportingException
+    {
         final BauvorhabenModel bauvorhabenModel = new BauvorhabenModel();
         bauvorhabenModel.setId(UUID.randomUUID());
         bauvorhabenModel.setNameVorhaben("BauvorhabenTest");
@@ -723,7 +766,16 @@ public class BauvorhabenServiceTest {
 
     @Test
     void changeRelevanteAbfragevarianteSetNewRelevanteAbfragevarianteTest()
-        throws AbfrageStatusNotAllowedException, EntityNotFoundException, BauvorhabenNotReferencedException, UniqueViolationException, OptimisticLockingException, EntityIsReferencedException, UserRoleNotAllowedException, ReportingException {
+        throws
+            AbfrageStatusNotAllowedException,
+            EntityNotFoundException,
+            BauvorhabenNotReferencedException,
+            UniqueViolationException,
+            OptimisticLockingException,
+            EntityIsReferencedException,
+            UserRoleNotAllowedException,
+            ReportingException
+    {
         final Bauvorhaben bauvorhabenEntity = new Bauvorhaben();
         final Bauvorhaben bauvorhabenSaved = new Bauvorhaben();
         bauvorhabenEntity.setId(UUID.randomUUID());
@@ -788,7 +840,16 @@ public class BauvorhabenServiceTest {
 
     @Test
     void changeRelevanteAbfragevarianteUnsetRelevanteAbfragevarianteTest()
-        throws AbfrageStatusNotAllowedException, EntityNotFoundException, BauvorhabenNotReferencedException, UniqueViolationException, OptimisticLockingException, EntityIsReferencedException, UserRoleNotAllowedException, ReportingException {
+        throws
+            AbfrageStatusNotAllowedException,
+            EntityNotFoundException,
+            BauvorhabenNotReferencedException,
+            UniqueViolationException,
+            OptimisticLockingException,
+            EntityIsReferencedException,
+            UserRoleNotAllowedException,
+            ReportingException
+    {
         final Bauvorhaben bauvorhabenEntity = new Bauvorhaben();
         final Bauvorhaben bauvorhabenSaved = new Bauvorhaben();
         bauvorhabenEntity.setId(UUID.randomUUID());
@@ -846,7 +907,8 @@ public class BauvorhabenServiceTest {
 
     @Test
     void changeRelevanteAbfragevarianteUniqueViolationExceptionTest()
-        throws AbfrageStatusNotAllowedException, EntityNotFoundException, UserRoleNotAllowedException {
+        throws AbfrageStatusNotAllowedException, EntityNotFoundException, UserRoleNotAllowedException
+    {
         final Bauvorhaben bauvorhabenEntity = new Bauvorhaben();
         bauvorhabenEntity.setId(UUID.randomUUID());
         final AbfragevarianteBauleitplanverfahren abfragevarianteBauleitplanverfahren =
@@ -909,7 +971,8 @@ public class BauvorhabenServiceTest {
 
     @Test
     void changeRelevanteAbfragevarianteEntityNotFoundExceptionTest()
-        throws AbfrageStatusNotAllowedException, EntityNotFoundException, UserRoleNotAllowedException {
+        throws AbfrageStatusNotAllowedException, EntityNotFoundException, UserRoleNotAllowedException
+    {
         final Bauvorhaben bauvorhabenEntity = new Bauvorhaben();
         bauvorhabenEntity.setId(UUID.randomUUID());
         final AbfragevarianteBauleitplanverfahren abfragevarianteBauleitplanverfahren =
@@ -961,7 +1024,8 @@ public class BauvorhabenServiceTest {
 
     @Test
     void changeRelevanteAbfragevarianteBauvorhabenNotReferencedExceptionTest()
-        throws EntityNotFoundException, AbfrageStatusNotAllowedException, UserRoleNotAllowedException {
+        throws EntityNotFoundException, AbfrageStatusNotAllowedException, UserRoleNotAllowedException
+    {
         UUID abfragevarianteId = UUID.randomUUID();
 
         final AbfrageModel abfrageModel = new BauleitplanverfahrenModel();
@@ -986,7 +1050,8 @@ public class BauvorhabenServiceTest {
 
     @Test
     void changeRelevanteAbfragevarianteAbfrageStatusNotAllowedExceptionTest()
-        throws EntityNotFoundException, AbfrageStatusNotAllowedException, UserRoleNotAllowedException {
+        throws EntityNotFoundException, AbfrageStatusNotAllowedException, UserRoleNotAllowedException
+    {
         UUID abfragevarianteId = UUID.randomUUID();
 
         UUID bauvorhabenId = UUID.randomUUID();

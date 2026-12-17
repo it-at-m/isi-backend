@@ -106,8 +106,9 @@ public class PresignedUrlCreationController {
     @PreAuthorize(
         "hasAuthority(T(de.muenchen.isi.security.AuthoritiesEnum).ISI_BACKEND_PRESIGNED_URL_SAVE_FILE.name())"
     )
-    public ResponseEntity<PresignedUrlDto> saveFile(@RequestBody @NotNull @Valid final FilepathDto filepathDto)
-        throws FileHandlingFailedException {
+    public ResponseEntity<PresignedUrlDto> saveFile(
+        @RequestBody @NotNull @Valid final FilepathDto filepathDto
+    ) throws FileHandlingFailedException {
         final var presignedUrlModel = this.presignedUrlCreationService.saveFile(
             this.filehandlingApiMapper.dto2Model(filepathDto)
         );

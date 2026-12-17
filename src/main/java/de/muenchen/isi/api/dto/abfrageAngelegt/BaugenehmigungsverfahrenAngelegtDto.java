@@ -53,7 +53,5 @@ public class BaugenehmigungsverfahrenAngelegtDto extends AbfrageAngelegtDto {
 
     @NotEmpty(groups = Vollstaendig.class)
     @Size(max = 5)
-    private List<
-        @Valid @NotNull AbfragevarianteBaugenehmigungsverfahrenAngelegtDto
-    > abfragevariantenBaugenehmigungsverfahren;
+    private List<@Valid @NotNull AbfragevarianteBaugenehmigungsverfahrenAngelegtDto> abfragevariantenBaugenehmigungsverfahren;
 }

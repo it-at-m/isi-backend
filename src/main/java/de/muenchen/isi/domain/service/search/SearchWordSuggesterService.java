@@ -31,8 +31,9 @@ public class SearchWordSuggesterService {
      * @return die Suchwortvorschläge für das im Parameter gegebene Wort.
      * @throws EntityNotFoundException falls keine zu durchsuchende Entität im Methodenparameter gewählt ist.
      */
-    public SuchwortSuggestionsModel searchForSearchwordSuggestion(final SearchQueryModel searchQueryInformation)
-        throws EntityNotFoundException {
+    public SuchwortSuggestionsModel searchForSearchwordSuggestion(
+        final SearchQueryModel searchQueryInformation
+    ) throws EntityNotFoundException {
         final List<Class<? extends BaseEntity>> searchableEntities = searchPreparationService.getSearchableEntities(
             searchQueryInformation
         );

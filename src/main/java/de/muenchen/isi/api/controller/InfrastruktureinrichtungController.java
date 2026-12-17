@@ -356,7 +356,8 @@ public class InfrastruktureinrichtungController {
         "hasAuthority(T(de.muenchen.isi.security.AuthoritiesEnum).ISI_BACKEND_DELETE_INFRASTRUKTUREINRICHTUNG.name())"
     )
     public ResponseEntity<Void> deleteInfrastruktureinrichtungById(@PathVariable @NotNull final UUID id)
-        throws EntityNotFoundException, EntityIsReferencedException {
+        throws EntityNotFoundException, EntityIsReferencedException
+    {
         this.infrastruktureinrichtungService.deleteInfrastruktureinrichtungById(id);
         return ResponseEntity.noContent().build();
     }
@@ -439,18 +440,18 @@ public class InfrastruktureinrichtungController {
         final InfrastruktureinrichtungTyp typ =
             infrastruktureinrichtungTyp != null
                 ? infrastruktureinrichtungTyp
-                : this.infrastruktureinrichtungRepository.findInfrastruktureinrichtungTypById(
-                      infrastruktureinrichtungId
-                  ).orElseThrow(() ->
-                      new EntityNotFoundException(
-                          "Keine Infrastruktureinrichtung mit der ID " + infrastruktureinrichtungId + " gefunden."
-                      )
-                  );
+                : this.infrastruktureinrichtungRepository
+                      .findInfrastruktureinrichtungTypById(infrastruktureinrichtungId)
+                      .orElseThrow(() ->
+                          new EntityNotFoundException(
+                              "Keine Infrastruktureinrichtung mit der ID " + infrastruktureinrichtungId + " gefunden."
+                          )
+                      );
 
         var valid = switch (rolle) {
             case Rolle.BEDARFSMELDUNG_KITA_SCHULE_FLAECHE -> typ == InfrastruktureinrichtungTyp.KINDERKRIPPE ||
-            typ == InfrastruktureinrichtungTyp.KINDERGARTEN ||
-            typ == InfrastruktureinrichtungTyp.HAUS_FUER_KINDER;
+                typ == InfrastruktureinrichtungTyp.KINDERGARTEN ||
+                typ == InfrastruktureinrichtungTyp.HAUS_FUER_KINDER;
             case Rolle.BEDARFSMELDUNG_SOZ -> typ == InfrastruktureinrichtungTyp.NACHBARSCHAFTSTREFF;
             default -> true;
         };
