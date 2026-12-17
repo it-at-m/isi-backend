@@ -72,6 +72,14 @@ public class SearchQueryDto {
      */
     private Boolean filterNurEigeneVorgaenge;
 
+    /**
+     * Einschränkung der Infrastruktureinrichtungen auf die, welche der Nutzer laut Bearbeitungshistorie erstellt oder
+     * bearbeitet hat. Die Infrastruktureinrichtungen sind dabei vom Filter auf den Abfragestatus ausgenommen, sodass
+     * die gefilterten Abfragen zusammen mit den eigenen Infrastruktureinrichtungen gesucht werden können.
+     * Abfragen und Vorhaben bleiben von dieser Einschränkung unberührt.
+     */
+    private Boolean filterNurEigeneInfrastruktureinrichtungen;
+
     private List<StatusAbfrage> filterStatusAbfrage;
 
     private UncertainBoolean filterSobonRelevant;
