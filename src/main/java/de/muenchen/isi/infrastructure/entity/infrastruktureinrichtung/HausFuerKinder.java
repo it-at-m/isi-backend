@@ -35,6 +35,7 @@ public class HausFuerKinder extends Infrastruktureinrichtung {
     @Column
     private Einrichtungstraeger einrichtungstraeger;
 
+    @GenericField(name = "mini_kita")
     @Column
     private Integer fertigstellungsmonat; // MM
 
