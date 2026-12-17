@@ -2,9 +2,11 @@ package de.muenchen.isi.api.controller;
 
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.eq;
+import static org.mockito.ArgumentMatchers.isNull;
 import static org.mockito.Mockito.doNothing;
 import static org.mockito.Mockito.doThrow;
 import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
@@ -113,8 +115,7 @@ public class KommentarControllerTest {
         when(this.kommentarService.getKommentareForBauvorhaben(eq(id))).thenReturn(List.of(model));
         when(this.kommentarApiMapper.model2Dto(eq(model))).thenReturn(dto);
 
-        this.mockMvc
-            .perform(get("/kommentar/all/bauvorhaben/" + id))
+        this.mockMvc.perform(get("/kommentar/all/bauvorhaben/" + id))
             .andExpect(status().isOk())
             .andExpect(content().contentTypeCompatibleWith(MediaType.APPLICATION_JSON))
             .andExpect(jsonPath("$.[0].id").value(dto.getId().toString()))
@@ -132,8 +133,7 @@ public class KommentarControllerTest {
         when(this.kommentarService.getKommentareForInfrastruktureinrichtung(eq(id))).thenReturn(List.of(model));
         when(this.kommentarApiMapper.model2Dto(eq(model))).thenReturn(dto);
 
-        this.mockMvc
-            .perform(get("/kommentar/all/infrastruktureinrichtung/" + id))
+        this.mockMvc.perform(get("/kommentar/all/infrastruktureinrichtung/" + id))
             .andExpect(status().isOk())
             .andExpect(content().contentTypeCompatibleWith(MediaType.APPLICATION_JSON))
             .andExpect(jsonPath("$.[0].id").value(dto.getId().toString()))
@@ -154,8 +154,7 @@ public class KommentarControllerTest {
         when(this.kommentarService.saveKommentarForBauvorhaben(eq(model))).thenReturn(model);
         when(this.kommentarApiMapper.model2Dto(eq(model))).thenReturn(savedDto);
 
-        this.mockMvc
-            .perform(
+        this.mockMvc.perform(
                 post("/kommentar/bauvorhaben")
                     .contentType(MediaType.APPLICATION_JSON)
                     .content(this.objectMapper.writeValueAsString(request))
@@ -176,13 +175,11 @@ public class KommentarControllerTest {
             new OptimisticLockingException("optimistic")
         );
 
-        this.mockMvc
-            .perform(
-                post("/kommentar/bauvorhaben")
-                    .contentType(MediaType.APPLICATION_JSON)
-                    .content(this.objectMapper.writeValueAsString(request))
-            )
-            .andExpect(status().isPreconditionFailed());
+        this.mockMvc.perform(
+            post("/kommentar/bauvorhaben")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(this.objectMapper.writeValueAsString(request))
+        ).andExpect(status().isPreconditionFailed());
     }
 
     @Test
@@ -199,8 +196,7 @@ public class KommentarControllerTest {
         when(this.kommentarService.saveKommentarForInfrastruktureinrichtung(eq(model))).thenReturn(model);
         when(this.kommentarApiMapper.model2Dto(eq(model))).thenReturn(savedDto);
 
-        this.mockMvc
-            .perform(
+        this.mockMvc.perform(
                 post("/kommentar/infrastruktureinrichtung")
                     .contentType(MediaType.APPLICATION_JSON)
                     .content(this.objectMapper.writeValueAsString(request))
@@ -211,7 +207,8 @@ public class KommentarControllerTest {
     }
 
     @Test
-    void createKommentarForInfrastruktureinrichtung_whenOptimisticLocking_shouldReturnPreconditionFailed() throws Exception {
+    void createKommentarForInfrastruktureinrichtung_whenOptimisticLocking_shouldReturnPreconditionFailed()
+        throws Exception {
         final KommentarInfrastruktureinrichtungDto request = new KommentarInfrastruktureinrichtungDto();
         request.setInfrastruktureinrichtung(UUID.randomUUID());
 
@@ -221,17 +218,16 @@ public class KommentarControllerTest {
             new OptimisticLockingException("optimistic")
         );
 
-        this.mockMvc
-            .perform(
-                post("/kommentar/infrastruktureinrichtung")
-                    .contentType(MediaType.APPLICATION_JSON)
-                    .content(this.objectMapper.writeValueAsString(request))
-            )
-            .andExpect(status().isPreconditionFailed());
+        this.mockMvc.perform(
+            post("/kommentar/infrastruktureinrichtung")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(this.objectMapper.writeValueAsString(request))
+        ).andExpect(status().isPreconditionFailed());
     }
 
     @Test
-    void createKommentarForInfrastruktureinrichtungBedarfsmeldungKita_shouldReturnCreated() throws Exception {
+    void createKommentarForInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaeche_shouldReturnCreated()
+        throws Exception {
         final KommentarInfrastruktureinrichtungDto request = new KommentarInfrastruktureinrichtungDto();
         request.setInfrastruktureinrichtung(UUID.randomUUID());
 
@@ -240,15 +236,22 @@ public class KommentarControllerTest {
         savedDto.setId(UUID.randomUUID());
         savedDto.setInfrastruktureinrichtung(request.getInfrastruktureinrichtung());
 
-        // allow the check to pass
-        doNothing().when(this.infrastruktureinrichtungController).CheckInfrastruktureinrichtungTyp(any(), any(), any());
+        // allow the check to pass for the expected role and id
+        doNothing()
+            .when(this.infrastruktureinrichtungController)
+            .CheckInfrastruktureinrichtungTyp(
+                eq(
+                    de.muenchen.isi.api.controller.InfrastruktureinrichtungController.Rolle.BEDARFSMELDUNG_KITA_SCHULE_FLAECHE
+                ),
+                isNull(),
+                eq(request.getInfrastruktureinrichtung())
+            );
 
         when(this.kommentarApiMapper.dto2Model(any(KommentarInfrastruktureinrichtungDto.class))).thenReturn(model);
         when(this.kommentarService.saveKommentarForInfrastruktureinrichtung(eq(model))).thenReturn(model);
         when(this.kommentarApiMapper.model2Dto(eq(model))).thenReturn(savedDto);
 
-        this.mockMvc
-            .perform(
+        this.mockMvc.perform(
                 post("/kommentar/infrastruktureinrichtung/bedarfsmeldung_kita_schule_flaeche")
                     .contentType(MediaType.APPLICATION_JSON)
                     .content(this.objectMapper.writeValueAsString(request))
@@ -256,20 +259,34 @@ public class KommentarControllerTest {
             .andExpect(status().isCreated())
             .andExpect(jsonPath("$.id").value(savedDto.getId().toString()))
             .andExpect(jsonPath("$.infrastruktureinrichtung").value(request.getInfrastruktureinrichtung().toString()));
+
+        // verify that the controller's check was called with the expected arguments
+        verify(this.infrastruktureinrichtungController).CheckInfrastruktureinrichtungTyp(
+            eq(
+                de.muenchen.isi.api.controller.InfrastruktureinrichtungController.Rolle.BEDARFSMELDUNG_KITA_SCHULE_FLAECHE
+            ),
+            isNull(),
+            eq(request.getInfrastruktureinrichtung())
+        );
     }
 
     @Test
-    void createKommentarForInfrastruktureinrichtungBedarfsmeldungKita_throwsForbidden() throws Exception {
+    void createKommentarForInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaeche_throwsForbidden() throws Exception {
         final KommentarInfrastruktureinrichtungDto request = new KommentarInfrastruktureinrichtungDto();
         request.setInfrastruktureinrichtung(UUID.randomUUID());
 
-        // make the check throw InvalidTypeException
+        // make the check throw InvalidTypeException for the expected role and id
         doThrow(new InvalidTypeException("invalid type"))
             .when(this.infrastruktureinrichtungController)
-            .CheckInfrastruktureinrichtungTyp(any(), any(), any());
+            .CheckInfrastruktureinrichtungTyp(
+                eq(
+                    de.muenchen.isi.api.controller.InfrastruktureinrichtungController.Rolle.BEDARFSMELDUNG_KITA_SCHULE_FLAECHE
+                ),
+                isNull(),
+                eq(request.getInfrastruktureinrichtung())
+            );
 
-        this.mockMvc
-            .perform(
+        this.mockMvc.perform(
                 post("/kommentar/infrastruktureinrichtung/bedarfsmeldung_kita_schule_flaeche")
                     .contentType(MediaType.APPLICATION_JSON)
                     .content(this.objectMapper.writeValueAsString(request))
@@ -281,6 +298,15 @@ public class KommentarControllerTest {
                     () -> "Expected InvalidTypeException but was: " + result.getResolvedException()
                 )
             );
+
+        // verify the check was invoked with the expected arguments
+        verify(this.infrastruktureinrichtungController).CheckInfrastruktureinrichtungTyp(
+            eq(
+                de.muenchen.isi.api.controller.InfrastruktureinrichtungController.Rolle.BEDARFSMELDUNG_KITA_SCHULE_FLAECHE
+            ),
+            isNull(),
+            eq(request.getInfrastruktureinrichtung())
+        );
     }
 
     @Test
@@ -306,8 +332,7 @@ public class KommentarControllerTest {
         when(this.kommentarService.updateKommentarForBauvorhaben(eq(model))).thenReturn(model);
         when(this.kommentarApiMapper.model2Dto(eq(model))).thenReturn(savedDto);
 
-        this.mockMvc
-            .perform(
+        this.mockMvc.perform(
                 put("/kommentar/bauvorhaben")
                     .contentType(MediaType.APPLICATION_JSON)
                     .content(this.objectMapper.writeValueAsString(request))
@@ -326,13 +351,11 @@ public class KommentarControllerTest {
             new EntityNotFoundException("not found")
         );
 
-        this.mockMvc
-            .perform(
-                put("/kommentar/bauvorhaben")
-                    .contentType(MediaType.APPLICATION_JSON)
-                    .content(this.objectMapper.writeValueAsString(request))
-            )
-            .andExpect(status().isNotFound());
+        this.mockMvc.perform(
+            put("/kommentar/bauvorhaben")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(this.objectMapper.writeValueAsString(request))
+        ).andExpect(status().isNotFound());
     }
 
     @Test
@@ -362,7 +385,7 @@ public class KommentarControllerTest {
     }
 
     @Test
-    void deleteKommentarForInfrastruktureinrichtungBedarfsmeldungKita_throwsForbidden() throws Exception {
+    void deleteKommentarForInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaeche_throwsForbidden() throws Exception {
         final var id = UUID.randomUUID();
         final Kommentar komentarEntity = new Kommentar();
         final Infrastruktureinrichtung infra = new Nachbarschaftstreff();
@@ -372,10 +395,15 @@ public class KommentarControllerTest {
         when(this.kommentarService.getKommentarEntityById(eq(id))).thenReturn(komentarEntity);
         doThrow(new InvalidTypeException("invalid type"))
             .when(this.infrastruktureinrichtungController)
-            .CheckInfrastruktureinrichtungTyp(any(), any(), any());
+            .CheckInfrastruktureinrichtungTyp(
+                eq(
+                    de.muenchen.isi.api.controller.InfrastruktureinrichtungController.Rolle.BEDARFSMELDUNG_KITA_SCHULE_FLAECHE
+                ),
+                eq(de.muenchen.isi.infrastructure.entity.enums.lookup.InfrastruktureinrichtungTyp.NACHBARSCHAFTSTREFF),
+                isNull()
+            );
 
-        this.mockMvc
-            .perform(delete("/kommentar/infrastruktureinrichtung/bedarfsmeldung_kita_schule_flaeche/" + id))
+        this.mockMvc.perform(delete("/kommentar/infrastruktureinrichtung/bedarfsmeldung_kita_schule_flaeche/" + id))
             .andExpect(status().isForbidden())
             .andExpect(result ->
                 Assertions.assertTrue(
@@ -383,10 +411,20 @@ public class KommentarControllerTest {
                     () -> "Expected InvalidTypeException but was: " + result.getResolvedException()
                 )
             );
+
+        // verify the check was invoked with the expected role and type
+        verify(this.infrastruktureinrichtungController).CheckInfrastruktureinrichtungTyp(
+            eq(
+                de.muenchen.isi.api.controller.InfrastruktureinrichtungController.Rolle.BEDARFSMELDUNG_KITA_SCHULE_FLAECHE
+            ),
+            eq(de.muenchen.isi.infrastructure.entity.enums.lookup.InfrastruktureinrichtungTyp.NACHBARSCHAFTSTREFF),
+            isNull()
+        );
     }
 
     @Test
-    void deleteKommentarForInfrastruktureinrichtungBedarfsmeldungKita_shouldReturnNoContent() throws Exception {
+    void deleteKommentarForInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaeche_shouldReturnNoContent()
+        throws Exception {
         final var id = UUID.randomUUID();
         final Kommentar komentarEntity = new Kommentar();
         final Infrastruktureinrichtung infra = new Kinderkrippe();
@@ -394,12 +432,29 @@ public class KommentarControllerTest {
         komentarEntity.setInfrastruktureinrichtung(infra);
 
         when(this.kommentarService.getKommentarEntityById(eq(id))).thenReturn(komentarEntity);
-        // allow check to pass
-        doNothing().when(this.infrastruktureinrichtungController).CheckInfrastruktureinrichtungTyp(any(), any(), any());
+        // allow check to pass for the expected role and type
+        doNothing()
+            .when(this.infrastruktureinrichtungController)
+            .CheckInfrastruktureinrichtungTyp(
+                eq(
+                    de.muenchen.isi.api.controller.InfrastruktureinrichtungController.Rolle.BEDARFSMELDUNG_KITA_SCHULE_FLAECHE
+                ),
+                eq(de.muenchen.isi.infrastructure.entity.enums.lookup.InfrastruktureinrichtungTyp.KINDERKRIPPE),
+                isNull()
+            );
         doNothing().when(this.kommentarService).deleteKommentarById(eq(id));
 
-        this.mockMvc
-            .perform(delete("/kommentar/infrastruktureinrichtung/bedarfsmeldung_kita_schule_flaeche/" + id))
-            .andExpect(status().isNoContent());
+        this.mockMvc.perform(
+            delete("/kommentar/infrastruktureinrichtung/bedarfsmeldung_kita_schule_flaeche/" + id)
+        ).andExpect(status().isNoContent());
+
+        // verify the check was invoked with the expected role and type
+        verify(this.infrastruktureinrichtungController).CheckInfrastruktureinrichtungTyp(
+            eq(
+                de.muenchen.isi.api.controller.InfrastruktureinrichtungController.Rolle.BEDARFSMELDUNG_KITA_SCHULE_FLAECHE
+            ),
+            eq(de.muenchen.isi.infrastructure.entity.enums.lookup.InfrastruktureinrichtungTyp.KINDERKRIPPE),
+            isNull()
+        );
     }
 }

@@ -8,7 +8,6 @@ import de.muenchen.isi.domain.exception.EntityNotFoundException;
 import de.muenchen.isi.domain.exception.InvalidTypeException;
 import de.muenchen.isi.domain.exception.OptimisticLockingException;
 import de.muenchen.isi.domain.exception.ReportingException;
-import de.muenchen.isi.domain.service.BauvorhabenService;
 import de.muenchen.isi.domain.service.InfrastruktureinrichtungService;
 import de.muenchen.isi.infrastructure.entity.enums.lookup.InfrastruktureinrichtungTyp;
 import de.muenchen.isi.infrastructure.repository.InfrastruktureinrichtungRepository;
@@ -45,8 +44,6 @@ public class InfrastruktureinrichtungController {
 
     private final InfrastruktureinrichtungService infrastruktureinrichtungService;
 
-    private final BauvorhabenService bauvorhabenService;
-
     private final InfrastruktureinrichtungApiMapper infrastruktureinrichtungApiMapper;
 
     private final InfrastruktureinrichtungRepository infrastruktureinrichtungRepository;
@@ -81,7 +78,7 @@ public class InfrastruktureinrichtungController {
     }
 
     @PostMapping
-    @Transactional(rollbackFor = OptimisticLockingException.class)
+    @Transactional(rollbackFor = { OptimisticLockingException.class, ReportingException.class })
     @Operation(summary = "Anlegen einer neuen Infrastruktureinrichtung")
     @ApiResponses(
         value = {
@@ -159,7 +156,7 @@ public class InfrastruktureinrichtungController {
     }
 
     @PostMapping("/bedarfsmeldung_sozialplanung")
-    @Transactional(rollbackFor = OptimisticLockingException.class)
+    @Transactional(rollbackFor = { OptimisticLockingException.class, ReportingException.class })
     @Operation(summary = "Anlegen einer neuen Infrastruktureinrichtung für die Rolle Bedarfsmeldung Sozialplanung")
     @ApiResponses(
         value = {
@@ -202,7 +199,7 @@ public class InfrastruktureinrichtungController {
     }
 
     @PutMapping
-    @Transactional(rollbackFor = OptimisticLockingException.class)
+    @Transactional(rollbackFor = { OptimisticLockingException.class, ReportingException.class })
     @Operation(summary = "Aktualisierung einer Infrastruktureinrichtung")
     @ApiResponses(
         value = {
@@ -240,7 +237,7 @@ public class InfrastruktureinrichtungController {
     }
 
     @PutMapping("/bedarfsmeldung_kita_schule_flaeche")
-    @Transactional(rollbackFor = OptimisticLockingException.class)
+    @Transactional(rollbackFor = { OptimisticLockingException.class, ReportingException.class })
     @Operation(
         summary = "Aktualisierung einer Infrastruktureinrichtung für die Rollen bedarfsmeldung_kita, bedarfsmeldung_schule und flaechenbedarfsmeldung"
     )
@@ -290,7 +287,7 @@ public class InfrastruktureinrichtungController {
     }
 
     @PutMapping("/bedarfsmeldung_sozialplanung")
-    @Transactional(rollbackFor = OptimisticLockingException.class)
+    @Transactional(rollbackFor = { OptimisticLockingException.class, ReportingException.class })
     @Operation(summary = "Aktualisierung einer Infrastruktureinrichtung für die Rolle Bedarfsmeldung Sozialplanung")
     @ApiResponses(
         value = {
@@ -359,8 +356,7 @@ public class InfrastruktureinrichtungController {
         "hasAuthority(T(de.muenchen.isi.security.AuthoritiesEnum).ISI_BACKEND_DELETE_INFRASTRUKTUREINRICHTUNG.name())"
     )
     public ResponseEntity<Void> deleteInfrastruktureinrichtungById(@PathVariable @NotNull final UUID id)
-        throws EntityNotFoundException, EntityIsReferencedException
-    {
+        throws EntityNotFoundException, EntityIsReferencedException {
         this.infrastruktureinrichtungService.deleteInfrastruktureinrichtungById(id);
         return ResponseEntity.noContent().build();
     }
@@ -443,17 +439,18 @@ public class InfrastruktureinrichtungController {
         final InfrastruktureinrichtungTyp typ =
             infrastruktureinrichtungTyp != null
                 ? infrastruktureinrichtungTyp
-                : this.infrastruktureinrichtungRepository
-                      .findInfrastruktureinrichtungTypById(infrastruktureinrichtungId)
-                      .orElseThrow(() ->
-                          new EntityNotFoundException(
-                              "Keine Infrastruktureinrichtung mit der ID " + infrastruktureinrichtungId + " gefunden."
-                          )
-                      );
+                : this.infrastruktureinrichtungRepository.findInfrastruktureinrichtungTypById(
+                      infrastruktureinrichtungId
+                  ).orElseThrow(() ->
+                      new EntityNotFoundException(
+                          "Keine Infrastruktureinrichtung mit der ID " + infrastruktureinrichtungId + " gefunden."
+                      )
+                  );
 
         var valid = switch (rolle) {
             case Rolle.BEDARFSMELDUNG_KITA_SCHULE_FLAECHE -> typ == InfrastruktureinrichtungTyp.KINDERKRIPPE ||
-                typ == InfrastruktureinrichtungTyp.KINDERGARTEN;
+            typ == InfrastruktureinrichtungTyp.KINDERGARTEN ||
+            typ == InfrastruktureinrichtungTyp.HAUS_FUER_KINDER;
             case Rolle.BEDARFSMELDUNG_SOZ -> typ == InfrastruktureinrichtungTyp.NACHBARSCHAFTSTREFF;
             default -> true;
         };

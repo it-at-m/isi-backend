@@ -46,7 +46,7 @@ public enum Einrichtungstraeger implements ILookup {
         );
     }
 
-    public static List<Einrichtungstraeger> getEinrichtungstraegerKinderkrippeKindergarten() {
+    public static List<Einrichtungstraeger> getEinrichtungstraegerKinderkrippeKindergartenHausFuerKinder() {
         return List.of(
             UNSPECIFIED,
             STAEDTISCHE_EINRICHTUNG,

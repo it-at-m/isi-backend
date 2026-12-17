@@ -9,6 +9,8 @@ import de.muenchen.isi.api.validation.PlatzverteilungValid;
 import de.muenchen.isi.infrastructure.entity.enums.lookup.Einrichtungstraeger;
 import de.muenchen.isi.infrastructure.entity.enums.lookup.UncertainBoolean;
 import jakarta.validation.Valid;
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotNull;
 import java.util.ArrayList;
 import java.util.List;
@@ -22,6 +24,10 @@ import lombok.ToString;
 public class KindergartenDto extends InfrastruktureinrichtungDto {
 
     private Einrichtungstraeger einrichtungstraeger;
+
+    @Min(1)
+    @Max(12)
+    private Integer fertigstellungsmonat; // MM
 
     @NotNull
     private UncertainBoolean sobonRelevant;
