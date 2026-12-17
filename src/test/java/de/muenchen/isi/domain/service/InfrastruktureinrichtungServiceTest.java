@@ -470,6 +470,7 @@ class InfrastruktureinrichtungServiceTest {
         hausFuerKinder.setNameEinrichtung("Haus für Kinder");
         hausFuerKinder.setStatus(StatusInfrastruktureinrichtung.BESTAND);
         hausFuerKinder.setAnlassPlanung(AnlassPlanung.UNSPECIFIED);
+        hausFuerKinder.setSobonRelevant(UncertainBoolean.FALSE);
         hausFuerKinder.setVerteilungKitaplanungsbereiche(List.of(eintrag("21_45", 60), eintrag("22_15", 40)));
         hausFuerKinder.setVerteilungGrundschulsprengel(List.of(eintrag("101", 50), eintrag("102", 50)));
 
