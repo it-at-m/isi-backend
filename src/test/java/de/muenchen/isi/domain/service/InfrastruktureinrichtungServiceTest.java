@@ -11,6 +11,8 @@ import de.muenchen.isi.domain.exception.EntityNotFoundException;
 import de.muenchen.isi.domain.exception.OptimisticLockingException;
 import de.muenchen.isi.domain.exception.ReportingException;
 import de.muenchen.isi.domain.model.common.BearbeitungshistorieModel;
+import de.muenchen.isi.domain.model.common.PlatzverteilungEintragModel;
+import de.muenchen.isi.domain.model.infrastruktureinrichtung.HausFuerKinderModel;
 import de.muenchen.isi.domain.model.infrastruktureinrichtung.InfrastruktureinrichtungModel;
 import de.muenchen.isi.domain.model.infrastruktureinrichtung.KindergartenModel;
 import de.muenchen.isi.domain.model.infrastruktureinrichtung.KinderkrippeModel;
@@ -35,6 +37,8 @@ import de.muenchen.isi.infrastructure.entity.infrastruktureinrichtung.Nachbarsch
 import de.muenchen.isi.infrastructure.entity.infrastruktureinrichtung.Schule;
 import de.muenchen.isi.infrastructure.repository.BauvorhabenRepository;
 import de.muenchen.isi.infrastructure.repository.InfrastruktureinrichtungRepository;
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.PersistenceContext;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
@@ -69,6 +73,9 @@ class InfrastruktureinrichtungServiceTest {
 
     @MockitoBean
     private EtlInterfaceService etlInterfaceService;
+
+    @PersistenceContext
+    private EntityManager entityManager;
 
     @BeforeEach
     public void beforeEach() {
@@ -448,5 +455,52 @@ class InfrastruktureinrichtungServiceTest {
                 infrastruktureinrichtung
             )
         );
+    }
+
+    /**
+     * ISI2-876: Die Platzverteilungen eines Hauses für Kinder werden als jsonb gespeichert und unverändert wieder gelesen.
+     * Der EntityManager wird vor dem Lesen geleert, damit die Werte wirklich aus der Datenbank kommen.
+     */
+    @Test
+    @Transactional
+    void saveInfrastruktureinrichtungMitPlatzverteilung()
+        throws OptimisticLockingException, EntityNotFoundException, ReportingException
+    {
+        final var hausFuerKinder = new HausFuerKinderModel();
+        hausFuerKinder.setNameEinrichtung("Haus für Kinder");
+        hausFuerKinder.setStatus(StatusInfrastruktureinrichtung.BESTAND);
+        hausFuerKinder.setAnlassPlanung(AnlassPlanung.UNSPECIFIED);
+        hausFuerKinder.setSobonRelevant(UncertainBoolean.FALSE);
+        hausFuerKinder.setVerteilungKitaplanungsbereiche(List.of(eintrag("21_45", 60), eintrag("22_15", 40)));
+        hausFuerKinder.setVerteilungGrundschulsprengel(List.of(eintrag("101", 50), eintrag("102", 50)));
+
+        final var saved = this.infrastruktureinrichtungService.saveInfrastruktureinrichtung(hausFuerKinder);
+        entityManager.flush();
+        entityManager.clear();
+        final var loaded = (HausFuerKinderModel) this.infrastruktureinrichtungService.getInfrastruktureinrichtungById(
+            saved.getId()
+        );
+
+        assertThat(loaded.getVerteilungKitaplanungsbereiche(), is(hausFuerKinder.getVerteilungKitaplanungsbereiche()));
+        assertThat(loaded.getVerteilungGrundschulsprengel(), is(hausFuerKinder.getVerteilungGrundschulsprengel()));
+
+        final var kinderkrippe =
+            (KinderkrippeModel) this.infrastruktureinrichtungService.getInfrastruktureinrichtungById(
+                infrastruktureinrichtungRepository
+                    .findAll()
+                    .stream()
+                    .filter(Kinderkrippe.class::isInstance)
+                    .findFirst()
+                    .orElseThrow()
+                    .getId()
+            );
+        assertThat(kinderkrippe.getVerteilungKitaplanungsbereiche(), is(List.of()));
+    }
+
+    private static PlatzverteilungEintragModel eintrag(final String planungsbereich, final int anteil) {
+        final var eintrag = new PlatzverteilungEintragModel();
+        eintrag.setPlanungsbereich(planungsbereich);
+        eintrag.setAnteil(anteil);
+        return eintrag;
     }
 }
