@@ -831,6 +831,7 @@ public class EntitySearchService {
             s.getSelectGrundschule() ||
             s.getSelectGsNachmittagBetreuung() ||
             s.getSelectHausFuerKinder() ||
+            s.getSelectHort() ||
             s.getSelectKindergarten() ||
             s.getSelectKinderkrippe() ||
             s.getSelectMittelschule() ||

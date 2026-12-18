@@ -15,10 +15,12 @@ import de.muenchen.isi.domain.model.search.response.SearchResultModel;
 import de.muenchen.isi.infrastructure.entity.Bauvorhaben;
 import de.muenchen.isi.infrastructure.entity.WeiteresVerfahren;
 import de.muenchen.isi.infrastructure.entity.enums.lookup.AnlassPlanung;
+import de.muenchen.isi.infrastructure.entity.enums.lookup.Einrichtungstraeger;
 import de.muenchen.isi.infrastructure.entity.enums.lookup.StatusAbfrage;
 import de.muenchen.isi.infrastructure.entity.enums.lookup.StatusInfrastruktureinrichtung;
 import de.muenchen.isi.infrastructure.entity.enums.lookup.UncertainBoolean;
 import de.muenchen.isi.infrastructure.entity.enums.lookup.Verfahrensstand;
+import de.muenchen.isi.infrastructure.entity.infrastruktureinrichtung.Hort;
 import de.muenchen.isi.infrastructure.entity.infrastruktureinrichtung.Kinderkrippe;
 import de.muenchen.isi.infrastructure.repository.AbfrageRepository;
 import de.muenchen.isi.infrastructure.repository.BauvorhabenRepository;
@@ -164,6 +166,10 @@ class SearchAnwenderIntegrationTest {
         suche.setSelectBauvorhaben(false);
         suche.setSelectKinderkrippe(true);
         assertThat(suche(suche), containsInAnyOrder("Kinderkrippe"));
+
+        suche.setSelectKinderkrippe(false);
+        suche.setSelectHort(true);
+        assertThat(suche(suche), containsInAnyOrder("Bienenheim"));
     }
 
     private List<String> sucheAlleVorgaenge() {
@@ -193,6 +199,7 @@ class SearchAnwenderIntegrationTest {
         suche.setSelectGrundschule(false);
         suche.setSelectGsNachmittagBetreuung(false);
         suche.setSelectHausFuerKinder(false);
+        suche.setSelectHort(false);
         suche.setSelectKindergarten(false);
         suche.setSelectKinderkrippe(true);
         suche.setSelectMittelschule(false);
@@ -244,5 +251,15 @@ class SearchAnwenderIntegrationTest {
         kinderkrippe.setAnlassPlanung(AnlassPlanung.UNSPECIFIED);
         kinderkrippe.setSobonRelevant(UncertainBoolean.FALSE);
         return kinderkrippe;
+    }
+
+    private static Hort createHort() {
+        final var hort = new Hort();
+        hort.setNameEinrichtung("Bienenheim");
+        hort.setStatus(StatusInfrastruktureinrichtung.BESTAND);
+        hort.setAnlassPlanung(AnlassPlanung.NEUBAU_BEBAUUNGSPLAN);
+        hort.setSobonRelevant(UncertainBoolean.TRUE);
+        hort.setEinrichtungstraeger(Einrichtungstraeger.ELTERN_KIND_INITIATIVE);
+        return hort;
     }
 }

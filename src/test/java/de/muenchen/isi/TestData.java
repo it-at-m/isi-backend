@@ -49,7 +49,6 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Set;
 import lombok.SneakyThrows;
-import tools.jackson.databind.ObjectMapper;
 import tools.jackson.databind.json.JsonMapper;
 
 public class TestData {
@@ -57,7 +56,7 @@ public class TestData {
     public static SobonOrientierungswertSozialeInfrastruktur createSobonOrientierungswertSozialeInfrastrukturEntity() {
         SobonOrientierungswertSozialeInfrastruktur sobonOrientierungswertSozialeInfrastruktur =
             new SobonOrientierungswertSozialeInfrastruktur();
-        sobonOrientierungswertSozialeInfrastruktur.setGueltigAb(LocalDate.now());
+        sobonOrientierungswertSozialeInfrastruktur.setGueltigAb(LocalDate.of(2023, 1, 1));
         sobonOrientierungswertSozialeInfrastruktur.setAltersklasse(Altersklasse.NULL_ZWEI);
         sobonOrientierungswertSozialeInfrastruktur.setEinrichtungstyp(InfrastruktureinrichtungTyp.KINDERKRIPPE);
         sobonOrientierungswertSozialeInfrastruktur.setFoerderartBezeichnung("test-foerderart");
@@ -97,7 +96,6 @@ public class TestData {
         bauleitplanverfahren.setSobonRelevant(UncertainBoolean.TRUE);
         bauleitplanverfahren.setSobonJahr(SobonVerfahrensgrundsaetzeJahr.JAHR_2021);
         bauleitplanverfahren.setMitzeichnungBeschlussentwurf(UncertainBoolean.TRUE);
-        bauleitplanverfahren.setMitzeichnungBeschlussentwurf(UncertainBoolean.FALSE);
         bauleitplanverfahren.setStart42VerfahrenDatumUnbekannt(true);
         bauleitplanverfahren.setAbfragevariantenBauleitplanverfahren(
             List.of(createAbfragevarianteBauleitplanverfahrenModel())
@@ -141,7 +139,6 @@ public class TestData {
         weiteresVerfahren.setVerortung(createVerortung());
         weiteresVerfahren.setSobonRelevant(UncertainBoolean.TRUE);
         weiteresVerfahren.setSobonJahr(SobonVerfahrensgrundsaetzeJahr.JAHR_2021);
-        weiteresVerfahren.setMitzeichnungBeschlussentwurf(UncertainBoolean.TRUE);
         weiteresVerfahren.setMitzeichnungBeschlussentwurf(UncertainBoolean.FALSE);
         weiteresVerfahren.setAbfragevariantenWeiteresVerfahren(List.of(createAbfragevarianteWeiteresVerfahrenModel()));
         return weiteresVerfahren;

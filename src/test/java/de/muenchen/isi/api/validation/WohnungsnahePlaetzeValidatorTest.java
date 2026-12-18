@@ -5,9 +5,6 @@ import static org.hamcrest.Matchers.is;
 
 import de.muenchen.isi.api.dto.infrastruktureinrichtung.GrundschuleDto;
 import de.muenchen.isi.api.dto.infrastruktureinrichtung.GsNachmittagBetreuungDto;
-import de.muenchen.isi.api.dto.infrastruktureinrichtung.HausFuerKinderDto;
-import de.muenchen.isi.api.dto.infrastruktureinrichtung.KindergartenDto;
-import de.muenchen.isi.api.dto.infrastruktureinrichtung.KinderkrippeDto;
 import de.muenchen.isi.api.dto.infrastruktureinrichtung.MittelschuleDto;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
