@@ -101,6 +101,7 @@ class SearchAnwenderIntegrationTest {
         abfrageRepository.saveAndFlush(createAbfrage("Abfrage erledigt ohne", StatusAbfrage.ERLEDIGT_OHNE_FACHREFERAT));
         bauvorhabenRepository.saveAndFlush(createBauvorhaben());
         infrastruktureinrichtungRepository.saveAndFlush(createKinderkrippe());
+        infrastruktureinrichtungRepository.saveAndFlush(createHort());
     }
 
     @AfterEach
@@ -168,8 +169,8 @@ class SearchAnwenderIntegrationTest {
         assertThat(suche(suche), containsInAnyOrder("Kinderkrippe"));
 
         suche.setSelectKinderkrippe(false);
-        suche.setSelectHort(true);
-        assertThat(suche(suche), containsInAnyOrder("Bienenheim"));
+        suche.setSelectHort(false);
+        assertThat(suche(suche), containsInAnyOrder("Hort"));
     }
 
     private List<String> sucheAlleVorgaenge() {

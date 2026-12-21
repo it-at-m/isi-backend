@@ -227,6 +227,7 @@ class SearchNurEigeneInfrastruktureinrichtungenIntegrationTest {
         suche.setSelectGrundschule(false);
         suche.setSelectGsNachmittagBetreuung(false);
         suche.setSelectHausFuerKinder(false);
+        suche.setSelectHort(false);
         suche.setSelectKindergarten(false);
         suche.setSelectKinderkrippe(true);
         suche.setSelectMittelschule(false);
