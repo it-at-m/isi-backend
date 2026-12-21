@@ -169,7 +169,7 @@ class SearchAnwenderIntegrationTest {
         assertThat(suche(suche), containsInAnyOrder("Kinderkrippe"));
 
         suche.setSelectKinderkrippe(false);
-        suche.setSelectHort(false);
+        suche.setSelectHort(true);
         assertThat(suche(suche), containsInAnyOrder("Hort"));
     }
 
