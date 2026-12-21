@@ -8,24 +8,33 @@ import static org.hamcrest.Matchers.nullValue;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import de.muenchen.isi.NeedsDB;
+import java.util.Objects;
 import java.util.UUID;
+import javax.sql.DataSource;
 import org.flywaydb.core.Flyway;
 import org.flywaydb.core.api.FlywayException;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.config.YamlPropertiesFactoryBean;
+import org.springframework.core.io.ClassPathResource;
+import org.springframework.jdbc.core.ConnectionCallback;
 import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.jdbc.datasource.DriverManagerDataSource;
 import org.springframework.jdbc.datasource.SimpleDriverDataSource;
 import org.testcontainers.jdbc.ContainerDatabaseDriver;
 
 /**
  * Prüft V52 und V53 mit Bestandsdaten: Flyway migriert bis V51, die Testdaten kommen im alten Format hinein,
- * danach laufen die Migrationen. Eine eigene Datenbank verhindert, dass andere Tests die Daten sehen.
+ * danach laufen die Migrationen. Eigene Datenbanken verhindern, dass andere Tests die Daten sehen. Sie liegen im
+ * Container der Spring-Tests, damit neben diesem keine weiteren Container starten müssen.
  */
 @NeedsDB
 class VerortungMigrationTest {
 
-    private static final String URL =
-        "jdbc:tc:postgis:15-3.4:///verortungmigration?TC_DAEMON=true&TC_INITSCRIPT=testcontainers/init-isidbuser.sql&currentSchema=isidbuser,public";
+    /** Standardzugang der PostgreSQL-Container von Testcontainers. */
+    private static final String CONTAINER_USER = "test";
+
+    private static final String CONTAINER_PASSWORD = "test";
 
     private static final String BAUVORHABEN = UUID.randomUUID().toString();
 
@@ -81,7 +90,7 @@ class VerortungMigrationTest {
 
     @BeforeAll
     static void migrate() {
-        final var dataSource = new SimpleDriverDataSource(new ContainerDatabaseDriver(), URL);
+        final var dataSource = createDatabase("verortungmigration");
         final var flyway = Flyway.configure()
             .dataSource(dataSource)
             .schemas("isidbuser")
@@ -348,11 +357,33 @@ class VerortungMigrationTest {
         assertThat(exception.getMessage(), not(containsString(same)));
     }
 
-    private static JdbcTemplate databaseUpToV50(final String name) {
-        final var dataSource = new SimpleDriverDataSource(
-            new ContainerDatabaseDriver(),
-            URL.replace("verortungmigration", name)
+    /**
+     * Legt eine Datenbank im Container der Spring-Tests an. Testcontainers verwendet einen Container nur bei exakt
+     * gleicher URL wieder, deshalb kommt sie aus der Konfiguration der Spring-Tests.
+     */
+    private static DataSource createDatabase(final String name) {
+        final var yaml = new YamlPropertiesFactoryBean();
+        yaml.setResources(new ClassPathResource("application-unittest.yml"));
+        final var sharedUrl = Objects.requireNonNull(yaml.getObject()).getProperty("spring.datasource.url");
+        final var shared = new JdbcTemplate(new SimpleDriverDataSource(new ContainerDatabaseDriver(), sharedUrl));
+        shared.execute("CREATE DATABASE " + name);
+
+        final var containerUrl = shared.execute(
+            (ConnectionCallback<String>) connection -> connection.getMetaData().getURL()
         );
+        final var server = containerUrl.replaceFirst("/[^/?]+(\\?.*)?$", "/");
+        final var dataSource = new DriverManagerDataSource(
+            server + name + "?currentSchema=isidbuser,public",
+            CONTAINER_USER,
+            CONTAINER_PASSWORD
+        );
+        // Die Rolle isidbuser gilt für den ganzen Container und existiert bereits durch init-isidbuser.sql.
+        new JdbcTemplate(dataSource).execute("CREATE SCHEMA isidbuser AUTHORIZATION isidbuser");
+        return dataSource;
+    }
+
+    private static JdbcTemplate databaseUpToV50(final String name) {
+        final var dataSource = createDatabase(name);
         Flyway.configure()
             .dataSource(dataSource)
             .schemas("isidbuser")
