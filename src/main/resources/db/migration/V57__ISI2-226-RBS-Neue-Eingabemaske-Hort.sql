@@ -22,6 +22,7 @@ CREATE TABLE IF NOT EXISTS isidbuser.hort (
     integrationsplaetze_hort_ke_plus    integer,
     integrationsplaetze_hort            integer,
     belegung_integrationsplaetze_hort   integer,
+    verteilung_grundschulsprengel       jsonb DEFAULT '[]'::jsonb,
 
     CONSTRAINT hort_pkey
     PRIMARY KEY (id),

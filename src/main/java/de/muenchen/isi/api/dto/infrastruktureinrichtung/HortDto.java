@@ -4,11 +4,16 @@
  */
 package de.muenchen.isi.api.dto.infrastruktureinrichtung;
 
+import de.muenchen.isi.api.dto.common.PlatzverteilungEintragDto;
+import de.muenchen.isi.api.validation.PlatzverteilungValid;
 import de.muenchen.isi.infrastructure.entity.enums.lookup.Einrichtungstraeger;
 import de.muenchen.isi.infrastructure.entity.enums.lookup.UncertainBoolean;
+import jakarta.validation.Valid;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotNull;
+import java.util.ArrayList;
+import java.util.List;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.ToString;
@@ -54,4 +59,8 @@ public class HortDto extends InfrastruktureinrichtungDto {
     private Integer belegungIntegrationsplaetzeHort;
 
     private String linkKePlus;
+
+    @Valid
+    @PlatzverteilungValid
+    private List<PlatzverteilungEintragDto> verteilungGrundschulsprengel = new ArrayList<>();
 }

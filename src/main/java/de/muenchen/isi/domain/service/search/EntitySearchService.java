@@ -828,21 +828,21 @@ public class EntitySearchService {
 
     protected Class<?> determineRecordClass(SearchQueryAndSortingModel s) {
         boolean anyInfrastruktureinrichtung =
-            s.getSelectGrundschule() ||
-            s.getSelectGsNachmittagBetreuung() ||
-            s.getSelectHausFuerKinder() ||
-            s.getSelectHort() ||
-            s.getSelectKindergarten() ||
-            s.getSelectKinderkrippe() ||
-            s.getSelectMittelschule() ||
-            s.getSelectNachbarschaftstreff();
+            BooleanUtils.isTrue(s.getSelectGrundschule()) ||
+            BooleanUtils.isTrue(s.getSelectGsNachmittagBetreuung()) ||
+            BooleanUtils.isTrue(s.getSelectHausFuerKinder()) ||
+            BooleanUtils.isTrue(s.getSelectHort()) ||
+            BooleanUtils.isTrue(s.getSelectKindergarten()) ||
+            BooleanUtils.isTrue(s.getSelectKinderkrippe()) ||
+            BooleanUtils.isTrue(s.getSelectMittelschule()) ||
+            BooleanUtils.isTrue(s.getSelectNachbarschaftstreff());
 
         boolean anyAbfrage =
-            s.getSelectBauleitplanverfahren() ||
-            s.getSelectBaugenehmigungsverfahren() ||
-            s.getSelectWeiteresVerfahren();
+            BooleanUtils.isTrue(s.getSelectBauleitplanverfahren()) ||
+            BooleanUtils.isTrue(s.getSelectBaugenehmigungsverfahren()) ||
+            BooleanUtils.isTrue(s.getSelectWeiteresVerfahren());
 
-        boolean anyBauvorhaben = s.getSelectBauvorhaben();
+        boolean anyBauvorhaben = BooleanUtils.isTrue(s.getSelectBauvorhaben());
 
         // --- reine Einzelauswahlen ---
         if (anyAbfrage && !anyBauvorhaben && !anyInfrastruktureinrichtung) return AbfrageRecord.class;
