@@ -200,7 +200,7 @@ class SearchAnwenderIntegrationTest {
         suche.setSelectGrundschule(false);
         suche.setSelectGsNachmittagBetreuung(false);
         suche.setSelectHausFuerKinder(false);
-        suche.setSelectHort(false);
+        suche.setSelectHort(true);
         suche.setSelectKindergarten(false);
         suche.setSelectKinderkrippe(true);
         suche.setSelectMittelschule(false);
@@ -256,7 +256,7 @@ class SearchAnwenderIntegrationTest {
 
     private static Hort createHort() {
         final var hort = new Hort();
-        hort.setNameEinrichtung("Bienenheim");
+        hort.setNameEinrichtung("Hort");
         hort.setStatus(StatusInfrastruktureinrichtung.BESTAND);
         hort.setAnlassPlanung(AnlassPlanung.NEUBAU_BEBAUUNGSPLAN);
         hort.setSobonRelevant(UncertainBoolean.TRUE);
