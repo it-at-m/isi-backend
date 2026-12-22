@@ -58,6 +58,7 @@ import lombok.ToString;
         value = NachbarschaftstreffDto.class,
         name = InfrastruktureinrichtungTyp.Values.NACHBARSCHAFTSTREFF
     ),
+    @JsonSubTypes.Type(value = HortDto.class, name = InfrastruktureinrichtungTyp.Values.HORT),
 })
 @Schema(
     description = "InfrastruktureinrichtungDto",
@@ -79,6 +80,7 @@ import lombok.ToString;
             value = InfrastruktureinrichtungTyp.Values.NACHBARSCHAFTSTREFF,
             schema = NachbarschaftstreffDto.class
         ),
+        @DiscriminatorMapping(value = InfrastruktureinrichtungTyp.Values.HORT, schema = HortDto.class),
     }
 )
 public abstract class InfrastruktureinrichtungDto extends BaseEntityDto {

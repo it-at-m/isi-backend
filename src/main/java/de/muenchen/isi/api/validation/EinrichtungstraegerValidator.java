@@ -3,6 +3,7 @@ package de.muenchen.isi.api.validation;
 import de.muenchen.isi.api.dto.infrastruktureinrichtung.GrundschuleDto;
 import de.muenchen.isi.api.dto.infrastruktureinrichtung.GsNachmittagBetreuungDto;
 import de.muenchen.isi.api.dto.infrastruktureinrichtung.HausFuerKinderDto;
+import de.muenchen.isi.api.dto.infrastruktureinrichtung.HortDto;
 import de.muenchen.isi.api.dto.infrastruktureinrichtung.InfrastruktureinrichtungDto;
 import de.muenchen.isi.api.dto.infrastruktureinrichtung.KindergartenDto;
 import de.muenchen.isi.api.dto.infrastruktureinrichtung.KinderkrippeDto;
@@ -35,18 +36,21 @@ public class EinrichtungstraegerValidator
     }
 
     private boolean einrichtungstraegerValid(final InfrastruktureinrichtungDto value) {
-        // Kinderkrippe and Kindergarten must always have a valid einrichtungstraeger regardless of status
         if (value instanceof KinderkrippeDto dtoKk) {
             var einrichtungstraeger = dtoKk.getEinrichtungstraeger();
-            return this.isValidEinrichtungstraegerKinderkrippeKindergartenHausFuerKinder(einrichtungstraeger);
+            return this.isValidEinrichtungstraegerKinderkrippeKindergartenHausFuerKinderHort(einrichtungstraeger);
         }
         if (value instanceof KindergartenDto dtoKg) {
             var einrichtungstraeger = dtoKg.getEinrichtungstraeger();
-            return this.isValidEinrichtungstraegerKinderkrippeKindergartenHausFuerKinder(einrichtungstraeger);
+            return this.isValidEinrichtungstraegerKinderkrippeKindergartenHausFuerKinderHort(einrichtungstraeger);
         }
         if (value instanceof HausFuerKinderDto dtoHk) {
             var einrichtungstraeger = dtoHk.getEinrichtungstraeger();
-            return this.isValidEinrichtungstraegerKinderkrippeKindergartenHausFuerKinder(einrichtungstraeger);
+            return this.isValidEinrichtungstraegerKinderkrippeKindergartenHausFuerKinderHort(einrichtungstraeger);
+        }
+        if (value instanceof HortDto dtoHort) {
+            var einrichtungstraeger = dtoHort.getEinrichtungstraeger();
+            return this.isValidEinrichtungstraegerKinderkrippeKindergartenHausFuerKinderHort(einrichtungstraeger);
         }
 
         if (isStatusBestand(value)) {
@@ -117,12 +121,12 @@ public class EinrichtungstraegerValidator
      * @param einrichtungstraeger Der zu überprüfende {@link Einrichtungstraeger}.
      * @return True, wenn der Einrichtungsträger gültig ist, ansonsten false.
      */
-    public boolean isValidEinrichtungstraegerKinderkrippeKindergartenHausFuerKinder(
+    public boolean isValidEinrichtungstraegerKinderkrippeKindergartenHausFuerKinderHort(
         final Einrichtungstraeger einrichtungstraeger
     ) {
         return (
             einrichtungstraeger == null ||
-            Einrichtungstraeger.getEinrichtungstraegerKinderkrippeKindergartenHausFuerKinder().contains(
+            Einrichtungstraeger.getEinrichtungstraegerKinderkrippeKindergartenHausFuerKinderHort().contains(
                 einrichtungstraeger
             )
         );
