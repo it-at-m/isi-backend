@@ -202,7 +202,7 @@ class SearchAnwenderIntegrationTest {
         suche.setSelectHausFuerKinder(false);
         suche.setSelectHort(false);
         suche.setSelectKindergarten(false);
-        suche.setSelectKinderkrippe(false);
+        suche.setSelectKinderkrippe(true);
         suche.setSelectMittelschule(false);
         suche.setSelectNachbarschaftstreff(false);
         suche.setSortBy(SortAttribute.CREATED_DATE_TIME);
