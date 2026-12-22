@@ -8,8 +8,10 @@ import de.muenchen.isi.api.dto.infrastruktureinrichtung.Infrastruktureinrichtung
 import de.muenchen.isi.api.dto.infrastruktureinrichtung.KindergartenDto;
 import de.muenchen.isi.api.dto.infrastruktureinrichtung.KinderkrippeDto;
 import de.muenchen.isi.api.dto.infrastruktureinrichtung.MittelschuleDto;
+import de.muenchen.isi.api.dto.infrastruktureinrichtung.TagesheimDto;
 import de.muenchen.isi.infrastructure.entity.enums.lookup.Einrichtungstraeger;
 import de.muenchen.isi.infrastructure.entity.enums.lookup.StatusInfrastruktureinrichtung;
+import de.muenchen.isi.infrastructure.entity.infrastruktureinrichtung.Tagesheim;
 import jakarta.validation.ConstraintValidator;
 import jakarta.validation.ConstraintValidatorContext;
 import lombok.NoArgsConstructor;
@@ -52,7 +54,10 @@ public class EinrichtungstraegerValidator
             var einrichtungstraeger = dtoHort.getEinrichtungstraeger();
             return this.isValidEinrichtungstraegerKinderkrippeKindergartenHausFuerKinderHort(einrichtungstraeger);
         }
-
+        if (value instanceof TagesheimDto tagesheimDto) {
+            var einrichtungstraeger = tagesheimDto.getEinrichtungstraeger();
+            return einrichtungstraeger == Einrichtungstraeger.STAEDTISCHE_EINRICHTUNG;
+        }
         if (isStatusBestand(value)) {
             switch (value) {
                 case GrundschuleDto dto3 -> {

@@ -15,6 +15,7 @@ import de.muenchen.isi.infrastructure.entity.infrastruktureinrichtung.Kindergart
 import de.muenchen.isi.infrastructure.entity.infrastruktureinrichtung.Kinderkrippe;
 import de.muenchen.isi.infrastructure.entity.infrastruktureinrichtung.Mittelschule;
 import de.muenchen.isi.infrastructure.entity.infrastruktureinrichtung.Nachbarschaftstreff;
+import de.muenchen.isi.infrastructure.entity.infrastruktureinrichtung.Tagesheim;
 import de.muenchen.isi.infrastructure.repository.search.SearchwordSuggesterRepository;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -88,6 +89,7 @@ public class SearchPreparationService {
                     GsNachmittagBetreuung.class,
                     HausFuerKinder.class,
                     Hort.class,
+                    Tagesheim.class,
                     Kindergarten.class,
                     Kinderkrippe.class,
                     Mittelschule.class,
@@ -205,6 +207,9 @@ public class SearchPreparationService {
         }
         if (BooleanUtils.isTrue(searchQueryInformation.getSelectHort())) {
             searchableEntities.add(Hort.class);
+        }
+        if (BooleanUtils.isTrue(searchQueryInformation.getSelectTagesheim())) {
+            searchableEntities.add(Tagesheim.class);
         }
         if (BooleanUtils.isTrue(searchQueryInformation.getSelectKindergarten())) {
             searchableEntities.add(Kindergarten.class);

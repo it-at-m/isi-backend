@@ -69,6 +69,7 @@ public class DatabaseReindexer implements CommandLineRunner {
         searchQueryModel.setSelectGsNachmittagBetreuung(true);
         searchQueryModel.setSelectHausFuerKinder(true);
         searchQueryModel.setSelectHort(true);
+        searchQueryModel.setSelectTagesheim(true);
         searchQueryModel.setSelectKindergarten(true);
         searchQueryModel.setSelectKinderkrippe(true);
         searchQueryModel.setSelectMittelschule(true);

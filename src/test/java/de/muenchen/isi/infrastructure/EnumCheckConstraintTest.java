@@ -25,6 +25,7 @@ import de.muenchen.isi.infrastructure.entity.enums.lookup.WesentlicheRechtsgrund
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collection;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
@@ -174,6 +175,12 @@ class EnumCheckConstraintTest {
             "einrichtungstraeger",
             Einrichtungstraeger.class,
             Einrichtungstraeger.getEinrichtungstraegerKinderkrippeKindergartenHausFuerKinderHort()
+        ),
+        subset(
+            "tagesheim",
+            "einrichtungstraeger",
+            Einrichtungstraeger.class,
+            Collections.singletonList(Einrichtungstraeger.STAEDTISCHE_EINRICHTUNG)
         ),
         subset(
             "gs_nachmittag_betreuung",
