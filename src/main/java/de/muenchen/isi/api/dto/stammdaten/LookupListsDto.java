@@ -42,6 +42,8 @@ public class LookupListsDto {
 
     private LookupListDto anlassPlanung;
 
+    private LookupListDto anlassPlanungTagesheim;
+
     private LookupListDto einrichtungstraeger;
 
     private LookupListDto einrichtungstraegerSchulen;

@@ -41,6 +41,8 @@ public class LookupListsModel {
 
     private LookupListModel anlassPlanung;
 
+    private LookupListModel anlassPlanungTagesheim;
+
     private LookupListModel einrichtungstraeger;
 
     private LookupListModel einrichtungstraegerSchulen;
