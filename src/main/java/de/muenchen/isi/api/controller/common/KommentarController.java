@@ -267,6 +267,9 @@ public class KommentarController {
         @RequestBody @Valid @NotNull final KommentarBauvorhabenDto kommentarDto
     ) throws EntityNotFoundException, OptimisticLockingException, FileHandlingFailedException {
         final var savedKommentar = this.kommentarService.getKommentarEntityById(kommentarDto.getId());
+        if (savedKommentar == null) {
+            throw new EntityNotFoundException("Kommentar mit der ID " + kommentarDto.getId() + " nicht gefunden.");
+        }
         if (
             savedKommentar.getBauvorhaben() == null ||
             !savedKommentar.getBauvorhaben().getId().equals(kommentarDto.getBauvorhaben())
@@ -309,6 +312,9 @@ public class KommentarController {
         @RequestBody @Valid @NotNull final KommentarInfrastruktureinrichtungDto kommentarDto
     ) throws EntityNotFoundException, OptimisticLockingException, FileHandlingFailedException {
         final var savedKommentar = this.kommentarService.getKommentarEntityById(kommentarDto.getId());
+        if (savedKommentar == null) {
+            throw new EntityNotFoundException("Kommentar mit der ID " + kommentarDto.getId() + " nicht gefunden.");
+        }
         if (
             savedKommentar.getInfrastruktureinrichtung() == null ||
             !savedKommentar.getInfrastruktureinrichtung().getId().equals(kommentarDto.getInfrastruktureinrichtung())
@@ -358,6 +364,9 @@ public class KommentarController {
         @RequestBody @Valid @NotNull final KommentarInfrastruktureinrichtungDto kommentarDto
     ) throws EntityNotFoundException, OptimisticLockingException, FileHandlingFailedException, InvalidTypeException {
         final var savedKommentar = this.kommentarService.getKommentarEntityById(kommentarDto.getId());
+        if (savedKommentar == null) {
+            throw new EntityNotFoundException("Kommentar mit der ID " + kommentarDto.getId() + " nicht gefunden.");
+        }
         if (
             savedKommentar.getInfrastruktureinrichtung() == null ||
             !savedKommentar.getInfrastruktureinrichtung().getId().equals(kommentarDto.getInfrastruktureinrichtung())
@@ -412,6 +421,9 @@ public class KommentarController {
         @RequestBody @Valid @NotNull final KommentarInfrastruktureinrichtungDto kommentarDto
     ) throws EntityNotFoundException, OptimisticLockingException, FileHandlingFailedException, InvalidTypeException {
         final var savedKommentar = this.kommentarService.getKommentarEntityById(kommentarDto.getId());
+        if (savedKommentar == null) {
+            throw new EntityNotFoundException("Kommentar mit der ID " + kommentarDto.getId() + " nicht gefunden.");
+        }
         if (
             savedKommentar.getInfrastruktureinrichtung() == null ||
             !savedKommentar.getInfrastruktureinrichtung().getId().equals(kommentarDto.getInfrastruktureinrichtung())

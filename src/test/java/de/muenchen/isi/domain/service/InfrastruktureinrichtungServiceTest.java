@@ -6,6 +6,7 @@ import static org.hamcrest.Matchers.notNullValue;
 
 import de.muenchen.isi.IsiBackendApplication;
 import de.muenchen.isi.TestConstants;
+import de.muenchen.isi.api.dto.infrastruktureinrichtung.HortDto;
 import de.muenchen.isi.domain.exception.EntityIsReferencedException;
 import de.muenchen.isi.domain.exception.EntityNotFoundException;
 import de.muenchen.isi.domain.exception.OptimisticLockingException;
@@ -32,10 +33,12 @@ import de.muenchen.isi.infrastructure.entity.enums.lookup.UncertainBoolean;
 import de.muenchen.isi.infrastructure.entity.enums.lookup.Verfahrensstand;
 import de.muenchen.isi.infrastructure.entity.enums.lookup.WesentlicheRechtsgrundlage;
 import de.muenchen.isi.infrastructure.entity.infrastruktureinrichtung.Grundschule;
+import de.muenchen.isi.infrastructure.entity.infrastruktureinrichtung.Hort;
 import de.muenchen.isi.infrastructure.entity.infrastruktureinrichtung.Kindergarten;
 import de.muenchen.isi.infrastructure.entity.infrastruktureinrichtung.Kinderkrippe;
 import de.muenchen.isi.infrastructure.entity.infrastruktureinrichtung.Nachbarschaftstreff;
 import de.muenchen.isi.infrastructure.entity.infrastruktureinrichtung.Schule;
+import de.muenchen.isi.infrastructure.entity.infrastruktureinrichtung.Tagesheim;
 import de.muenchen.isi.infrastructure.repository.BauvorhabenRepository;
 import de.muenchen.isi.infrastructure.repository.InfrastruktureinrichtungRepository;
 import jakarta.persistence.EntityManager;
@@ -118,6 +121,22 @@ class InfrastruktureinrichtungServiceTest {
         kindergarten.setSollBelegungKindergartenplaetze(5);
         kindergarten.setSollBelegungKindergartenplaetzeKePlus(5);
 
+        Hort hort = new Hort();
+        hort.setSobonRelevant(UncertainBoolean.TRUE);
+        hort.setNameEinrichtung("Hort");
+        hort.setStatus(StatusInfrastruktureinrichtung.UNGESICHERTE_PLANUNG);
+        hort.setFertigstellungsjahr(2030);
+        hort.setFertigstellungsmonat(2);
+        hort.setAnlassPlanung(AnlassPlanung.NEUBAU_BEBAUUNGSPLAN);
+        hort.setEinrichtungstraeger(Einrichtungstraeger.ELTERN_KIND_INITIATIVE);
+
+        Tagesheim tagesheim = new Tagesheim();
+        tagesheim.setNameEinrichtung("Tagesheim");
+        tagesheim.setStatus(StatusInfrastruktureinrichtung.PLANUNG_ZURUECKGEZOGEN);
+        tagesheim.setFertigstellungsjahr(2030);
+        tagesheim.setAnlassPlanung(AnlassPlanung.NEUBAU_BEBAUUNGSPLAN);
+        tagesheim.setEinrichtungstraeger(Einrichtungstraeger.STAEDTISCHE_EINRICHTUNG);
+
         Grundschule grundschule = new Grundschule();
         grundschule.setNameEinrichtung("Grundschule");
         grundschule.setStatus(StatusInfrastruktureinrichtung.BESTAND);
@@ -135,7 +154,7 @@ class InfrastruktureinrichtungServiceTest {
         nachbarschaftstreff.setKooperationFreieEingabe("freie Eingabe");
 
         infrastruktureinrichtungRepository.saveAll(
-            List.of(kinderkrippe1, kinderkrippe2, kindergarten, grundschule, nachbarschaftstreff)
+            List.of(kinderkrippe1, kinderkrippe2, kindergarten, hort, tagesheim, grundschule, nachbarschaftstreff)
         );
     }
 
