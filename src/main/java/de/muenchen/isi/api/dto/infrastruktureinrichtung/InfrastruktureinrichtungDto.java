@@ -11,6 +11,7 @@ import de.muenchen.isi.api.dto.common.AdresseDto;
 import de.muenchen.isi.api.dto.common.BearbeitendePersonDto;
 import de.muenchen.isi.api.dto.common.BearbeitungshistorieDto;
 import de.muenchen.isi.api.dto.common.VerortungPointDto;
+import de.muenchen.isi.api.validation.AnlassPlanungValid;
 import de.muenchen.isi.api.validation.EinrichtungstraegerValid;
 import de.muenchen.isi.api.validation.FertigstellungsjahrValid;
 import de.muenchen.isi.api.validation.NotUnspecified;
@@ -36,6 +37,7 @@ import lombok.ToString;
 @Data
 @ToString(callSuper = true)
 @EqualsAndHashCode(callSuper = true)
+@AnlassPlanungValid
 @FertigstellungsjahrValid
 @EinrichtungstraegerValid
 @JsonTypeInfo(

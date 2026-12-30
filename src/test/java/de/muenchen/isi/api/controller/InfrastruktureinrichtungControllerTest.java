@@ -628,7 +628,7 @@ class InfrastruktureinrichtungControllerTest {
         request.setStatus(StatusInfrastruktureinrichtung.BESTAND);
         request.setFertigstellungsjahr(2030);
         request.setFertigstellungsmonat(12);
-        request.setAnlassPlanung(AnlassPlanung.NEUBAU_BEBAUUNGSPLAN);
+        request.setAnlassPlanung(AnlassPlanung.BAUPROGRAMM);
         request.setEinrichtungstraeger(Einrichtungstraeger.STAEDTISCHE_EINRICHTUNG);
 
         final InfrastruktureinrichtungModel model = mock(InfrastruktureinrichtungModel.class);
@@ -687,7 +687,7 @@ class InfrastruktureinrichtungControllerTest {
         request.setStatus(StatusInfrastruktureinrichtung.BESTAND);
         request.setFertigstellungsjahr(2030);
         request.setFertigstellungsmonat(12);
-        request.setAnlassPlanung(AnlassPlanung.NEUBAU_BEBAUUNGSPLAN);
+        request.setAnlassPlanung(AnlassPlanung.ERWEITERUNG_BESTEHENDER_EINRICHTUNG);
         request.setEinrichtungstraeger(Einrichtungstraeger.STAEDTISCHE_EINRICHTUNG);
 
         this.mockMvc
@@ -837,7 +837,7 @@ class InfrastruktureinrichtungControllerTest {
         request.setNameEinrichtung("Tagesheim");
         request.setStatus(StatusInfrastruktureinrichtung.UNGESICHERTE_PLANUNG);
         request.setFertigstellungsjahr(2030);
-        request.setAnlassPlanung(AnlassPlanung.NEUBAU_BEBAUUNGSPLAN);
+        request.setAnlassPlanung(AnlassPlanung.ERWEITERUNG_BESTEHENDER_EINRICHTUNG);
         request.setEinrichtungstraeger(Einrichtungstraeger.STAEDTISCHE_EINRICHTUNG);
 
         final InfrastruktureinrichtungModel model = mock(InfrastruktureinrichtungModel.class);
@@ -895,7 +895,7 @@ class InfrastruktureinrichtungControllerTest {
         request.setNameEinrichtung("Tagesheim");
         request.setStatus(StatusInfrastruktureinrichtung.UNGESICHERTE_PLANUNG);
         request.setFertigstellungsjahr(2030);
-        request.setAnlassPlanung(AnlassPlanung.NEUBAU_BEBAUUNGSPLAN);
+        request.setAnlassPlanung(AnlassPlanung.SCHLIESSUNG);
         request.setEinrichtungstraeger(Einrichtungstraeger.STAEDTISCHE_EINRICHTUNG);
 
         this.mockMvc
