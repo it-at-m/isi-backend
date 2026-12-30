@@ -10,6 +10,7 @@ import de.muenchen.isi.infrastructure.entity.WeiteresVerfahren;
 import de.muenchen.isi.infrastructure.entity.infrastruktureinrichtung.Grundschule;
 import de.muenchen.isi.infrastructure.entity.infrastruktureinrichtung.GsNachmittagBetreuung;
 import de.muenchen.isi.infrastructure.entity.infrastruktureinrichtung.HausFuerKinder;
+import de.muenchen.isi.infrastructure.entity.infrastruktureinrichtung.Hort;
 import de.muenchen.isi.infrastructure.entity.infrastruktureinrichtung.Kindergarten;
 import de.muenchen.isi.infrastructure.entity.infrastruktureinrichtung.Kinderkrippe;
 import de.muenchen.isi.infrastructure.entity.infrastruktureinrichtung.Mittelschule;
@@ -86,6 +87,7 @@ public class SearchPreparationService {
                     Grundschule.class,
                     GsNachmittagBetreuung.class,
                     HausFuerKinder.class,
+                    Hort.class,
                     Kindergarten.class,
                     Kinderkrippe.class,
                     Mittelschule.class,
@@ -200,6 +202,9 @@ public class SearchPreparationService {
         }
         if (BooleanUtils.isTrue(searchQueryInformation.getSelectHausFuerKinder())) {
             searchableEntities.add(HausFuerKinder.class);
+        }
+        if (BooleanUtils.isTrue(searchQueryInformation.getSelectHort())) {
+            searchableEntities.add(Hort.class);
         }
         if (BooleanUtils.isTrue(searchQueryInformation.getSelectKindergarten())) {
             searchableEntities.add(Kindergarten.class);

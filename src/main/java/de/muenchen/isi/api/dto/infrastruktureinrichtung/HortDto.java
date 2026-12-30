@@ -1,0 +1,66 @@
+/*
+ * Copyright (c): it@M - Dienstleister für Informations- und Telekommunikationstechnik
+ * der Landeshauptstadt München, 2026
+ */
+package de.muenchen.isi.api.dto.infrastruktureinrichtung;
+
+import de.muenchen.isi.api.dto.common.PlatzverteilungEintragDto;
+import de.muenchen.isi.api.validation.PlatzverteilungValid;
+import de.muenchen.isi.infrastructure.entity.enums.lookup.Einrichtungstraeger;
+import de.muenchen.isi.infrastructure.entity.enums.lookup.UncertainBoolean;
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotNull;
+import java.util.ArrayList;
+import java.util.List;
+import lombok.Data;
+import lombok.EqualsAndHashCode;
+import lombok.ToString;
+
+@Data
+@ToString(callSuper = true)
+@EqualsAndHashCode(callSuper = true)
+public class HortDto extends InfrastruktureinrichtungDto {
+
+    private Einrichtungstraeger einrichtungstraeger;
+
+    @Min(1)
+    @Max(12)
+    private Integer fertigstellungsmonat; // MM
+
+    @NotNull
+    private UncertainBoolean sobonRelevant;
+
+    private Boolean muenchnerKitafoerderung;
+
+    private Boolean regionalhort;
+
+    private Boolean integrationseinrichtung;
+
+    private String nameTraeger;
+
+    private Integer gesamtplaetzeNachBE;
+
+    private Integer hortplaetzeNachBE;
+
+    private Integer belegungHortplaetze;
+
+    private Integer ueberregionaleHortplaetze;
+
+    private Integer sollBelegungHortplaetzeKePlus;
+
+    private Integer sollBelegungHortplaetze;
+
+    private Integer integrationsplaetzeHortKePlus;
+
+    private Integer integrationsplaetzeHort;
+
+    private Integer belegungIntegrationsplaetzeHort;
+
+    private String linkKePlus;
+
+    @Valid
+    @PlatzverteilungValid
+    private List<PlatzverteilungEintragDto> verteilungGrundschulsprengel = new ArrayList<>();
+}

@@ -46,7 +46,7 @@ public class LookupListsDto {
 
     private LookupListDto einrichtungstraegerSchulen;
 
-    private LookupListDto einrichtungstraegerKinderkrippeKindergartenHausFuerKinder;
+    private LookupListDto einrichtungstraegerKinderkrippeKindergartenHausFuerKinderHort;
 
     private LookupListDto infrastruktureinrichtungTyp;
 

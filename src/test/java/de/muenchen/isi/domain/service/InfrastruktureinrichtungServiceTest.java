@@ -13,6 +13,7 @@ import de.muenchen.isi.domain.exception.ReportingException;
 import de.muenchen.isi.domain.model.common.BearbeitungshistorieModel;
 import de.muenchen.isi.domain.model.common.PlatzverteilungEintragModel;
 import de.muenchen.isi.domain.model.infrastruktureinrichtung.HausFuerKinderModel;
+import de.muenchen.isi.domain.model.infrastruktureinrichtung.HortModel;
 import de.muenchen.isi.domain.model.infrastruktureinrichtung.InfrastruktureinrichtungModel;
 import de.muenchen.isi.domain.model.infrastruktureinrichtung.KindergartenModel;
 import de.muenchen.isi.domain.model.infrastruktureinrichtung.KinderkrippeModel;
@@ -495,6 +496,28 @@ class InfrastruktureinrichtungServiceTest {
                     .getId()
             );
         assertThat(kinderkrippe.getVerteilungKitaplanungsbereiche(), is(List.of()));
+    }
+
+    @Test
+    @Transactional
+    void saveInfrastruktureinrichtungHortMitPlatzverteilung()
+        throws OptimisticLockingException, EntityNotFoundException, ReportingException
+    {
+        final var hort = new HortModel();
+        hort.setNameEinrichtung("Hort");
+        hort.setStatus(StatusInfrastruktureinrichtung.BESTAND);
+        hort.setAnlassPlanung(AnlassPlanung.UNSPECIFIED);
+        hort.setSobonRelevant(UncertainBoolean.FALSE);
+        hort.setVerteilungGrundschulsprengel(List.of(eintrag("101", 60), eintrag("102", 40)));
+
+        final var saved = this.infrastruktureinrichtungService.saveInfrastruktureinrichtung(hort);
+        entityManager.flush();
+        entityManager.clear();
+        final var loaded = (HortModel) this.infrastruktureinrichtungService.getInfrastruktureinrichtungById(
+            saved.getId()
+        );
+
+        assertThat(loaded.getVerteilungGrundschulsprengel(), is(hort.getVerteilungGrundschulsprengel()));
     }
 
     private static PlatzverteilungEintragModel eintrag(final String planungsbereich, final int anteil) {

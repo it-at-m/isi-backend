@@ -43,7 +43,7 @@ import org.springframework.test.context.ActiveProfiles;
  * Gleicht die Werte der Java-Enums mit den CHECK-Constraints der durch Flyway erzeugten Datenbank ab.
  * <p>
  * Damit fällt beim Build auf, wenn ein Enum erweitert wird, ohne den CHECK-Constraint per Migration anzupassen
- * (z. B. Nachbarschaftstreff in der Bedarfsmeldung), oder wenn ein CHECK-Constraint veraltete Werte enthält.
+ * (z. B. Nachbarschaftstreff im Constraint der Bedarfsmeldung (bedarfsmeldung_infrastruktureinrichtung_typ_check)), oder wenn ein CHECK-Constraint veraltete Werte enthält.
  * <p>
  * Neue Enum-Spalten mit CHECK-Constraint müssen in {@link #ENUM_COLUMNS} eingetragen werden, sonst schlägt der Test fehl.
  */
@@ -155,19 +155,25 @@ class EnumCheckConstraintTest {
             "kinderkrippe",
             "einrichtungstraeger",
             Einrichtungstraeger.class,
-            Einrichtungstraeger.getEinrichtungstraegerKinderkrippeKindergartenHausFuerKinder()
+            Einrichtungstraeger.getEinrichtungstraegerKinderkrippeKindergartenHausFuerKinderHort()
         ),
         subset(
             "kindergarten",
             "einrichtungstraeger",
             Einrichtungstraeger.class,
-            Einrichtungstraeger.getEinrichtungstraegerKinderkrippeKindergartenHausFuerKinder()
+            Einrichtungstraeger.getEinrichtungstraegerKinderkrippeKindergartenHausFuerKinderHort()
         ),
         subset(
             "haus_fuer_kinder",
             "einrichtungstraeger",
             Einrichtungstraeger.class,
-            Einrichtungstraeger.getEinrichtungstraegerKinderkrippeKindergartenHausFuerKinder()
+            Einrichtungstraeger.getEinrichtungstraegerKinderkrippeKindergartenHausFuerKinderHort()
+        ),
+        subset(
+            "hort",
+            "einrichtungstraeger",
+            Einrichtungstraeger.class,
+            Einrichtungstraeger.getEinrichtungstraegerKinderkrippeKindergartenHausFuerKinderHort()
         ),
         subset(
             "gs_nachmittag_betreuung",
