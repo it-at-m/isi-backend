@@ -171,6 +171,10 @@ class SearchAnwenderIntegrationTest {
         suche.setSelectKinderkrippe(false);
         suche.setSelectHort(true);
         assertThat(suche(suche), containsInAnyOrder("Hort"));
+
+        suche.setSelectHort(false);
+        suche.setSelectTagesheim(true);
+        assertThat(suche(suche), containsInAnyOrder("Tagesheim"));
     }
 
     private List<String> sucheAlleVorgaenge() {
@@ -201,6 +205,7 @@ class SearchAnwenderIntegrationTest {
         suche.setSelectGsNachmittagBetreuung(false);
         suche.setSelectHausFuerKinder(false);
         suche.setSelectHort(false);
+        suche.setSelectTagesheim(false);
         suche.setSelectKindergarten(false);
         suche.setSelectKinderkrippe(true);
         suche.setSelectMittelschule(false);

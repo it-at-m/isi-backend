@@ -49,6 +49,9 @@ public class FilterSettingsDto {
     private Boolean selectHort;
 
     @NotNull
+    private Boolean selectTagesheim;
+
+    @NotNull
     private Boolean selectKindergarten;
 
     @NotNull
