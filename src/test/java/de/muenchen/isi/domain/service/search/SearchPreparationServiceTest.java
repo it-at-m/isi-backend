@@ -17,6 +17,7 @@ import de.muenchen.isi.infrastructure.entity.infrastruktureinrichtung.Kindergart
 import de.muenchen.isi.infrastructure.entity.infrastruktureinrichtung.Kinderkrippe;
 import de.muenchen.isi.infrastructure.entity.infrastruktureinrichtung.Mittelschule;
 import de.muenchen.isi.infrastructure.entity.infrastruktureinrichtung.Nachbarschaftstreff;
+import de.muenchen.isi.infrastructure.entity.infrastruktureinrichtung.Tagesheim;
 import java.util.HashSet;
 import java.util.List;
 import org.junit.jupiter.api.Assertions;
@@ -331,6 +332,7 @@ class SearchPreparationServiceTest {
         searchQueryModel.setSelectGsNachmittagBetreuung(true);
         searchQueryModel.setSelectHausFuerKinder(true);
         searchQueryModel.setSelectHort(true);
+        searchQueryModel.setSelectTagesheim(true);
         searchQueryModel.setSelectKindergarten(true);
         searchQueryModel.setSelectKinderkrippe(true);
         searchQueryModel.setSelectMittelschule(true);
@@ -348,6 +350,7 @@ class SearchPreparationServiceTest {
                     GsNachmittagBetreuung.class,
                     HausFuerKinder.class,
                     Hort.class,
+                    Tagesheim.class,
                     Kindergarten.class,
                     Kinderkrippe.class,
                     Mittelschule.class,
@@ -364,6 +367,7 @@ class SearchPreparationServiceTest {
         searchQueryModel.setSelectGsNachmittagBetreuung(false);
         searchQueryModel.setSelectHausFuerKinder(false);
         searchQueryModel.setSelectHort(false);
+        searchQueryModel.setSelectTagesheim(false);
         searchQueryModel.setSelectKindergarten(false);
         searchQueryModel.setSelectKinderkrippe(false);
         searchQueryModel.setSelectMittelschule(false);
@@ -373,153 +377,63 @@ class SearchPreparationServiceTest {
 
         searchQueryModel.setSelectBauleitplanverfahren(false);
         searchQueryModel.setSelectBaugenehmigungsverfahren(true);
-        searchQueryModel.setSelectWeiteresVerfahren(false);
-        searchQueryModel.setSelectBauvorhaben(false);
-        searchQueryModel.setSelectGrundschule(false);
-        searchQueryModel.setSelectGsNachmittagBetreuung(false);
-        searchQueryModel.setSelectHausFuerKinder(false);
-        searchQueryModel.setSelectHort(false);
-        searchQueryModel.setSelectKindergarten(false);
-        searchQueryModel.setSelectKinderkrippe(false);
-        searchQueryModel.setSelectMittelschule(false);
-        searchQueryModel.setSelectNachbarschaftstreff(false);
         result = searchPreparationService.getSearchableEntities(searchQueryModel);
         assertThat(result, is(List.of(Baugenehmigungsverfahren.class)));
 
-        searchQueryModel.setSelectBauleitplanverfahren(false);
         searchQueryModel.setSelectBaugenehmigungsverfahren(false);
         searchQueryModel.setSelectWeiteresVerfahren(true);
-        searchQueryModel.setSelectBauvorhaben(false);
-        searchQueryModel.setSelectGrundschule(false);
-        searchQueryModel.setSelectGsNachmittagBetreuung(false);
-        searchQueryModel.setSelectHausFuerKinder(false);
-        searchQueryModel.setSelectHort(false);
-        searchQueryModel.setSelectKindergarten(false);
-        searchQueryModel.setSelectKinderkrippe(false);
-        searchQueryModel.setSelectMittelschule(false);
-        searchQueryModel.setSelectNachbarschaftstreff(false);
         result = searchPreparationService.getSearchableEntities(searchQueryModel);
         assertThat(result, is(List.of(WeiteresVerfahren.class)));
 
-        searchQueryModel.setSelectBauleitplanverfahren(false);
-        searchQueryModel.setSelectBaugenehmigungsverfahren(false);
         searchQueryModel.setSelectWeiteresVerfahren(false);
         searchQueryModel.setSelectBauvorhaben(true);
-        searchQueryModel.setSelectGrundschule(false);
-        searchQueryModel.setSelectGsNachmittagBetreuung(false);
-        searchQueryModel.setSelectHausFuerKinder(false);
-        searchQueryModel.setSelectHort(false);
-        searchQueryModel.setSelectKindergarten(false);
-        searchQueryModel.setSelectKinderkrippe(false);
-        searchQueryModel.setSelectMittelschule(false);
-        searchQueryModel.setSelectNachbarschaftstreff(false);
         result = searchPreparationService.getSearchableEntities(searchQueryModel);
         assertThat(result, is(List.of(Bauvorhaben.class)));
 
-        searchQueryModel.setSelectBauleitplanverfahren(false);
-        searchQueryModel.setSelectBaugenehmigungsverfahren(false);
-        searchQueryModel.setSelectWeiteresVerfahren(false);
         searchQueryModel.setSelectBauvorhaben(false);
         searchQueryModel.setSelectGrundschule(true);
-        searchQueryModel.setSelectGsNachmittagBetreuung(false);
-        searchQueryModel.setSelectHausFuerKinder(false);
-        searchQueryModel.setSelectHort(false);
-        searchQueryModel.setSelectKindergarten(false);
-        searchQueryModel.setSelectKinderkrippe(false);
-        searchQueryModel.setSelectMittelschule(false);
-        searchQueryModel.setSelectNachbarschaftstreff(false);
         result = searchPreparationService.getSearchableEntities(searchQueryModel);
         assertThat(result, is(List.of(Grundschule.class)));
 
-        searchQueryModel.setSelectBauleitplanverfahren(false);
-        searchQueryModel.setSelectBaugenehmigungsverfahren(false);
-        searchQueryModel.setSelectWeiteresVerfahren(false);
-        searchQueryModel.setSelectBauvorhaben(false);
         searchQueryModel.setSelectGrundschule(false);
         searchQueryModel.setSelectGsNachmittagBetreuung(true);
-        searchQueryModel.setSelectHausFuerKinder(false);
-        searchQueryModel.setSelectHort(false);
-        searchQueryModel.setSelectKindergarten(false);
-        searchQueryModel.setSelectKinderkrippe(false);
-        searchQueryModel.setSelectMittelschule(false);
-        searchQueryModel.setSelectNachbarschaftstreff(false);
         result = searchPreparationService.getSearchableEntities(searchQueryModel);
         assertThat(result, is(List.of(GsNachmittagBetreuung.class)));
 
-        searchQueryModel.setSelectBauleitplanverfahren(false);
-        searchQueryModel.setSelectBaugenehmigungsverfahren(false);
-        searchQueryModel.setSelectWeiteresVerfahren(false);
-        searchQueryModel.setSelectBauvorhaben(false);
-        searchQueryModel.setSelectGrundschule(false);
         searchQueryModel.setSelectGsNachmittagBetreuung(false);
         searchQueryModel.setSelectHausFuerKinder(true);
-        searchQueryModel.setSelectHort(false);
-        searchQueryModel.setSelectKindergarten(false);
-        searchQueryModel.setSelectKinderkrippe(false);
-        searchQueryModel.setSelectMittelschule(false);
-        searchQueryModel.setSelectNachbarschaftstreff(false);
         result = searchPreparationService.getSearchableEntities(searchQueryModel);
         assertThat(result, is(List.of(HausFuerKinder.class)));
 
-        searchQueryModel.setSelectBauleitplanverfahren(false);
-        searchQueryModel.setSelectBaugenehmigungsverfahren(false);
-        searchQueryModel.setSelectWeiteresVerfahren(false);
-        searchQueryModel.setSelectBauvorhaben(false);
-        searchQueryModel.setSelectGrundschule(false);
-        searchQueryModel.setSelectGsNachmittagBetreuung(false);
         searchQueryModel.setSelectHausFuerKinder(false);
         searchQueryModel.setSelectHort(true);
-        searchQueryModel.setSelectKindergarten(false);
-        searchQueryModel.setSelectKinderkrippe(false);
-        searchQueryModel.setSelectMittelschule(false);
-        searchQueryModel.setSelectNachbarschaftstreff(false);
         result = searchPreparationService.getSearchableEntities(searchQueryModel);
         assertThat(result, is(List.of(Hort.class)));
 
-        searchQueryModel.setSelectBauleitplanverfahren(false);
-        searchQueryModel.setSelectBaugenehmigungsverfahren(false);
-        searchQueryModel.setSelectWeiteresVerfahren(false);
-        searchQueryModel.setSelectBauvorhaben(false);
-        searchQueryModel.setSelectGrundschule(false);
-        searchQueryModel.setSelectGsNachmittagBetreuung(false);
-        searchQueryModel.setSelectHausFuerKinder(false);
         searchQueryModel.setSelectHort(false);
+        searchQueryModel.setSelectTagesheim(true);
+        result = searchPreparationService.getSearchableEntities(searchQueryModel);
+        assertThat(result, is(List.of(Tagesheim.class)));
+
+        searchQueryModel.setSelectTagesheim(false);
         searchQueryModel.setSelectKindergarten(true);
-        searchQueryModel.setSelectKinderkrippe(false);
-        searchQueryModel.setSelectMittelschule(false);
-        searchQueryModel.setSelectNachbarschaftstreff(false);
         result = searchPreparationService.getSearchableEntities(searchQueryModel);
         assertThat(result, is(List.of(Kindergarten.class)));
 
-        searchQueryModel.setSelectBauleitplanverfahren(false);
-        searchQueryModel.setSelectBaugenehmigungsverfahren(false);
-        searchQueryModel.setSelectWeiteresVerfahren(false);
-        searchQueryModel.setSelectBauvorhaben(false);
-        searchQueryModel.setSelectGrundschule(false);
-        searchQueryModel.setSelectGsNachmittagBetreuung(false);
-        searchQueryModel.setSelectHausFuerKinder(false);
-        searchQueryModel.setSelectHort(false);
         searchQueryModel.setSelectKindergarten(false);
         searchQueryModel.setSelectKinderkrippe(true);
-        searchQueryModel.setSelectMittelschule(false);
-        searchQueryModel.setSelectNachbarschaftstreff(false);
         result = searchPreparationService.getSearchableEntities(searchQueryModel);
         assertThat(result, is(List.of(Kinderkrippe.class)));
 
-        searchQueryModel.setSelectBauleitplanverfahren(false);
-        searchQueryModel.setSelectBaugenehmigungsverfahren(false);
-        searchQueryModel.setSelectWeiteresVerfahren(false);
-        searchQueryModel.setSelectBauvorhaben(false);
-        searchQueryModel.setSelectGrundschule(false);
-        searchQueryModel.setSelectGsNachmittagBetreuung(false);
-        searchQueryModel.setSelectHausFuerKinder(false);
-        searchQueryModel.setSelectHort(false);
-        searchQueryModel.setSelectKindergarten(false);
         searchQueryModel.setSelectKinderkrippe(false);
         searchQueryModel.setSelectMittelschule(true);
-        searchQueryModel.setSelectNachbarschaftstreff(false);
         result = searchPreparationService.getSearchableEntities(searchQueryModel);
         assertThat(result, is(List.of(Mittelschule.class)));
+
+        searchQueryModel.setSelectMittelschule(false);
+        searchQueryModel.setSelectNachbarschaftstreff(true);
+        result = searchPreparationService.getSearchableEntities(searchQueryModel);
+        assertThat(result, is(List.of(Nachbarschaftstreff.class)));
 
         searchQueryModel.setSelectBauleitplanverfahren(false);
         searchQueryModel.setSelectBaugenehmigungsverfahren(false);
@@ -529,6 +443,7 @@ class SearchPreparationServiceTest {
         searchQueryModel.setSelectGsNachmittagBetreuung(false);
         searchQueryModel.setSelectHausFuerKinder(false);
         searchQueryModel.setSelectHort(false);
+        searchQueryModel.setSelectTagesheim(false);
         searchQueryModel.setSelectKindergarten(false);
         searchQueryModel.setSelectKinderkrippe(true);
         searchQueryModel.setSelectMittelschule(false);
@@ -544,6 +459,7 @@ class SearchPreparationServiceTest {
         searchQueryModel.setSelectGsNachmittagBetreuung(false);
         searchQueryModel.setSelectHausFuerKinder(false);
         searchQueryModel.setSelectHort(false);
+        searchQueryModel.setSelectTagesheim(false);
         searchQueryModel.setSelectKindergarten(false);
         searchQueryModel.setSelectKinderkrippe(false);
         searchQueryModel.setSelectMittelschule(false);

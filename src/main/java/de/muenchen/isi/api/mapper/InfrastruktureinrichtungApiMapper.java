@@ -13,6 +13,7 @@ import de.muenchen.isi.api.dto.infrastruktureinrichtung.KindergartenDto;
 import de.muenchen.isi.api.dto.infrastruktureinrichtung.KinderkrippeDto;
 import de.muenchen.isi.api.dto.infrastruktureinrichtung.MittelschuleDto;
 import de.muenchen.isi.api.dto.infrastruktureinrichtung.NachbarschaftstreffDto;
+import de.muenchen.isi.api.dto.infrastruktureinrichtung.TagesheimDto;
 import de.muenchen.isi.configuration.MapstructConfiguration;
 import de.muenchen.isi.domain.model.infrastruktureinrichtung.GrundschuleModel;
 import de.muenchen.isi.domain.model.infrastruktureinrichtung.GsNachmittagBetreuungModel;
@@ -23,6 +24,7 @@ import de.muenchen.isi.domain.model.infrastruktureinrichtung.KindergartenModel;
 import de.muenchen.isi.domain.model.infrastruktureinrichtung.KinderkrippeModel;
 import de.muenchen.isi.domain.model.infrastruktureinrichtung.MittelschuleModel;
 import de.muenchen.isi.domain.model.infrastruktureinrichtung.NachbarschaftstreffModel;
+import de.muenchen.isi.domain.model.infrastruktureinrichtung.TagesheimModel;
 import org.mapstruct.Mapper;
 import org.mapstruct.SubclassMapping;
 
@@ -36,6 +38,7 @@ public interface InfrastruktureinrichtungApiMapper {
     @SubclassMapping(source = MittelschuleDto.class, target = MittelschuleModel.class)
     @SubclassMapping(source = NachbarschaftstreffDto.class, target = NachbarschaftstreffModel.class)
     @SubclassMapping(source = HortDto.class, target = HortModel.class)
+    @SubclassMapping(source = TagesheimDto.class, target = TagesheimModel.class)
     InfrastruktureinrichtungModel dto2Model(final InfrastruktureinrichtungDto dto);
 
     @SubclassMapping(source = GrundschuleModel.class, target = GrundschuleDto.class)
@@ -46,5 +49,6 @@ public interface InfrastruktureinrichtungApiMapper {
     @SubclassMapping(source = MittelschuleModel.class, target = MittelschuleDto.class)
     @SubclassMapping(source = NachbarschaftstreffModel.class, target = NachbarschaftstreffDto.class)
     @SubclassMapping(source = HortModel.class, target = HortDto.class)
+    @SubclassMapping(source = TagesheimModel.class, target = TagesheimDto.class)
     InfrastruktureinrichtungDto model2Dto(final InfrastruktureinrichtungModel model);
 }

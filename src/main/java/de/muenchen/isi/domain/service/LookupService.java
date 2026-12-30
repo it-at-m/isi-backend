@@ -58,6 +58,7 @@ public class LookupService {
         model.setArtBaulicheNutzungBauvorhaben(this.getArtBaulicheNutzungBauvorhabenList());
         model.setStatusInfrastruktureinrichtung(this.getStatusInfrastruktureinrichtungList());
         model.setAnlassPlanung(this.getAnlassPlanung());
+        model.setAnlassPlanungTagesheim(this.getAnlassPlanungTagesheim());
         model.setEinrichtungstraeger(this.getEinrichtungstraegerList());
         model.setEinrichtungstraegerSchulen(this.getEinrichtungstraegerSchuleList());
         model.setEinrichtungstraegerKinderkrippeKindergartenHausFuerKinderHort(
@@ -232,6 +233,15 @@ public class LookupService {
 
     private LookupListModel getAnlassPlanung() {
         final List<LookupEntryModel> list = EnumUtils.getEnumList(AnlassPlanung.class)
+            .stream()
+            .map(item -> new LookupEntryModel(item.toString(), item.getBezeichnung()))
+            .collect(Collectors.toList());
+
+        return new LookupListModel(list);
+    }
+
+    private LookupListModel getAnlassPlanungTagesheim() {
+        final List<LookupEntryModel> list = AnlassPlanung.getAnlassPlanungTagesheim()
             .stream()
             .map(item -> new LookupEntryModel(item.toString(), item.getBezeichnung()))
             .collect(Collectors.toList());

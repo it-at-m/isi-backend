@@ -39,6 +39,7 @@ import de.muenchen.isi.infrastructure.entity.infrastruktureinrichtung.Hort;
 import de.muenchen.isi.infrastructure.entity.infrastruktureinrichtung.Infrastruktureinrichtung;
 import de.muenchen.isi.infrastructure.entity.infrastruktureinrichtung.Kinderkrippe;
 import de.muenchen.isi.infrastructure.entity.infrastruktureinrichtung.Nachbarschaftstreff;
+import de.muenchen.isi.infrastructure.entity.infrastruktureinrichtung.Tagesheim;
 import de.muenchen.isi.security.AuthenticationUtils;
 import io.micrometer.tracing.Tracer;
 import java.util.List;
@@ -365,9 +366,75 @@ public class KommentarControllerTest {
     }
 
     @Test
-    void createKommentarForInfrastruktureinrichtungBedarfsmeldungKSozialplanung_Hort_shouldReturnForbidden()
-        throws Exception, EntityNotFoundException, InvalidTypeException
-    {
+    void createKommentarForInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaeche_Tagesheim_shouldReturnCreated() throws Exception {
+        final KommentarInfrastruktureinrichtungDto request = new KommentarInfrastruktureinrichtungDto();
+        request.setInfrastruktureinrichtung(UUID.randomUUID());
+
+        final KommentarInfrastruktureinrichtungModel model = mock(KommentarInfrastruktureinrichtungModel.class);
+        final KommentarInfrastruktureinrichtungDto savedDto = new KommentarInfrastruktureinrichtungDto();
+        savedDto.setId(UUID.randomUUID());
+        savedDto.setInfrastruktureinrichtung(request.getInfrastruktureinrichtung());
+
+        doNothing()
+            .when(this.infrastruktureinrichtungController)
+            .CheckInfrastruktureinrichtungTyp(
+                eq(InfrastruktureinrichtungController.Rolle.BEDARFSMELDUNG_KITA_SCHULE_FLAECHE),
+                eq(InfrastruktureinrichtungTyp.TAGESHEIM),
+                eq(request.getInfrastruktureinrichtung())
+            );
+        when(this.kommentarApiMapper.dto2Model(any(KommentarInfrastruktureinrichtungDto.class))).thenReturn(model);
+        when(this.kommentarService.saveKommentarForInfrastruktureinrichtung(eq(model))).thenReturn(model);
+        when(this.kommentarApiMapper.model2Dto(eq(model))).thenReturn(savedDto);
+
+        this.mockMvc
+            .perform(
+                post("/kommentar/infrastruktureinrichtung/bedarfsmeldung_kita_schule_flaeche")
+                    .contentType(MediaType.APPLICATION_JSON)
+                    .content(this.objectMapper.writeValueAsString(request))
+            )
+            .andExpect(status().isCreated())
+            .andExpect(jsonPath("$.id").value(savedDto.getId().toString()))
+            .andExpect(jsonPath("$.infrastruktureinrichtung").value(request.getInfrastruktureinrichtung().toString()));
+
+        // verify that the controller's check was called with the expected arguments
+        verify(this.infrastruktureinrichtungController).CheckInfrastruktureinrichtungTyp(
+            eq(
+                de.muenchen.isi.api.controller.InfrastruktureinrichtungController.Rolle.BEDARFSMELDUNG_KITA_SCHULE_FLAECHE
+            ),
+            isNull(),
+            eq(request.getInfrastruktureinrichtung())
+        );
+    }
+
+    @Test
+    void createKommentarForInfrastruktureinrichtungBedarfsmeldungKSozialplanung_Hort_shouldReturnForbidden() throws Exception {
+        final KommentarInfrastruktureinrichtungDto request = new KommentarInfrastruktureinrichtungDto();
+        request.setInfrastruktureinrichtung(UUID.randomUUID());
+
+        doThrow(new InvalidTypeException("invalid type"))
+            .when(this.infrastruktureinrichtungController)
+            .CheckInfrastruktureinrichtungTyp(
+                eq(InfrastruktureinrichtungController.Rolle.BEDARFSMELDUNG_SOZ),
+                eq(null),
+                eq(request.getInfrastruktureinrichtung())
+            );
+        this.mockMvc
+            .perform(
+                post("/kommentar/infrastruktureinrichtung/bedarfsmeldung_sozialplanung")
+                    .contentType(MediaType.APPLICATION_JSON)
+                    .content(this.objectMapper.writeValueAsString(request))
+            )
+            .andExpect(status().isForbidden())
+            .andExpect(result ->
+                Assertions.assertTrue(
+                    result.getResolvedException() instanceof InvalidTypeException,
+                    () -> "Expected InvalidTypeException but was: " + result.getResolvedException()
+                )
+            );
+    }
+
+    @Test
+    void createKommentarForInfrastruktureinrichtungBedarfsmeldungKSozialplanung_Tagesheim_shouldReturnForbidden() throws Exception {
         final KommentarInfrastruktureinrichtungDto request = new KommentarInfrastruktureinrichtungDto();
         request.setInfrastruktureinrichtung(UUID.randomUUID());
 
@@ -446,9 +513,7 @@ public class KommentarControllerTest {
     }
 
     @Test
-    void updateKommentarForInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaeche_Hort_shouldReturnCreated()
-        throws Exception, EntityNotFoundException, InvalidTypeException
-    {
+    void updateKommentarForInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaeche_Hort_shouldReturnCreated() throws Exception {
         final KommentarInfrastruktureinrichtungDto request = new KommentarInfrastruktureinrichtungDto();
         final UUID id = UUID.randomUUID();
         final UUID hortId = UUID.randomUUID();
@@ -479,6 +544,87 @@ public class KommentarControllerTest {
             .andExpect(status().isOk())
             .andExpect(jsonPath("$.id").value(savedDto.getId().toString()))
             .andExpect(jsonPath("$.infrastruktureinrichtung").value(hortId.toString()));
+    }
+
+    @Test
+    void updateKommentarForInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaeche_Tagesheim_shouldReturnCreated() throws Exception {
+        final KommentarInfrastruktureinrichtungDto request = new KommentarInfrastruktureinrichtungDto();
+        final UUID id = UUID.randomUUID();
+        final UUID tagesheimId = UUID.randomUUID();
+        request.setId(id);
+        request.setInfrastruktureinrichtung(tagesheimId);
+
+        final KommentarInfrastruktureinrichtungModel model = mock(KommentarInfrastruktureinrichtungModel.class);
+        final KommentarInfrastruktureinrichtungDto savedDto = new KommentarInfrastruktureinrichtungDto();
+        savedDto.setId(id);
+        savedDto.setInfrastruktureinrichtung(tagesheimId);
+
+        final Kommentar komentarEntity = new Kommentar();
+        final Infrastruktureinrichtung tagesheim = new Tagesheim();
+        tagesheim.setId(tagesheimId);
+        komentarEntity.setInfrastruktureinrichtung(tagesheim);
+
+        when(this.kommentarService.getKommentarEntityById(eq(id))).thenReturn(komentarEntity);
+        when(this.kommentarApiMapper.dto2Model(any(KommentarInfrastruktureinrichtungDto.class))).thenReturn(model);
+        when(this.kommentarService.updateKommentarForInfrastruktureinrichtung(eq(model))).thenReturn(model);
+        when(this.kommentarApiMapper.model2Dto(eq(model))).thenReturn(savedDto);
+
+        this.mockMvc
+            .perform(
+                put("/kommentar/infrastruktureinrichtung/bedarfsmeldung_kita_schule_flaeche")
+                    .contentType(MediaType.APPLICATION_JSON)
+                    .content(this.objectMapper.writeValueAsString(request))
+            )
+            .andExpect(status().isOk())
+            .andExpect(jsonPath("$.id").value(savedDto.getId().toString()))
+            .andExpect(jsonPath("$.infrastruktureinrichtung").value(tagesheimId.toString()));
+    }
+
+    @Test
+    void updateKommentarForInfrastruktureinrichtungBedarfsmeldungSozialplanung_Tagesheim_throwsForbidden() throws Exception {
+        final var kommentarId = UUID.randomUUID();
+        final var infrastruktureinrichtungId = UUID.randomUUID();
+
+        final var kommentarDto = new KommentarInfrastruktureinrichtungDto();
+        kommentarDto.setId(kommentarId);
+        kommentarDto.setInfrastruktureinrichtung(infrastruktureinrichtungId);
+
+        final var tagesheim = new Tagesheim();
+        tagesheim.setId(infrastruktureinrichtungId);
+
+        final var savedKommentar = new Kommentar();
+        savedKommentar.setId(kommentarId);
+        savedKommentar.setInfrastruktureinrichtung(tagesheim);
+
+        when(this.kommentarService.getKommentarEntityById(eq(kommentarId))).thenReturn(savedKommentar);
+
+        doThrow(new InvalidTypeException("invalid type"))
+            .when(this.infrastruktureinrichtungController)
+            .CheckInfrastruktureinrichtungTyp(
+                eq(InfrastruktureinrichtungController.Rolle.BEDARFSMELDUNG_SOZ),
+                eq(InfrastruktureinrichtungTyp.TAGESHEIM),
+                isNull()
+            );
+
+        this.mockMvc
+            .perform(
+                put("/kommentar/infrastruktureinrichtung/bedarfsmeldung_sozialplanung")
+                    .contentType(MediaType.APPLICATION_JSON)
+                    .content(objectMapper.writeValueAsString(kommentarDto))
+            )
+            .andExpect(status().isForbidden())
+            .andExpect(result ->
+                Assertions.assertTrue(
+                    result.getResolvedException() instanceof InvalidTypeException,
+                    () -> "Expected InvalidTypeException but was: " + result.getResolvedException()
+                )
+            );
+
+        verify(this.infrastruktureinrichtungController).CheckInfrastruktureinrichtungTyp(
+            eq(InfrastruktureinrichtungController.Rolle.BEDARFSMELDUNG_SOZ),
+            eq(InfrastruktureinrichtungTyp.TAGESHEIM),
+            isNull()
+        );
     }
 
     @Test
@@ -582,6 +728,41 @@ public class KommentarControllerTest {
     }
 
     @Test
+    void deleteKommentarForInfrastruktureinrichtungBedarfsmeldungSozialplanung_Tagesheim_throwsForbidden() throws Exception {
+        final var id = UUID.randomUUID();
+        final Kommentar komentarEntity = new Kommentar();
+        final Infrastruktureinrichtung infra = new Tagesheim();
+        infra.setId(UUID.randomUUID());
+        komentarEntity.setInfrastruktureinrichtung(infra);
+
+        when(this.kommentarService.getKommentarEntityById(eq(id))).thenReturn(komentarEntity);
+        doThrow(new InvalidTypeException("invalid type"))
+            .when(this.infrastruktureinrichtungController)
+            .CheckInfrastruktureinrichtungTyp(
+                eq(InfrastruktureinrichtungController.Rolle.BEDARFSMELDUNG_SOZ),
+                eq(InfrastruktureinrichtungTyp.TAGESHEIM),
+                isNull()
+            );
+
+        this.mockMvc
+            .perform(delete("/kommentar/infrastruktureinrichtung/bedarfsmeldung_sozialplanung/" + id))
+            .andExpect(status().isForbidden())
+            .andExpect(result ->
+                Assertions.assertTrue(
+                    result.getResolvedException() instanceof InvalidTypeException,
+                    () -> "Expected InvalidTypeException but was: " + result.getResolvedException()
+                )
+            );
+
+        // verify the check was invoked with the expected role and type
+        verify(this.infrastruktureinrichtungController).CheckInfrastruktureinrichtungTyp(
+            eq(InfrastruktureinrichtungController.Rolle.BEDARFSMELDUNG_SOZ),
+            eq(InfrastruktureinrichtungTyp.TAGESHEIM),
+            isNull()
+        );
+    }
+
+    @Test
     void deleteKommentarForInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaeche_shouldReturnNoContent() throws Exception {
         final var id = UUID.randomUUID();
         final Kommentar komentarEntity = new Kommentar();
@@ -647,6 +828,41 @@ public class KommentarControllerTest {
                 de.muenchen.isi.api.controller.InfrastruktureinrichtungController.Rolle.BEDARFSMELDUNG_KITA_SCHULE_FLAECHE
             ),
             eq(InfrastruktureinrichtungTyp.HORT),
+            isNull()
+        );
+    }
+
+    @Test
+    void deleteKommentarForInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaeche_Tagesheim_shouldReturnNoContent() throws Exception {
+        final var id = UUID.randomUUID();
+        final Kommentar komentarEntity = new Kommentar();
+        final Infrastruktureinrichtung infra = new Tagesheim();
+        infra.setId(UUID.randomUUID());
+        komentarEntity.setInfrastruktureinrichtung(infra);
+
+        when(this.kommentarService.getKommentarEntityById(eq(id))).thenReturn(komentarEntity);
+        // allow check to pass for the expected role and type
+        doNothing()
+            .when(this.infrastruktureinrichtungController)
+            .CheckInfrastruktureinrichtungTyp(
+                eq(
+                    de.muenchen.isi.api.controller.InfrastruktureinrichtungController.Rolle.BEDARFSMELDUNG_KITA_SCHULE_FLAECHE
+                ),
+                eq(InfrastruktureinrichtungTyp.TAGESHEIM),
+                isNull()
+            );
+        doNothing().when(this.kommentarService).deleteKommentarById(eq(id));
+
+        this.mockMvc
+            .perform(delete("/kommentar/infrastruktureinrichtung/bedarfsmeldung_kita_schule_flaeche/" + id))
+            .andExpect(status().isNoContent());
+
+        // verify the check was invoked with the expected role and type
+        verify(this.infrastruktureinrichtungController).CheckInfrastruktureinrichtungTyp(
+            eq(
+                de.muenchen.isi.api.controller.InfrastruktureinrichtungController.Rolle.BEDARFSMELDUNG_KITA_SCHULE_FLAECHE
+            ),
+            eq(InfrastruktureinrichtungTyp.TAGESHEIM),
             isNull()
         );
     }

@@ -11,6 +11,7 @@ import de.muenchen.isi.api.dto.infrastruktureinrichtung.KindergartenDto;
 import de.muenchen.isi.api.dto.infrastruktureinrichtung.KinderkrippeDto;
 import de.muenchen.isi.api.dto.infrastruktureinrichtung.MittelschuleDto;
 import de.muenchen.isi.api.dto.infrastruktureinrichtung.SchuleDto;
+import de.muenchen.isi.api.dto.infrastruktureinrichtung.TagesheimDto;
 import de.muenchen.isi.infrastructure.entity.enums.lookup.Einrichtungstraeger;
 import de.muenchen.isi.infrastructure.entity.enums.lookup.StatusInfrastruktureinrichtung;
 import org.junit.jupiter.api.Test;
@@ -112,6 +113,20 @@ public class EinrichtungstraegerValidatorTest {
 
         value.setEinrichtungstraeger(Einrichtungstraeger.ELTERN_KIND_INITIATIVE);
         assertThat(this.validator.isValid(value, null), is(true));
+    }
+
+    @Test
+    void isValidTagesheim() {
+        final TagesheimDto value = new TagesheimDto();
+
+        assertThat(this.validator.isValid(null, null), is(false));
+        assertThat(this.validator.isValid(value, null), is(false));
+
+        value.setEinrichtungstraeger(Einrichtungstraeger.STAEDTISCHE_EINRICHTUNG);
+        assertThat(this.validator.isValid(value, null), is(true));
+
+        value.setEinrichtungstraeger(Einrichtungstraeger.ELTERN_KIND_INITIATIVE);
+        assertThat(this.validator.isValid(value, null), is(false));
     }
 
     @Test

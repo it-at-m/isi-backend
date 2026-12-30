@@ -11,6 +11,7 @@ import de.muenchen.isi.api.dto.common.AdresseDto;
 import de.muenchen.isi.api.dto.common.BearbeitendePersonDto;
 import de.muenchen.isi.api.dto.common.BearbeitungshistorieDto;
 import de.muenchen.isi.api.dto.common.VerortungPointDto;
+import de.muenchen.isi.api.validation.AnlassPlanungValid;
 import de.muenchen.isi.api.validation.EinrichtungstraegerValid;
 import de.muenchen.isi.api.validation.FertigstellungsjahrValid;
 import de.muenchen.isi.api.validation.NotUnspecified;
@@ -36,6 +37,7 @@ import lombok.ToString;
 @Data
 @ToString(callSuper = true)
 @EqualsAndHashCode(callSuper = true)
+@AnlassPlanungValid
 @FertigstellungsjahrValid
 @EinrichtungstraegerValid
 @JsonTypeInfo(
@@ -59,6 +61,7 @@ import lombok.ToString;
         name = InfrastruktureinrichtungTyp.Values.NACHBARSCHAFTSTREFF
     ),
     @JsonSubTypes.Type(value = HortDto.class, name = InfrastruktureinrichtungTyp.Values.HORT),
+    @JsonSubTypes.Type(value = TagesheimDto.class, name = InfrastruktureinrichtungTyp.Values.TAGESHEIM),
 })
 @Schema(
     description = "InfrastruktureinrichtungDto",
@@ -81,6 +84,7 @@ import lombok.ToString;
             schema = NachbarschaftstreffDto.class
         ),
         @DiscriminatorMapping(value = InfrastruktureinrichtungTyp.Values.HORT, schema = HortDto.class),
+        @DiscriminatorMapping(value = InfrastruktureinrichtungTyp.Values.TAGESHEIM, schema = TagesheimDto.class),
     }
 )
 public abstract class InfrastruktureinrichtungDto extends BaseEntityDto {

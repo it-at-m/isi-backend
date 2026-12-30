@@ -27,6 +27,7 @@ import de.muenchen.isi.api.dto.infrastruktureinrichtung.KindergartenDto;
 import de.muenchen.isi.api.dto.infrastruktureinrichtung.KinderkrippeDto;
 import de.muenchen.isi.api.dto.infrastruktureinrichtung.NachbarschaftstreffDto;
 import de.muenchen.isi.api.dto.infrastruktureinrichtung.SchuleDto;
+import de.muenchen.isi.api.dto.infrastruktureinrichtung.TagesheimDto;
 import de.muenchen.isi.api.mapper.InfrastruktureinrichtungApiMapper;
 import de.muenchen.isi.domain.exception.EntityIsReferencedException;
 import de.muenchen.isi.domain.exception.EntityNotFoundException;
@@ -620,6 +621,39 @@ class InfrastruktureinrichtungControllerTest {
     }
 
     @Test
+    void createInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaeche_Tagesheim_shouldReturnCreated() throws Exception {
+        final TagesheimDto request = new TagesheimDto();
+        request.setInfrastruktureinrichtungTyp(InfrastruktureinrichtungTyp.TAGESHEIM);
+        request.setNameEinrichtung("Tagesheim");
+        request.setStatus(StatusInfrastruktureinrichtung.BESTAND);
+        request.setFertigstellungsjahr(2030);
+        request.setFertigstellungsmonat(12);
+        request.setAnlassPlanung(AnlassPlanung.BAUPROGRAMM);
+        request.setEinrichtungstraeger(Einrichtungstraeger.STAEDTISCHE_EINRICHTUNG);
+
+        final InfrastruktureinrichtungModel model = mock(InfrastruktureinrichtungModel.class);
+        final InfrastruktureinrichtungDto savedDto = new TagesheimDto();
+        savedDto.setId(UUID.randomUUID());
+        savedDto.setNameEinrichtung("Tagesheim");
+
+        when(this.infrastruktureinrichtungApiMapper.dto2Model(any(InfrastruktureinrichtungDto.class))).thenReturn(
+            model
+        );
+        when(this.infrastruktureinrichtungService.saveInfrastruktureinrichtung(eq(model))).thenReturn(model);
+        when(this.infrastruktureinrichtungApiMapper.model2Dto(eq(model))).thenReturn(savedDto);
+
+        this.mockMvc
+            .perform(
+                post("/infrastruktureinrichtung/bedarfsmeldung_kita_schule_flaeche")
+                    .contentType(MediaType.APPLICATION_JSON)
+                    .content(this.objectMapper.writeValueAsString(request))
+            )
+            .andExpect(status().isCreated())
+            .andExpect(jsonPath("$.id").value(savedDto.getId().toString()))
+            .andExpect(jsonPath("$.nameEinrichtung").value("Tagesheim"));
+    }
+
+    @Test
     void createInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaeche_Hort_shouldReturnForbidden() throws Exception {
         final HortDto request = new HortDto();
         request.setSobonRelevant(UncertainBoolean.TRUE);
@@ -629,6 +663,32 @@ class InfrastruktureinrichtungControllerTest {
         request.setFertigstellungsjahr(2030);
         request.setAnlassPlanung(AnlassPlanung.NEUBAU_BEBAUUNGSPLAN);
         request.setEinrichtungstraeger(Einrichtungstraeger.ELTERN_KIND_INITIATIVE);
+
+        this.mockMvc
+            .perform(
+                post("/infrastruktureinrichtung/bedarfsmeldung_sozialplanung")
+                    .contentType(MediaType.APPLICATION_JSON)
+                    .content(this.objectMapper.writeValueAsString(request))
+            )
+            .andExpect(status().isForbidden())
+            .andExpect(result ->
+                Assertions.assertTrue(
+                    result.getResolvedException() instanceof InvalidTypeException,
+                    () -> "Expected InvalidTypeException but was: " + result.getResolvedException()
+                )
+            );
+    }
+
+    @Test
+    void createInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaeche_Tagesheim_shouldReturnForbidden() throws Exception {
+        final TagesheimDto request = new TagesheimDto();
+        request.setInfrastruktureinrichtungTyp(InfrastruktureinrichtungTyp.TAGESHEIM);
+        request.setNameEinrichtung("Tagesheim");
+        request.setStatus(StatusInfrastruktureinrichtung.BESTAND);
+        request.setFertigstellungsjahr(2030);
+        request.setFertigstellungsmonat(12);
+        request.setAnlassPlanung(AnlassPlanung.ERWEITERUNG_BESTEHENDER_EINRICHTUNG);
+        request.setEinrichtungstraeger(Einrichtungstraeger.STAEDTISCHE_EINRICHTUNG);
 
         this.mockMvc
             .perform(
@@ -771,6 +831,38 @@ class InfrastruktureinrichtungControllerTest {
     }
 
     @Test
+    void updateInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaeche_Tagesheim_shouldReturnOk() throws Exception {
+        final TagesheimDto request = new TagesheimDto();
+        request.setInfrastruktureinrichtungTyp(InfrastruktureinrichtungTyp.TAGESHEIM);
+        request.setNameEinrichtung("Tagesheim");
+        request.setStatus(StatusInfrastruktureinrichtung.UNGESICHERTE_PLANUNG);
+        request.setFertigstellungsjahr(2030);
+        request.setAnlassPlanung(AnlassPlanung.ERWEITERUNG_BESTEHENDER_EINRICHTUNG);
+        request.setEinrichtungstraeger(Einrichtungstraeger.STAEDTISCHE_EINRICHTUNG);
+
+        final InfrastruktureinrichtungModel model = mock(InfrastruktureinrichtungModel.class);
+        final InfrastruktureinrichtungDto savedDto = new TagesheimDto();
+        savedDto.setId(UUID.randomUUID());
+        savedDto.setNameEinrichtung("Tagesheim");
+
+        when(this.infrastruktureinrichtungApiMapper.dto2Model(any(InfrastruktureinrichtungDto.class))).thenReturn(
+            model
+        );
+        when(this.infrastruktureinrichtungService.updateInfrastruktureinrichtung(eq(model))).thenReturn(model);
+        when(this.infrastruktureinrichtungApiMapper.model2Dto(eq(model))).thenReturn(savedDto);
+
+        this.mockMvc
+            .perform(
+                put("/infrastruktureinrichtung/bedarfsmeldung_kita_schule_flaeche")
+                    .contentType(MediaType.APPLICATION_JSON)
+                    .content(this.objectMapper.writeValueAsString(request))
+            )
+            .andExpect(status().isOk())
+            .andExpect(jsonPath("$.id").value(savedDto.getId().toString()))
+            .andExpect(jsonPath("$.nameEinrichtung").value("Tagesheim"));
+    }
+
+    @Test
     void updateInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaeche_Hort_shouldReturnForbidden() throws Exception {
         final HortDto request = new HortDto();
         request.setSobonRelevant(UncertainBoolean.TRUE);
@@ -780,6 +872,31 @@ class InfrastruktureinrichtungControllerTest {
         request.setFertigstellungsjahr(2030);
         request.setAnlassPlanung(AnlassPlanung.NEUBAU_BEBAUUNGSPLAN);
         request.setEinrichtungstraeger(Einrichtungstraeger.ELTERN_KIND_INITIATIVE);
+
+        this.mockMvc
+            .perform(
+                put("/infrastruktureinrichtung/bedarfsmeldung_sozialplanung")
+                    .contentType(MediaType.APPLICATION_JSON)
+                    .content(this.objectMapper.writeValueAsString(request))
+            )
+            .andExpect(status().isForbidden())
+            .andExpect(result ->
+                Assertions.assertTrue(
+                    result.getResolvedException() instanceof InvalidTypeException,
+                    () -> "Expected InvalidTypeException but was: " + result.getResolvedException()
+                )
+            );
+    }
+
+    @Test
+    void updateInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaeche_Tagesheim_shouldReturnForbidden() throws Exception {
+        final TagesheimDto request = new TagesheimDto();
+        request.setInfrastruktureinrichtungTyp(InfrastruktureinrichtungTyp.TAGESHEIM);
+        request.setNameEinrichtung("Tagesheim");
+        request.setStatus(StatusInfrastruktureinrichtung.UNGESICHERTE_PLANUNG);
+        request.setFertigstellungsjahr(2030);
+        request.setAnlassPlanung(AnlassPlanung.SCHLIESSUNG);
+        request.setEinrichtungstraeger(Einrichtungstraeger.STAEDTISCHE_EINRICHTUNG);
 
         this.mockMvc
             .perform(
@@ -861,12 +978,46 @@ class InfrastruktureinrichtungControllerTest {
     }
 
     @Test
+    void deleteInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaecheById_Tagesheim_shouldReturnNoContent() throws Exception {
+        final var id = UUID.randomUUID();
+
+        doNothing().when(this.infrastruktureinrichtungService).deleteInfrastruktureinrichtungById(eq(id));
+        when(this.infrastruktureinrichtungRepository.findInfrastruktureinrichtungTypById(id)).thenReturn(
+            Optional.of(InfrastruktureinrichtungTyp.TAGESHEIM)
+        );
+
+        this.mockMvc
+            .perform(delete("/infrastruktureinrichtung/bedarfsmeldung_kita_schule_flaeche/" + id))
+            .andExpect(status().isNoContent());
+    }
+
+    @Test
     void deleteInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaecheById_Hort_throwsForbidden() throws Exception {
         final var id = UUID.randomUUID();
 
         doNothing().when(this.infrastruktureinrichtungService).deleteInfrastruktureinrichtungById(eq(id));
         when(this.infrastruktureinrichtungRepository.findInfrastruktureinrichtungTypById(id)).thenReturn(
             Optional.of(InfrastruktureinrichtungTyp.HORT)
+        );
+
+        this.mockMvc
+            .perform(delete("/infrastruktureinrichtung/bedarfsmeldung_sozialplanung/" + id))
+            .andExpect(status().isForbidden())
+            .andExpect(result ->
+                Assertions.assertTrue(
+                    result.getResolvedException() instanceof InvalidTypeException,
+                    () -> "Expected InvalidTypeException but was: " + result.getResolvedException()
+                )
+            );
+    }
+
+    @Test
+    void deleteInfrastruktureinrichtungBedarfsmeldungKitaSchuleFlaecheById_Tagesheim_throwsForbidden() throws Exception {
+        final var id = UUID.randomUUID();
+
+        doNothing().when(this.infrastruktureinrichtungService).deleteInfrastruktureinrichtungById(eq(id));
+        when(this.infrastruktureinrichtungRepository.findInfrastruktureinrichtungTypById(id)).thenReturn(
+            Optional.of(InfrastruktureinrichtungTyp.TAGESHEIM)
         );
 
         this.mockMvc

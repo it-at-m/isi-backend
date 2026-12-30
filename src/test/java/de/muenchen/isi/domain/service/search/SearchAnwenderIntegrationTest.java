@@ -22,6 +22,7 @@ import de.muenchen.isi.infrastructure.entity.enums.lookup.UncertainBoolean;
 import de.muenchen.isi.infrastructure.entity.enums.lookup.Verfahrensstand;
 import de.muenchen.isi.infrastructure.entity.infrastruktureinrichtung.Hort;
 import de.muenchen.isi.infrastructure.entity.infrastruktureinrichtung.Kinderkrippe;
+import de.muenchen.isi.infrastructure.entity.infrastruktureinrichtung.Tagesheim;
 import de.muenchen.isi.infrastructure.repository.AbfrageRepository;
 import de.muenchen.isi.infrastructure.repository.BauvorhabenRepository;
 import de.muenchen.isi.infrastructure.repository.InfrastruktureinrichtungRepository;
@@ -102,6 +103,7 @@ class SearchAnwenderIntegrationTest {
         bauvorhabenRepository.saveAndFlush(createBauvorhaben());
         infrastruktureinrichtungRepository.saveAndFlush(createKinderkrippe());
         infrastruktureinrichtungRepository.saveAndFlush(createHort());
+        infrastruktureinrichtungRepository.saveAndFlush(createTagesheim());
     }
 
     @AfterEach
@@ -171,6 +173,10 @@ class SearchAnwenderIntegrationTest {
         suche.setSelectKinderkrippe(false);
         suche.setSelectHort(true);
         assertThat(suche(suche), containsInAnyOrder("Hort"));
+
+        suche.setSelectHort(false);
+        suche.setSelectTagesheim(true);
+        assertThat(suche(suche), containsInAnyOrder("Tagesheim"));
     }
 
     private List<String> sucheAlleVorgaenge() {
@@ -201,6 +207,7 @@ class SearchAnwenderIntegrationTest {
         suche.setSelectGsNachmittagBetreuung(false);
         suche.setSelectHausFuerKinder(false);
         suche.setSelectHort(false);
+        suche.setSelectTagesheim(false);
         suche.setSelectKindergarten(false);
         suche.setSelectKinderkrippe(true);
         suche.setSelectMittelschule(false);
@@ -262,5 +269,15 @@ class SearchAnwenderIntegrationTest {
         hort.setSobonRelevant(UncertainBoolean.TRUE);
         hort.setEinrichtungstraeger(Einrichtungstraeger.ELTERN_KIND_INITIATIVE);
         return hort;
+    }
+
+    private static Tagesheim createTagesheim() {
+        final var tagesheim = new Tagesheim();
+        tagesheim.setNameEinrichtung("Tagesheim");
+        tagesheim.setStatus(StatusInfrastruktureinrichtung.UNGESICHERTE_PLANUNG);
+        tagesheim.setFertigstellungsjahr(2027);
+        tagesheim.setAnlassPlanung(AnlassPlanung.BAUPROGRAMM);
+        tagesheim.setEinrichtungstraeger(Einrichtungstraeger.STAEDTISCHE_EINRICHTUNG);
+        return tagesheim;
     }
 }

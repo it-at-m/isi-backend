@@ -832,6 +832,7 @@ public class EntitySearchService {
             BooleanUtils.isTrue(s.getSelectGsNachmittagBetreuung()) ||
             BooleanUtils.isTrue(s.getSelectHausFuerKinder()) ||
             BooleanUtils.isTrue(s.getSelectHort()) ||
+            BooleanUtils.isTrue(s.getSelectTagesheim()) ||
             BooleanUtils.isTrue(s.getSelectKindergarten()) ||
             BooleanUtils.isTrue(s.getSelectKinderkrippe()) ||
             BooleanUtils.isTrue(s.getSelectMittelschule()) ||

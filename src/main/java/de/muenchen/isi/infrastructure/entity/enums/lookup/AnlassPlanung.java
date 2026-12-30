@@ -1,5 +1,6 @@
 package de.muenchen.isi.infrastructure.entity.enums.lookup;
 
+import java.util.List;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 
@@ -33,4 +34,14 @@ public enum AnlassPlanung implements ILookup {
 
     @Getter
     private final String[] suggestions;
+
+    public static List<AnlassPlanung> getAnlassPlanungTagesheim() {
+        return List.of(
+            UNSPECIFIED,
+            BAUPROGRAMM,
+            REDUZIERUNG_PLAETZE_BEI_BESTANDSEINRICHTUNG,
+            ERWEITERUNG_BESTEHENDER_EINRICHTUNG,
+            SCHLIESSUNG
+        );
+    }
 }

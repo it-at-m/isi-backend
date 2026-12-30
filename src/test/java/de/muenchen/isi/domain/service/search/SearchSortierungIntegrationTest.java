@@ -71,6 +71,7 @@ class SearchSortierungIntegrationTest {
         query.setSelectGsNachmittagBetreuung(true);
         query.setSelectHausFuerKinder(true);
         query.setSelectHort(true);
+        query.setSelectTagesheim(true);
         query.setSelectKindergarten(true);
         query.setSelectKinderkrippe(true);
         query.setSelectMittelschule(true);
@@ -99,6 +100,7 @@ class SearchSortierungIntegrationTest {
         query.setSelectGsNachmittagBetreuung(false);
         query.setSelectHausFuerKinder(false);
         query.setSelectHort(false);
+        query.setSelectTagesheim(false);
         query.setSelectKindergarten(false);
         query.setSelectKinderkrippe(true);
         query.setSelectMittelschule(false);
@@ -124,6 +126,7 @@ class SearchSortierungIntegrationTest {
         query.setSelectGsNachmittagBetreuung(true);
         query.setSelectHausFuerKinder(true);
         query.setSelectHort(true);
+        query.setSelectTagesheim(true);
         query.setSelectKindergarten(true);
         query.setSelectKinderkrippe(true);
         query.setSelectMittelschule(true);
