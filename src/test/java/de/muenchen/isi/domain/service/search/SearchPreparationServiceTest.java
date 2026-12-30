@@ -12,6 +12,7 @@ import de.muenchen.isi.infrastructure.entity.WeiteresVerfahren;
 import de.muenchen.isi.infrastructure.entity.infrastruktureinrichtung.Grundschule;
 import de.muenchen.isi.infrastructure.entity.infrastruktureinrichtung.GsNachmittagBetreuung;
 import de.muenchen.isi.infrastructure.entity.infrastruktureinrichtung.HausFuerKinder;
+import de.muenchen.isi.infrastructure.entity.infrastruktureinrichtung.Hort;
 import de.muenchen.isi.infrastructure.entity.infrastruktureinrichtung.Kindergarten;
 import de.muenchen.isi.infrastructure.entity.infrastruktureinrichtung.Kinderkrippe;
 import de.muenchen.isi.infrastructure.entity.infrastruktureinrichtung.Mittelschule;
@@ -116,6 +117,14 @@ class SearchPreparationServiceTest {
         assertThat(result, is(expected));
 
         result = searchPreparationService.getNamesOfSearchableAttributesForSearchwordSuggestion(HausFuerKinder.class);
+        expected = new HashSet<>();
+        expected.add("adresse.strasse_searchword_suggestion");
+        expected.add("adresse.hausnummer_searchword_suggestion");
+        expected.add("nameEinrichtung_searchword_suggestion");
+        expected.add("status_searchword_suggestion");
+        assertThat(result, is(expected));
+
+        result = searchPreparationService.getNamesOfSearchableAttributesForSearchwordSuggestion(Hort.class);
         expected = new HashSet<>();
         expected.add("adresse.strasse_searchword_suggestion");
         expected.add("adresse.hausnummer_searchword_suggestion");
@@ -232,6 +241,14 @@ class SearchPreparationServiceTest {
         expected.add("status");
         assertThat(result, is(expected.toArray(String[]::new)));
 
+        result = searchPreparationService.getNamesOfSearchableAttributes(List.of(Hort.class));
+        expected = new HashSet<>();
+        expected.add("adresse.strasse");
+        expected.add("adresse.hausnummer");
+        expected.add("nameEinrichtung");
+        expected.add("status");
+        assertThat(result, is(expected.toArray(String[]::new)));
+
         result = searchPreparationService.getNamesOfSearchableAttributes(List.of(Kindergarten.class));
         expected = new HashSet<>();
         expected.add("adresse.strasse");
@@ -265,6 +282,7 @@ class SearchPreparationServiceTest {
                 Grundschule.class,
                 GsNachmittagBetreuung.class,
                 HausFuerKinder.class,
+                Hort.class,
                 Kindergarten.class,
                 Kinderkrippe.class,
                 Mittelschule.class
@@ -312,6 +330,7 @@ class SearchPreparationServiceTest {
         searchQueryModel.setSelectGrundschule(true);
         searchQueryModel.setSelectGsNachmittagBetreuung(true);
         searchQueryModel.setSelectHausFuerKinder(true);
+        searchQueryModel.setSelectHort(true);
         searchQueryModel.setSelectKindergarten(true);
         searchQueryModel.setSelectKinderkrippe(true);
         searchQueryModel.setSelectMittelschule(true);
@@ -328,6 +347,7 @@ class SearchPreparationServiceTest {
                     Grundschule.class,
                     GsNachmittagBetreuung.class,
                     HausFuerKinder.class,
+                    Hort.class,
                     Kindergarten.class,
                     Kinderkrippe.class,
                     Mittelschule.class,
@@ -343,6 +363,7 @@ class SearchPreparationServiceTest {
         searchQueryModel.setSelectGrundschule(false);
         searchQueryModel.setSelectGsNachmittagBetreuung(false);
         searchQueryModel.setSelectHausFuerKinder(false);
+        searchQueryModel.setSelectHort(false);
         searchQueryModel.setSelectKindergarten(false);
         searchQueryModel.setSelectKinderkrippe(false);
         searchQueryModel.setSelectMittelschule(false);
@@ -357,6 +378,7 @@ class SearchPreparationServiceTest {
         searchQueryModel.setSelectGrundschule(false);
         searchQueryModel.setSelectGsNachmittagBetreuung(false);
         searchQueryModel.setSelectHausFuerKinder(false);
+        searchQueryModel.setSelectHort(false);
         searchQueryModel.setSelectKindergarten(false);
         searchQueryModel.setSelectKinderkrippe(false);
         searchQueryModel.setSelectMittelschule(false);
@@ -371,6 +393,7 @@ class SearchPreparationServiceTest {
         searchQueryModel.setSelectGrundschule(false);
         searchQueryModel.setSelectGsNachmittagBetreuung(false);
         searchQueryModel.setSelectHausFuerKinder(false);
+        searchQueryModel.setSelectHort(false);
         searchQueryModel.setSelectKindergarten(false);
         searchQueryModel.setSelectKinderkrippe(false);
         searchQueryModel.setSelectMittelschule(false);
@@ -385,6 +408,7 @@ class SearchPreparationServiceTest {
         searchQueryModel.setSelectGrundschule(false);
         searchQueryModel.setSelectGsNachmittagBetreuung(false);
         searchQueryModel.setSelectHausFuerKinder(false);
+        searchQueryModel.setSelectHort(false);
         searchQueryModel.setSelectKindergarten(false);
         searchQueryModel.setSelectKinderkrippe(false);
         searchQueryModel.setSelectMittelschule(false);
@@ -399,6 +423,7 @@ class SearchPreparationServiceTest {
         searchQueryModel.setSelectGrundschule(true);
         searchQueryModel.setSelectGsNachmittagBetreuung(false);
         searchQueryModel.setSelectHausFuerKinder(false);
+        searchQueryModel.setSelectHort(false);
         searchQueryModel.setSelectKindergarten(false);
         searchQueryModel.setSelectKinderkrippe(false);
         searchQueryModel.setSelectMittelschule(false);
@@ -413,6 +438,7 @@ class SearchPreparationServiceTest {
         searchQueryModel.setSelectGrundschule(false);
         searchQueryModel.setSelectGsNachmittagBetreuung(true);
         searchQueryModel.setSelectHausFuerKinder(false);
+        searchQueryModel.setSelectHort(false);
         searchQueryModel.setSelectKindergarten(false);
         searchQueryModel.setSelectKinderkrippe(false);
         searchQueryModel.setSelectMittelschule(false);
@@ -427,6 +453,7 @@ class SearchPreparationServiceTest {
         searchQueryModel.setSelectGrundschule(false);
         searchQueryModel.setSelectGsNachmittagBetreuung(false);
         searchQueryModel.setSelectHausFuerKinder(true);
+        searchQueryModel.setSelectHort(false);
         searchQueryModel.setSelectKindergarten(false);
         searchQueryModel.setSelectKinderkrippe(false);
         searchQueryModel.setSelectMittelschule(false);
@@ -441,6 +468,22 @@ class SearchPreparationServiceTest {
         searchQueryModel.setSelectGrundschule(false);
         searchQueryModel.setSelectGsNachmittagBetreuung(false);
         searchQueryModel.setSelectHausFuerKinder(false);
+        searchQueryModel.setSelectHort(true);
+        searchQueryModel.setSelectKindergarten(false);
+        searchQueryModel.setSelectKinderkrippe(false);
+        searchQueryModel.setSelectMittelschule(false);
+        searchQueryModel.setSelectNachbarschaftstreff(false);
+        result = searchPreparationService.getSearchableEntities(searchQueryModel);
+        assertThat(result, is(List.of(Hort.class)));
+
+        searchQueryModel.setSelectBauleitplanverfahren(false);
+        searchQueryModel.setSelectBaugenehmigungsverfahren(false);
+        searchQueryModel.setSelectWeiteresVerfahren(false);
+        searchQueryModel.setSelectBauvorhaben(false);
+        searchQueryModel.setSelectGrundschule(false);
+        searchQueryModel.setSelectGsNachmittagBetreuung(false);
+        searchQueryModel.setSelectHausFuerKinder(false);
+        searchQueryModel.setSelectHort(false);
         searchQueryModel.setSelectKindergarten(true);
         searchQueryModel.setSelectKinderkrippe(false);
         searchQueryModel.setSelectMittelschule(false);
@@ -455,6 +498,7 @@ class SearchPreparationServiceTest {
         searchQueryModel.setSelectGrundschule(false);
         searchQueryModel.setSelectGsNachmittagBetreuung(false);
         searchQueryModel.setSelectHausFuerKinder(false);
+        searchQueryModel.setSelectHort(false);
         searchQueryModel.setSelectKindergarten(false);
         searchQueryModel.setSelectKinderkrippe(true);
         searchQueryModel.setSelectMittelschule(false);
@@ -469,6 +513,7 @@ class SearchPreparationServiceTest {
         searchQueryModel.setSelectGrundschule(false);
         searchQueryModel.setSelectGsNachmittagBetreuung(false);
         searchQueryModel.setSelectHausFuerKinder(false);
+        searchQueryModel.setSelectHort(false);
         searchQueryModel.setSelectKindergarten(false);
         searchQueryModel.setSelectKinderkrippe(false);
         searchQueryModel.setSelectMittelschule(true);
@@ -483,6 +528,7 @@ class SearchPreparationServiceTest {
         searchQueryModel.setSelectGrundschule(false);
         searchQueryModel.setSelectGsNachmittagBetreuung(false);
         searchQueryModel.setSelectHausFuerKinder(false);
+        searchQueryModel.setSelectHort(false);
         searchQueryModel.setSelectKindergarten(false);
         searchQueryModel.setSelectKinderkrippe(true);
         searchQueryModel.setSelectMittelschule(false);
@@ -497,6 +543,7 @@ class SearchPreparationServiceTest {
         searchQueryModel.setSelectGrundschule(false);
         searchQueryModel.setSelectGsNachmittagBetreuung(false);
         searchQueryModel.setSelectHausFuerKinder(false);
+        searchQueryModel.setSelectHort(false);
         searchQueryModel.setSelectKindergarten(false);
         searchQueryModel.setSelectKinderkrippe(false);
         searchQueryModel.setSelectMittelschule(false);

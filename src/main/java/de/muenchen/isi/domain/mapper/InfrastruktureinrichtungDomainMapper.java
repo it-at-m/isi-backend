@@ -9,6 +9,7 @@ import de.muenchen.isi.domain.exception.EntityNotFoundException;
 import de.muenchen.isi.domain.model.infrastruktureinrichtung.GrundschuleModel;
 import de.muenchen.isi.domain.model.infrastruktureinrichtung.GsNachmittagBetreuungModel;
 import de.muenchen.isi.domain.model.infrastruktureinrichtung.HausFuerKinderModel;
+import de.muenchen.isi.domain.model.infrastruktureinrichtung.HortModel;
 import de.muenchen.isi.domain.model.infrastruktureinrichtung.InfrastruktureinrichtungModel;
 import de.muenchen.isi.domain.model.infrastruktureinrichtung.KindergartenModel;
 import de.muenchen.isi.domain.model.infrastruktureinrichtung.KinderkrippeModel;
@@ -17,6 +18,7 @@ import de.muenchen.isi.domain.model.infrastruktureinrichtung.Nachbarschaftstreff
 import de.muenchen.isi.infrastructure.entity.infrastruktureinrichtung.Grundschule;
 import de.muenchen.isi.infrastructure.entity.infrastruktureinrichtung.GsNachmittagBetreuung;
 import de.muenchen.isi.infrastructure.entity.infrastruktureinrichtung.HausFuerKinder;
+import de.muenchen.isi.infrastructure.entity.infrastruktureinrichtung.Hort;
 import de.muenchen.isi.infrastructure.entity.infrastruktureinrichtung.Infrastruktureinrichtung;
 import de.muenchen.isi.infrastructure.entity.infrastruktureinrichtung.Kindergarten;
 import de.muenchen.isi.infrastructure.entity.infrastruktureinrichtung.Kinderkrippe;
@@ -50,6 +52,7 @@ public abstract class InfrastruktureinrichtungDomainMapper {
     @SubclassMapping(source = Kinderkrippe.class, target = KinderkrippeModel.class)
     @SubclassMapping(source = Mittelschule.class, target = MittelschuleModel.class)
     @SubclassMapping(source = Nachbarschaftstreff.class, target = NachbarschaftstreffModel.class)
+    @SubclassMapping(source = Hort.class, target = HortModel.class)
     public abstract InfrastruktureinrichtungModel entity2Model(final Infrastruktureinrichtung entity);
 
     @Mapping(target = "emailsBearbeitendePersonen", ignore = true)
@@ -61,6 +64,7 @@ public abstract class InfrastruktureinrichtungDomainMapper {
     @SubclassMapping(source = KinderkrippeModel.class, target = Kinderkrippe.class)
     @SubclassMapping(source = MittelschuleModel.class, target = Mittelschule.class)
     @SubclassMapping(source = NachbarschaftstreffModel.class, target = Nachbarschaftstreff.class)
+    @SubclassMapping(source = HortModel.class, target = Hort.class)
     public abstract Infrastruktureinrichtung model2Entity(
         final InfrastruktureinrichtungModel model
     ) throws EntityNotFoundException;

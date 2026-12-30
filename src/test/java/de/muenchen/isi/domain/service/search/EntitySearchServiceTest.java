@@ -250,6 +250,7 @@ class EntitySearchServiceTest {
         s1.setSelectGrundschule(false);
         s1.setSelectGsNachmittagBetreuung(false);
         s1.setSelectHausFuerKinder(false);
+        s1.setSelectHort(false);
         s1.setSelectKindergarten(false);
         s1.setSelectKinderkrippe(false);
         s1.setSelectMittelschule(false);
@@ -265,6 +266,7 @@ class EntitySearchServiceTest {
         s2.setSelectGrundschule(false);
         s2.setSelectGsNachmittagBetreuung(false);
         s2.setSelectHausFuerKinder(false);
+        s2.setSelectHort(false);
         s2.setSelectKindergarten(false);
         s2.setSelectKinderkrippe(false);
         s2.setSelectMittelschule(false);
@@ -280,6 +282,7 @@ class EntitySearchServiceTest {
         s3.setSelectGrundschule(true);
         s3.setSelectGsNachmittagBetreuung(true);
         s3.setSelectHausFuerKinder(true);
+        s3.setSelectHort(true);
         s3.setSelectKindergarten(true);
         s3.setSelectKinderkrippe(true);
         s3.setSelectMittelschule(true);
@@ -295,6 +298,7 @@ class EntitySearchServiceTest {
         s4.setSelectGrundschule(true);
         s4.setSelectGsNachmittagBetreuung(false);
         s4.setSelectHausFuerKinder(false);
+        s4.setSelectHort(false);
         s4.setSelectKindergarten(false);
         s4.setSelectKinderkrippe(false);
         s4.setSelectMittelschule(false);
@@ -310,6 +314,7 @@ class EntitySearchServiceTest {
         s5.setSelectGrundschule(false);
         s5.setSelectGsNachmittagBetreuung(false);
         s5.setSelectHausFuerKinder(false);
+        s5.setSelectHort(false);
         s5.setSelectKindergarten(false);
         s5.setSelectKinderkrippe(false);
         s5.setSelectMittelschule(false);
@@ -325,6 +330,7 @@ class EntitySearchServiceTest {
         s6.setSelectGrundschule(false);
         s6.setSelectGsNachmittagBetreuung(false);
         s6.setSelectHausFuerKinder(false);
+        s6.setSelectHort(false);
         s6.setSelectKindergarten(false);
         s6.setSelectKinderkrippe(false);
         s6.setSelectMittelschule(false);
@@ -340,6 +346,7 @@ class EntitySearchServiceTest {
         s7.setSelectGrundschule(false);
         s7.setSelectGsNachmittagBetreuung(false);
         s7.setSelectHausFuerKinder(false);
+        s7.setSelectHort(false);
         s7.setSelectKindergarten(false);
         s7.setSelectKinderkrippe(false);
         s7.setSelectMittelschule(true);
@@ -355,6 +362,7 @@ class EntitySearchServiceTest {
         s8.setSelectGrundschule(false);
         s8.setSelectGsNachmittagBetreuung(false);
         s8.setSelectHausFuerKinder(false);
+        s8.setSelectHort(false);
         s8.setSelectKindergarten(false);
         s8.setSelectKinderkrippe(true);
         s8.setSelectMittelschule(false);

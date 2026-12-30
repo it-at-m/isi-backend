@@ -39,6 +39,9 @@ public class SearchQueryDto {
     private Boolean selectHausFuerKinder;
 
     @NotNull
+    private Boolean selectHort;
+
+    @NotNull
     private Boolean selectKindergarten;
 
     @NotNull

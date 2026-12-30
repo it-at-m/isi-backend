@@ -38,6 +38,8 @@ public class FilterSettings {
 
     private Boolean selectHausFuerKinder;
 
+    private Boolean selectHort;
+
     private Boolean selectKindergarten;
 
     private Boolean selectKinderkrippe;

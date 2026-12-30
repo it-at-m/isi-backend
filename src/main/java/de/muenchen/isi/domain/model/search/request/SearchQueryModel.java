@@ -28,6 +28,8 @@ public class SearchQueryModel {
 
     private Boolean selectHausFuerKinder;
 
+    private Boolean selectHort;
+
     private Boolean selectKindergarten;
 
     private Boolean selectKinderkrippe;
